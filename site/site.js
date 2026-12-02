@@ -140,7 +140,7 @@ if(document.querySelector("[data-steps]")){const h=document.createElement("scrip
   const heroEl = document.querySelector('.section_hero, [data-hero]');
   if (heroEl) {
     const heroModel = document.querySelector('[data-hero-tilt], .section_hero [data-character="hero"]'), maxBlur = matchMedia('(pointer: coarse)').matches ? .35 : 1;   // phones: less blur (GPU)
-    const words = [...heroEl.querySelectorAll('.hero_title, .hero_marquee, .hero_side, .hero_icon, .hero_outro, [data-hero-word]')];
+    const words = [...heroEl.querySelectorAll('.hero_title, .hero_marquee, .hero_side, .hero_icon, [data-hero-word]')];
     words.forEach(w => w.classList.add('hero-zoom')); if (heroModel) heroModel.classList.add('hero-zoom-model');
     const put = (e, p, zoom, blur, hy) => { const v = { hz: 1 + zoom * p, hb: blur * maxBlur * p + 'px', ho: 1 - p, hy: hy + 'px' };
       for (const k in v) e.style.setProperty('--' + k, v[k]);
