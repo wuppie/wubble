@@ -1,3 +1,4 @@
+document.head.insertAdjacentHTML("beforeend", "<link rel=stylesheet href=\"" + document.currentScript.src.replace("site.js", "wf.css") + "\">");   // Webflow: helper css next to this file
 /* Shared motion for the Dees subpages (services.html, service.html) — same language as the homepage.
    Everything is attribute-driven so the Webflow build can reuse it:
    [data-split]        text slides up line by line out of its own mask
