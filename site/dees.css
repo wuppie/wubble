@@ -87,7 +87,7 @@ img { max-width: none; }
 .steps_card:hover::before, .steps_card.is-lit::before { transform: rotate(180deg); }
 .steps_card > * { transition: transform .6s var(--ease); opacity: clamp(0, (var(--t, 1) - .65) / .35, 1); }
 .steps_card:hover > * { transform: translateY(calc(-14 * var(--u))); }
-.steps_climber { position: absolute; left: calc(120 * var(--u)); right: calc(120 * var(--u)); bottom: calc(120 * var(--u)); height: calc(1009 * var(--u)); z-index: 2; pointer-events: none; }
+.steps_climber { position: absolute; left: 0; right: 0; bottom: 0; height: calc(1009 * var(--u)); z-index: 2; pointer-events: none; }
 
 /* result */
 .section_result { background: var(--dblue); color: #fff; padding: 0; }
@@ -98,3 +98,18 @@ img { max-width: none; }
 .result_text { width: calc(896 * var(--u)); margin: 0; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
 .result_title { margin: 0; font-family: var(--inter); font-weight: 700; font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
 .result_buttons { display: flex; gap: calc(20 * var(--u)); }
+/* placeholder photos (picsum, as in the prototype); swap for real client images */
+.clients_card:nth-child(1) { background: #eee url(https://picsum.photos/seed/dees-zen/480/480) center / cover; }
+.clients_card:nth-child(2) { background: #eee url(https://picsum.photos/seed/dees-plus/480/480) center / cover; }
+.clients_card:nth-child(3) { background: #eee url(https://picsum.photos/seed/dees-gamma/480/480) center / cover; }
+.clients_card:nth-child(4) { background: #eee url(https://picsum.photos/seed/dees-wijchen/480/480) center / cover; }
+.clients_card:nth-child(5) { background: #eee url(https://picsum.photos/seed/dees-sticky/480/480) center / cover; }
+.clients_card:nth-child(6) { background: #eee url(https://picsum.photos/seed/dees-foedsie/480/480) center / cover; }
+.clients_card:nth-child(7) { background: #eee url(https://picsum.photos/seed/dees-euromaxx/480/480) center / cover; }
+.clients_card:nth-child(8) { background: #eee url(https://picsum.photos/seed/dees-pyra/480/480) center / cover; }
+.clients_card:nth-child(9) { background: #eee url(https://picsum.photos/seed/dees-zen2/480/480) center / cover; }
+.clients_card:nth-child(10) { background: #eee url(https://picsum.photos/seed/dees-plus2/480/480) center / cover; }
+.clients_card:nth-child(11) { background: #eee url(https://picsum.photos/seed/dees-gamma2/480/480) center / cover; }
+.clients_card:nth-child(12) { background: #eee url(https://picsum.photos/seed/dees-wijchen2/480/480) center / cover; }
+.clients_card:nth-child(13) { background: #eee url(https://picsum.photos/seed/dees-sticky2/480/480) center / cover; }
+.clients_card:nth-child(14) { background: #eee url(https://picsum.photos/seed/dees-foedsie2/480/480) center / cover; }
