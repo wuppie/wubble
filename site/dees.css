@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
 /* Dees Webflow layout: prototype index.html css renamed to the Webflow classes (Home). Loaded by site.js after Webflow's own css. 1728 frame: 1u = 1px in Figma. */
 :root { --u: calc(100vw / 1728); --dblue: #001be5; --dgreen: #0fea59; --dwhite: #fff; --ease: cubic-bezier(.19,1,.22,1); --inter: 'Inter', system-ui, sans-serif; }
 html, body { background: #fff; }
@@ -148,3 +149,8 @@ body { font-weight: 700; color: #fff; }
 .footer_time { font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
 .footer_bottom > .button:not(.is-blue) { position: absolute; left: calc(524 * var(--u)); top: 50%; transform: translateY(-50%); font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); }
 .footer_legal { display: grid; grid-template-columns: calc(395 * var(--u)) calc(395 * var(--u)) 1fr auto; padding: 0 var(--edge); width: 100%; font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); }
+/* font: Inter Display everywhere (Inter, optical size 32) */
+html, body, button, input, textarea { font-family: 'Inter', system-ui, sans-serif; font-variation-settings: 'opsz' 32; }
+h1, h2, h3, h4, p, a, li, span, div, figure { font-family: inherit; font-variation-settings: inherit; }
+/* Menu pill (prototype .h-menu + overlay.css): fixed on the right content edge */
+.nav_menu { position: fixed; z-index: 50; right: var(--edge); left: auto; top: calc(28 * var(--u)); height: max(34px, calc(40 * var(--u))); padding: 0 max(14px, calc(22 * var(--u))); display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--dgreen); color: var(--dblue) !important; font-size: max(14px, calc(18 * var(--u))); line-height: 1; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
