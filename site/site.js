@@ -1,4 +1,6 @@
 document.head.insertAdjacentHTML("beforeend", "<link rel=stylesheet href=\"" + document.currentScript.src.replace("site.js", "wf.css") + "\">");   // Webflow: helper css next to this file
+document.head.insertAdjacentHTML("beforeend", "<link rel=stylesheet href=\""+document.currentScript.src.replace("site.js","dees.css")+"\">");   // Webflow layout css
+if(document.querySelector("[data-steps]")){const h=document.createElement("script");h.src=document.currentScript.src.replace("site.js","home.js");document.body.appendChild(h);}   // Home-only animations
 /* Shared motion for the Dees subpages (services.html, service.html) — same language as the homepage.
    Everything is attribute-driven so the Webflow build can reuse it:
    [data-split]        text slides up line by line out of its own mask
