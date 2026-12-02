@@ -1,0 +1,154 @@
+/* Homepage, Figma 162:4 "Homepage full" (v3), rebuilt 2026-11-25 from get_design_context. 1728 frame: 1u = 1px in Figma.
+   Same base as services/service: Helvetica Now Display (local; Webflow needs the licensed webfont) + Inter Display. */
+:root { --u: calc(100vw / 1728); --blue: #001be5; --green: #0fea59; --white: #fff;
+  --hnd: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; --inter: 'Inter', system-ui, sans-serif; --ease: cubic-bezier(.19,1,.22,1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--white); }
+body { font-family: var(--hnd); font-weight: 700; color: var(--white); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+.inter { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+[data-stack] { min-height: 100vh; }
+.s-page { position: relative; z-index: 1; background: var(--blue); }
+
+/* nav (162:5): words at x 57 / 718 / 1410; green Menu button (297:6057) at x 1589, y 30, 113 x 49, Inter Display Bold 26/36 */
+.nav_component { position: fixed; z-index: 50; left: calc(57 * var(--u)); width: calc(1445 * var(--u)); top: calc(13 * var(--u)); display: flex; justify-content: space-between;
+  font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); color: var(--white); }
+.nav_component a { transition: color .5s var(--ease); }
+.h-menu { position: fixed; z-index: 50; left: calc(1589 * var(--u)); top: calc(30 * var(--u)); width: calc(113 * var(--u)); height: calc(49 * var(--u)); display: flex; align-items: center; justify-content: center;
+  background: var(--green); color: var(--blue); font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+
+/* buttons (single button): green, 20 padding, 20 radius, 36/36 bold blue */
+.h-btn { display: inline-flex; align-items: center; justify-content: center; padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--green); color: var(--blue);
+  font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
+
+/* hero (162:9 + 162:11 + 176:2897 + 162:16/17) and outro (162:25): one blue section 1936 high, all positions in page px */
+.h-hero { --u: min(calc(100vw / 1728), calc(100vh / 1100)); position: relative; height: calc(1936 * var(--u)); background: var(--blue); overflow: hidden; }   /* unit also follows the screen height: Dees (crown 290, feet 1202) stays in the first screen */
+.h-hero_inner { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(1728 * var(--u)); margin-left: calc(-864 * var(--u)); }   /* margin, not transform: a transform would trap the fixed Dees inside this box */
+.h-marquee { position: absolute; left: calc(50% - 50vw); width: 100vw; top: calc(635 * var(--u)); z-index: 1; overflow: hidden; white-space: nowrap;
+  font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(110 * var(--u)); line-height: calc(137 * var(--u)); color: var(--green); }
+.h-marquee_track { display: inline-flex; will-change: transform; }
+/* big "Digitale impact" above the marquee (Leroy 2026-11-26), styled like the services hero word; behind Dees' head like there */
+.h-big { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%);   /* centred on the page even when the line is wider than the hero's inner box */
+  bottom: calc(1936 * var(--u) - 635 * var(--u) + .2em); text-align: center;   /* the g/p descenders end just above the marquee */ font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700;
+  font-size: 12vw; line-height: .8; letter-spacing: -0.03em; color: var(--green);   /* page script sets the exact size: the line fills the screen width */ white-space: nowrap; pointer-events: none; }
+.h-marquee_track span { padding-right: .25em; }
+.h-icon { position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; }
+.h-icon > div { position: relative; overflow: hidden; }
+.h-icon img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-icon.is-pug { left: calc(431.5 * var(--u)); top: calc(409 * var(--u)); width: calc(204 * var(--u)); height: calc(204 * var(--u)); }
+.h-icon.is-pug > div { width: calc(172 * var(--u)); height: calc(172 * var(--u)); transform: rotate(12.03deg); filter: drop-shadow(calc(-12 * var(--u)) calc(17 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.15)); overflow: visible; }
+.h-icon.is-beer { left: calc(447 * var(--u)); top: calc(825 * var(--u)); width: calc(208.8 * var(--u)); height: calc(258.5 * var(--u)); }
+.h-icon.is-beer > div { width: calc(180.2 * var(--u)); height: calc(237.6 * var(--u)); transform: rotate(-7.26deg); filter: drop-shadow(calc(-15 * var(--u)) calc(16 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.25)); overflow: visible; }
+.h-icon.is-thumb { left: calc((1175.05 - 125.75) * var(--u)); top: calc((961.8 - 123) * var(--u)); width: calc(251.5 * var(--u)); height: calc(246 * var(--u)); }
+.h-icon.is-thumb > div { width: calc(199.3 * var(--u)); height: calc(190.3 * var(--u)); transform: rotate(19.57deg); }
+.h-icon.is-thumb img { height: 133.87%; top: -18.11%; }
+.h-icon.is-cocktail { z-index: 3; left: calc(1113 * var(--u)); top: calc(257 * var(--u)); width: calc(296 * var(--u)); height: calc(296 * var(--u)); }
+/* further away from her (Leroy 2026-11-30): she scales with the screen width, so the offsets do too; the lower two also clear the side texts */
+.h-icon.is-pug { margin-left: -7vw; } .h-icon.is-cocktail { margin-left: 7vw; }
+.h-icon.is-beer { margin: calc(80 * var(--u)) 0 0 -11vw; } .h-icon.is-thumb { margin: calc(80 * var(--u)) 0 0 14vw; }
+.h-icon.is-cocktail > div { width: 100%; height: 100%; overflow: visible; }
+/* 3D Dees (hero role draws the body at 80% of the box, feet at 94%): Figma figure 912 tall, crown y 290, feet y 1202 -> box 1140 at (294, 130) */
+.h-dees { position: absolute; z-index: 2; left: calc(294 * var(--u)); top: calc(130 * var(--u)); width: calc(1140 * var(--u)); height: calc(1140 * var(--u));
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); transform-origin: 50% 60%; will-change: transform; }
+.h-dees img[data-character-poster] { position: absolute; left: calc(7 * var(--u)); top: calc(127 * var(--u)); width: calc(1126 * var(--u)); height: calc(1126 * var(--u)); object-fit: contain; }
+/* (2026-11-26, Leroy) model and side texts exactly as the services hero (services.html .v3-hero_dees[data-character] / .v3-hero_text):
+   box 2060 in screen-width units, centred, top -65; texts 24/30 at y 565, x 124 and 1186. The marquee stays. */
+.h-dees { --u: calc(100vw / 1728); position: fixed; left: 50%; top: calc(-65 * var(--u));   /* fixed like services: she stays while the hero scrolls, and fades when the clients section comes in */ width: calc(2060 * var(--u)); height: calc(2060 * var(--u)); margin-left: calc(-1030 * var(--u)); }
+.h-dees img[data-character-poster] { left: calc(294 * var(--u)); top: calc(259 * var(--u)); width: calc(1472 * var(--u)); height: calc(1472 * var(--u)); }
+.h-side { --u: calc(100vw / 1728); font-size: calc(24 * var(--u)) !important; line-height: calc(30 * var(--u)) !important; top: calc(565 * var(--u)) !important; }
+.h-side.is-left { left: calc(50% - 740 * var(--u)) !important; width: calc(368 * var(--u)) !important; }   /* page x 124 (the inner box is centred) */
+.h-side.is-right { left: calc(50% + 322 * var(--u)) !important; width: calc(436 * var(--u)) !important; }   /* page x 1186 */
+.h-side { position: absolute; z-index: 3; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); }
+.h-side.is-left { left: calc(64 * var(--u)); top: calc(467 * var(--u)); width: calc(368 * var(--u)); }
+.h-side.is-right { left: calc(1276 * var(--u)); top: calc(511 * var(--u)); width: calc(380 * var(--u)); }
+.h-outro { position: absolute; z-index: 3; left: 0; right: 0; top: calc(1936 * var(--u) - 50vh); transform: translateY(-50%);   /* centred in the hero's last screen (where it is pinned), was 1454: too low */ display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); }
+.h-outro_text { width: calc(1176 * var(--u)); min-height: calc(376 * var(--u)); text-align: center; font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 600;
+  font-size: calc(68 * var(--u)); line-height: calc(62 * var(--u)); }
+
+/* clients (271:5470 + the wheel from the previous homepage): white; the section is tall and its stage sticky, so scrolling turns a wheel of photos
+   over the top; "Dees works for" (Inter Display Bold 168/72 green), the text (Inter Display Medium 26/36 blue, 752) and the button sit centred below */
+.h-clients { position: relative; height: 320vh; background: var(--white); color: var(--blue); }
+.h-clients_stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.h-wheel { position: absolute; inset: 0; perspective: 1400px; }
+.h-wheel_card { position: absolute; left: 0; top: 0; width: calc(260 * var(--u)); aspect-ratio: 1; will-change: transform; overflow: hidden; box-shadow: 0 calc(24 * var(--u)) calc(48 * var(--u)) rgba(20,23,31,.18); background: #eee; }
+.h-wheel_card img { width: 100%; height: 100%; object-fit: cover; }
+.h-clients_fade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(rgba(255,255,255,0), #fff 45%); pointer-events: none; z-index: 150; }
+.h-clients_content { position: absolute; z-index: 200; left: 0; right: 0; top: 50%; display: flex; flex-direction: column; align-items: center; gap: calc(40 * var(--u)); }
+.h-clients_title { width: 100%; text-align: center; font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(168 * var(--u)); line-height: calc(72 * var(--u)); color: var(--blue); white-space: nowrap; }
+.h-clients_text { width: calc(752 * var(--u)); text-align: center; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+
+/* about (162:137): blue, pt 80 px 120; 19 / text (Inter Display SemiBold 32/50, 973 wide) / 88 at 300 green; 3D head over the text; 3 columns 1360 wide */
+.h-about { position: relative; background: var(--blue); padding: calc(80 * var(--u)) calc(120 * var(--u)) 0; display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); min-height: calc(1080 * var(--u)); }
+.h-about_row { display: flex; align-items: center; justify-content: center; gap: calc(20 * var(--u)); width: calc(1400 * var(--u)); }
+.h-about_num { flex: none; text-align: center; font-variant-numeric: tabular-nums; font-size: calc(300 * var(--u)); line-height: normal; color: var(--green); white-space: nowrap; }
+.h-about_mid { flex: none; position: relative; width: calc(973 * var(--u)); height: calc(315 * var(--u)); display: flex; align-items: center; justify-content: center; }
+.h-about_text { text-align: center; font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 600; font-size: calc(32 * var(--u)); line-height: calc(50 * var(--u)); padding-bottom: calc(50 * var(--u)); }
+.h-about_head { position: absolute; z-index: 2; left: calc(50% + 41 * var(--u)); top: calc(-15 * var(--u)); width: calc(560 * var(--u)); height: calc(560 * var(--u)); transform: translateX(-50%);
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); }
+/* the hero's own fixed Dees comes back in About (script): only her head, from the shoulders down she melts away (deesFx.melt, drawn in the canvas).
+   z 4 and before .h-steps (also 4) in the page: over About, under the staircase that slides over both. */
+.h-about.has-dees .h-about_head { display: none; }   /* the still is only for reduced motion */
+.h-dees.hero-zoom-model.is-about { z-index: 4 !important; visibility: visible !important; opacity: 1 !important; pointer-events: none; filter: none; }
+.h-dees.hero-zoom-model.is-about > canvas { visibility: visible !important; opacity: 1 !important; transform-origin: 50% calc(var(--dees-h) * .2325) !important; scale: var(--as) !important; translate: 0 var(--ay) !important; }
+.h-about_head img[data-head-poster] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.h-about_cols { display: flex; justify-content: space-between; width: calc(1360 * var(--u)); min-height: calc(549 * var(--u)); }
+.h-col { display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(305 * var(--u)) calc(40 * var(--u)) calc(80 * var(--u)); }
+.h-col h3 { font-size: calc(44 * var(--u)); line-height: calc(38 * var(--u)); white-space: nowrap; }
+.h-col ul { list-style: none; display: flex; flex-direction: column; gap: calc(10 * var(--u)); font-weight: 500; font-size: calc(21 * var(--u)); line-height: calc(28 * var(--u)); }
+.h-col.is-likes ul { width: calc(370 * var(--u)); } .h-col.is-is ul { width: calc(444 * var(--u)); } .h-col.is-trusted ul { width: calc(259 * var(--u)); }
+
+/* service staircase (270:5396): white, pt 180 pb 120 px 120, gap 80; title (pl 220) 68/68 bold blue; 4 cards bottom-aligned 340/401/458/508 high,
+   ~346 wide, gap 30, px 60 py 80; the active card is blue with white text (the first one in Figma). The section is tall and its stage is sticky:
+   while it is held, Dees (3D) climbs from step to step with the scroll. */
+.h-steps { --u: min(calc(100vw / 1728), calc(100vh / 1184)); position: relative; background: var(--white); color: var(--blue); height: calc(1184 * var(--u) + 220vh); }
+.h-steps_stage { position: sticky; top: 0; width: 100%;   /* full width: the steps fill the screen instead of a 1728-unit box */ padding: calc(180 * var(--u)) calc(120 * var(--u)) calc(120 * var(--u)); display: flex; flex-direction: column; gap: calc(80 * var(--u)); }
+.h-steps_title { padding-left: calc(220 * var(--u)); width: calc(1228 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.h-steps_stage { height: 100vh; }
+.h-steps_row { position: relative; display: flex; align-items: flex-end; gap: calc(30 * var(--u)); padding: calc(80 * var(--u)) 0 0; margin-top: auto; }   /* steps sit at the bottom of the screen */
+.h-step { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; height: calc(var(--h) * var(--u)); border: 1px solid var(--blue); background: var(--white); color: var(--blue);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 0 calc(60 * var(--u)) calc(40 * var(--u)); transition: background-color .6s var(--ease), color .6s var(--ease), border-color .6s; }
+.h-step img { width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-bottom: calc(40 * var(--u)); transition: transform 1s var(--ease); }
+.h-step_title { width: calc(226 * var(--u)); padding-bottom: calc(20 * var(--u)); font-size: calc(38 * var(--u)); line-height: calc(32 * var(--u)); }
+.h-step_text { font-size: calc(18 * var(--u)); line-height: calc(32 * var(--u)); }
+/* steps Dees has reached turn green (blue type, blue asterisk); hover is blue with white type, also over a green step */
+.h-step.is-lit { background: var(--green); color: var(--blue); border-color: var(--green); }
+.h-step.is-lit img { content: url(https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b101293b76d04de30e9f73b_asterisk-blue.svg); }
+.h-step:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.h-step:hover img { content: url(https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b10129333a78180fb91082e_asterisk-green.svg); }
+.h-step:hover img, .h-step.is-lit img { transform: rotate(180deg); }
+.h-step > * { transition: transform .6s var(--ease); opacity: clamp(0, (var(--t, 1) - .65) / .35, 1); }   /* text shows only once the step is nearly up: a low step never shows a cut-off line */
+.h-step:hover > * { transform: translateY(calc(-14 * var(--u))); }   /* v2 hover: the text lifts a little */
+.h-climber { position: absolute; inset: auto 0 0 0; height: calc(1009 * var(--u));   /* fixed (420 + the full-grown row): it followed the growing steps, so the 3D canvas was rebuilt every frame and she grew along */ z-index: 2; pointer-events: none; }   /* reaches high above the cards: her body must fit when she stands on the tallest step */
+
+/* the result: same block as services/service */
+.v3-result { background: var(--blue); display: flex; padding: calc(200 * var(--u)) 0 calc(260 * var(--u)) calc(107.5 * var(--u)); }
+.v3-result_label { flex: none; width: calc(444 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-result_body { width: calc(1069 * var(--u)); display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.v3-result_lead { width: calc(960 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.v3-result_text { width: calc(896 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-result_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-buttons { display: flex; gap: calc(20 * var(--u)); }
+.v3-btn { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--white); color: var(--blue);
+  font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
+.v3-btn.is-green { background: var(--green); }
+.v3-btn img { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+
+/* footer: same as services/service (+ footer.css) */
+.v3-footer { position: sticky; bottom: 0; z-index: 0; background: var(--white); color: var(--blue); padding: calc(180 * var(--u)) 0; display: flex; flex-direction: column; gap: calc(80 * var(--u)); overflow: hidden; }
+.v3-footer_top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; height: calc(431 * var(--u)); padding: 0 calc(80 * var(--u)) calc(80 * var(--u)); border-bottom: 1px solid var(--blue); }
+.v3-footer_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(98 * var(--u)); line-height: calc(96 * var(--u)); letter-spacing: calc(-2.94 * var(--u)); white-space: nowrap; }
+.v3-footer_lead { position: relative; width: calc(619 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(42 * var(--u)); }
+.v3-footer_lead a { text-decoration: underline; }
+.v3-footer_bottom { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 calc(80 * var(--u)); }
+.v3-footer_label { font-size: calc(21 * var(--u)); line-height: calc(48 * var(--u)); }
+.v3-footer_time { font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-footer_social { display: flex; gap: calc(20 * var(--u)); }
+.v3-footer_social a { padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--blue); color: var(--green); font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-footer_scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.v3-footer_model { position: absolute; inset: 0; }
+.v3-footer_model img { position: absolute; left: 50%; top: calc(71 * var(--u)); width: calc(626 * var(--u)); height: calc(862 * var(--u)); transform: translateX(-50%); object-fit: cover; }
+/* SplitText masks (site.js data-split): big type sits in line heights far below its size (168/72, 68/62): give the masks room so nothing is cut */
+[class$="-mask"] { padding: .12em 0 .26em; margin: -.12em 0 -.26em; }
+.h-clients_title [class$="-mask"] { padding: .45em .1em .3em; margin: -.45em -.1em -.3em; }

@@ -1,0 +1,100 @@
+/* Menu (Figma 304:6613) + contact popup (297:6062), shared by every page (overlay.js builds the markup).
+   Both sit over a dark veil #040c44 at 90%. Units: --u = 1728 design frame (the pages define it). */
+.ov-veil { position: fixed; inset: 0; z-index: 90; background: rgba(4,12,68,.9); opacity: 0; visibility: hidden; }
+.ov-menu-btn { position: fixed; z-index: 95; left: calc(1589 * var(--u)); top: calc(30 * var(--u)); width: calc(113 * var(--u)); height: calc(49 * var(--u)); display: flex; align-items: center; justify-content: center;
+  background: var(--green, #0fea59); color: var(--blue, #001be5); font-family: var(--inter, Inter, sans-serif); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); border: 0; cursor: pointer; }
+
+/* menu: a blue panel 814 wide drops from the top centre, rounded bottom (60), big links left, buttons, Dees' head peeks in at the bottom */
+.ov-menu { position: fixed; z-index: 100; left: 50%; top: 0; width: calc(814 * var(--u)); height: calc(1095 * var(--u)); max-height: 100vh; margin-left: calc(-414 * var(--u)); overflow: hidden;
+  background: var(--blue, #001be5); color: #fff; border-radius: 0 0 calc(60 * var(--u)) calc(60 * var(--u)); box-shadow: 0 calc(63 * var(--u)) calc(126 * var(--u)) rgba(0,0,0,.45); visibility: hidden; }   /* GSAP owns the slide (yPercent) */
+.ov-menu_nav { position: absolute; left: calc(69 * var(--u)); top: calc(16 * var(--u)); display: flex; gap: calc(14 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); }
+.ov-close { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; font-family: var(--hnd, sans-serif); font-weight: 700; }
+.ov-menu .ov-close { right: calc(80 * var(--u)); top: calc(20 * var(--u)); width: calc(121 * var(--u)); height: calc(43 * var(--u)); border-radius: calc(80 * var(--u)); background: var(--green, #0fea59); color: var(--blue, #001be5); font-size: calc(21 * var(--u)); }
+.ov-menu_links { position: absolute; left: calc(80 * var(--u)); top: calc(219 * var(--u)); display: flex; flex-direction: column; font-size: calc(58 * var(--u)); line-height: calc(56 * var(--u)); }
+.ov-menu_links a { display: block; overflow: hidden; }
+.ov-menu_links a span { display: inline-block; transition: color .4s; }
+.ov-menu_links a:hover span { color: var(--green, #0fea59); }
+.ov-menu_btns { position: absolute; left: calc(80 * var(--u)); top: calc(595 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(20 * var(--u)); z-index: 2; }
+.ov-pill { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: #fff; color: var(--blue, #001be5);
+  font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
+.ov-pill.is-green { background: var(--green, #0fea59); }
+.ov-pill i { width: calc(12 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: var(--blue, #001be5); }
+.ov-menu_dees { position: absolute; left: calc(50% + 34.5 * var(--u)); top: calc(min(1095 * var(--u), 100vh) - 470 * var(--u));   /* 470 above the panel's real bottom (Figma 625 of 1095): the panel is cut at 100vh on short screens, Dees must stay in view */ width: calc(1472 * var(--u)); height: calc(1472 * var(--u)); transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); }
+.ov-menu_dees img { width: 100%; height: 100%; object-fit: contain; }
+
+/* contact popup: blue panel (p 80) centred, title 58/56, "sluiten" green 28, intro Inter 26/36, four white fields (28/28 bold blue, p 30/20), green Verzenden */
+.ov-contact { --u: min(calc(100vw / 1728), calc(100vh / 900));   /* also scales with the screen height: the whole form fits without a scrollbar */
+  position: fixed; z-index: 100; left: 50%; top: 50%; width: calc(1284 * var(--u)); max-height: 96vh; overflow: auto; padding: calc(60 * var(--u)) calc(80 * var(--u)); background: var(--blue, #001be5); color: #fff;
+  box-shadow: calc(-11 * var(--u)) calc(16 * var(--u)) calc(62 * var(--u)) rgba(0,0,0,.25); visibility: hidden; transform: translate(-50%, -50%); }
+.ov-contact_top { display: flex; justify-content: space-between; align-items: flex-start; }
+.ov-contact h2 { width: calc(428 * var(--u)); font-size: calc(58 * var(--u)); line-height: calc(56 * var(--u)); }
+.ov-contact .ov-close { background: none; color: #00e200; font-size: calc(28 * var(--u)); line-height: calc(56 * var(--u)); }
+.ov-contact_intro { width: calc(832 * var(--u)); margin-top: calc(10 * var(--u)); font-family: var(--inter, sans-serif); font-variation-settings: 'opsz' 32; font-weight: 500; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+.ov-contact form { display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding: calc(30 * var(--u)) 0 0; }
+.ov-contact input, .ov-contact textarea { width: 100%; padding: calc(20 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--blue, #001be5); background: #fff; color: var(--blue, #001be5); border-radius: 0;
+  font-family: var(--hnd, sans-serif); font-weight: 700; font-size: calc(28 * var(--u)); line-height: calc(28 * var(--u)); outline: none; resize: none; }
+.ov-contact input::placeholder, .ov-contact textarea::placeholder { color: var(--blue, #001be5); opacity: 1; }
+.ov-contact input:focus, .ov-contact textarea:focus { box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--green, #0fea59); }
+.ov-send { align-self: flex-start; width: calc(216 * var(--u)); margin-top: calc(20 * var(--u)); padding: calc(22 * var(--u)) calc(20 * var(--u)); border: 0; cursor: pointer; background: var(--green, #0fea59); color: var(--blue, #001be5);
+  font-family: var(--hnd, sans-serif); font-weight: 700; font-size: calc(34 * var(--u)); line-height: calc(28 * var(--u)); }
+.ov-thanks { display: none; padding-top: calc(40 * var(--u)); font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.ov-contact.is-sent form { display: none; } .ov-contact.is-sent .ov-thanks { display: block; }
+/* one left/right content edge for the whole site (Leroy 2026-11-26): 108 of 1728, always in screen-width units, so the logo and every
+   left-aligned block line up on every page (sections had 57 / 60 / 80 / 120 / 203 / 228). Centred blocks stay centred. */
+:root { --edge: calc(108 * 100vw / 1728); }
+.v3-intro, .ab-result, .v3-result, .v3-services { padding-left: var(--edge) !important; }
+.sv-faq, .s-how, .h-steps_stage { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+.h-steps_title { padding-left: 0 !important; }
+.sv-stage .v3-label { left: var(--edge) !important; }
+html .footer_top, html .v3-footer_top, html .footer_bottom, html .v3-footer_bottom, html .footer_legal { width: 100% !important;   /* html: beats footer.css whatever the load order */ padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+.nav_component { left: var(--edge) !important; width: calc(1394 * var(--u)) !important; right: auto !important; }   /* logo lines up with the content column (108 left as in Figma services, was 57); right end unchanged */   /* room for the Menu button on every page (as on the homepage, Figma 162:5) */
+.ov-contact .ov-close { position: static; }
+
+/* (2026-11-26) Menu + "sluiten": one small, smooth pill (was a 113x49 block); the Menu pill sits on the right content edge.
+   max(): never smaller than a comfortable tap size on narrow screens. */
+.ov-menu-btn, .h-menu, .ov-menu .ov-close { width: auto !important; height: max(34px, calc(40 * var(--u))) !important; padding: 0 max(14px, calc(22 * var(--u))) !important;
+  border-radius: 999px !important; font-size: max(14px, calc(18 * var(--u))) !important; line-height: 1 !important; font-family: var(--hnd, sans-serif) !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+.ov-menu-btn, .h-menu { left: auto !important; right: var(--edge) !important; top: calc(28 * var(--u)) !important; }
+.ov-menu .ov-close { top: calc(30 * var(--u)) !important; }
+
+/* FAQ (service + about, 2026-11-26): every question gets its own blue rule (not only the open one) and a plus that turns into a
+   minus when it opens; the icon spins a quarter on hover. */
+.sv-faq_list { gap: 0 !important; }
+.sv-item { border-bottom: 1px solid var(--blue) !important; padding: calc(26 * var(--u)) 0 !important; }
+.sv-item:first-child { border-top: 1px solid var(--blue); }
+.sv-q { position: relative; padding-right: calc(90 * var(--u)) !important; text-align: left; cursor: pointer; background: none; border: 0; color: inherit; }
+.sv-q::before, .sv-q::after { content: ''; position: absolute; right: calc(14 * var(--u)); top: 50%; width: max(16px, calc(28 * var(--u))); height: 2px; margin-top: -1px;
+  background: currentColor; transition: transform .7s var(--ease, cubic-bezier(.19,1,.22,1)); }
+.sv-q::after { transform: rotate(90deg); }
+.sv-q:hover::before { transform: rotate(90deg); } .sv-q:hover::after { transform: rotate(180deg); }
+.sv-item.is-open .sv-q::before { transform: rotate(180deg); } .sv-item.is-open .sv-q::after { transform: rotate(180deg); }
+.sv-q:focus-visible { outline: 2px solid var(--green, #0fea59); outline-offset: 4px; }
+
+/* nothing may widen the page (marquee is 100vw incl. the scrollbar, big numbers): clip, not hidden, so sticky/fixed keep working */
+.s-page { overflow-x: clip; }
+
+/* page transition "curtain" (transition.js): html::before is the panel; power2.inOut to cover, power2.out to reveal, 1 s each */
+html.is-curtain::before, html.is-leaving::before { content: ''; position: fixed; inset: 0 0 -2px; z-index: 9999; background: var(--green, #0fea59); }
+html.is-leaving::before { transform-origin: 50% 100%; animation: curtain-in 1s cubic-bezier(.645,.045,.355,1) both; }
+html.is-opening::before { transform-origin: 50% 0%; animation: curtain-out 1s cubic-bezier(.215,.61,.355,1) both; pointer-events: none; }
+html.is-opening.is-back::before { transform-origin: 50% 100%; }
+html.is-leaving body, html.is-curtain body { background: var(--blue, #001be5); }
+html.no-foot footer { visibility: hidden !important; }
+html.is-curtain .s-page { opacity: 0; }
+html.is-leaving .s-page { animation: page-out 1s cubic-bezier(.645,.045,.355,1) both; }
+html.is-opening .s-page { animation: page-in 1s cubic-bezier(.215,.61,.355,1) both; }
+html.is-opening.is-back .s-page { animation-name: page-in-back; }
+@keyframes curtain-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes curtain-out { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes page-out { to { top: -100px; opacity: 0; } }
+@keyframes page-in { from { top: 100px; opacity: 0; } to { top: 0; opacity: 1; } }
+@keyframes page-in-back { from { top: -100px; opacity: 0; } to { top: 0; opacity: 1; } }
+
+/* hero on scroll (site.js, after reddottours.com/destinations): everything keeps its place on screen while it zooms, blurs and fades.
+   `scale`/`translate` are the separate CSS properties, so they never fight GSAP's transforms; !important beats GSAP's inline "scale: none". */
+.hero-zoom.is-zooming { scale: var(--hz) !important; translate: 0 var(--hy) !important; filter: blur(var(--hb)) opacity(var(--ho)) !important; }
+.hero-zoom-model.is-zooming > canvas, .hero-zoom-model.is-zooming > img { scale: var(--hz) !important; transform-origin: 50% calc(var(--dees-h, 100%) * .25); }   /* the 3D canvas blurs and shades itself (softLayer in dees-character.js): CSS filters on it made scrolling jerk */
+.hero-zoom-model.is-zooming > img { filter: drop-shadow(rgba(0,0,0,.25) -3.47vw 3.47vw 1.65vw) blur(var(--hb)) opacity(var(--ho)) !important; transform-origin: 50% 25%; }
+.hero-zoom-model { filter: none !important; }
+.hero-zoom.hero-done, .hero-zoom-model.hero-done > * { visibility: hidden !important; }

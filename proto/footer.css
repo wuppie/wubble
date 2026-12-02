@@ -1,0 +1,39 @@
+/* Footer v3 (design 2026-11-25), shared by index.html (.footer_*) and services/service (.v3-footer_*). Loaded after each page's own styles.
+   1728 frame: title 98/96 at x 80, lead 36/42 at x 1030; hairline; row: clock (x 80) / green Let's talk (x 524) / 3 blue socials ending at x 1596;
+   legal row 19px bold at x 80 / 475 / 870 and right-aligned to x 1588. Dees (3D) stands in the middle; matter.js stickers stay. */
+.footer_title { font-family: var(--inter, inherit); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(98 * var(--u)) !important; line-height: calc(96 * var(--u)) !important; letter-spacing: calc(-2.94 * var(--u)) !important; white-space: nowrap; }
+.footer_title em { font-style: normal; font-family: inherit; font-weight: inherit; font-size: 1em !important; letter-spacing: inherit !important; }
+.footer_top { height: calc(431 * var(--u)) !important; padding: 0 calc(80 * var(--u)) calc(80 * var(--u)) !important; border-bottom: 1px solid var(--blue) !important; }
+
+.footer_bottom, .v3-footer_bottom { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 0 calc(132 * var(--u)) 0 calc(80 * var(--u)) !important; }
+.footer_social, .v3-footer_social { display: flex; gap: calc(20 * var(--u)); width: auto !important; }
+.footer_social a, .v3-footer_social a { width: auto !important; padding: calc(20 * var(--u)) !important; border-radius: calc(20 * var(--u)); background: var(--blue) !important; color: var(--green) !important;
+  font-size: calc(36 * var(--u)) !important; line-height: calc(36 * var(--u)) !important; }
+.footer_cta { position: absolute; left: calc(524 * var(--u)); top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: calc(12 * var(--u));
+  padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--green); color: var(--blue); font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
+.footer_cta i { width: calc(12 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: var(--blue); }
+
+.footer_legal { position: relative; z-index: 3; display: grid; grid-template-columns: calc(395 * var(--u)) calc(395 * var(--u)) 1fr auto; padding: calc(25 * var(--u)) calc(140 * var(--u)) 0 calc(80 * var(--u));
+  font-weight: 700; font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); color: var(--blue); }
+.footer_legal a:hover { text-decoration: underline; }
+
+/* sticker layer (footer.js / index page script) */
+.v3-footer_stickers, .footer_particle-list { display: none; }
+.footer_physics { position: absolute; inset: 0; pointer-events: none; }
+.footer_physics img { position: absolute; left: 0; top: 0; object-fit: contain; will-change: transform; filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.18)); }
+
+/* index.html: its title uses em + line spans and its lead had other sizes; same as the design */
+.footer_title, .footer_title * { font-weight: 700 !important; font-style: normal !important; }
+.footer_lead { width: calc(619 * var(--u)) !important; font-size: calc(36 * var(--u)) !important; line-height: calc(42 * var(--u)) !important; font-weight: 700; }
+
+/* compact + always fits one screen: the footer's unit is the smaller of width/1728 and height/1000, so on short screens everything
+   (type, buttons, gaps, Dees' poster) shrinks with the height; content is centred vertically */
+.v3-footer, .footer_component { --u: min(calc(100vw / 1728), calc(100vh / 1000)); box-sizing: border-box; height: 100vh; min-height: 0 !important;
+  display: flex !important; flex-direction: column; justify-content: center; gap: calc(56 * var(--u)) !important; padding: calc(40 * var(--u)) 0 !important; }
+.footer_top, .v3-footer_top { height: auto !important; padding-bottom: calc(56 * var(--u)) !important; }
+.footer_legal { padding-top: 0 !important; }
+/* on wide-but-short screens the scaled rows are narrower than the screen: centre them */
+.footer_top, .v3-footer_top, .footer_bottom, .v3-footer_bottom, .footer_legal { width: calc(1728 * var(--u)); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+
+/* Dees (3D) stands in front of the blue line and the footer texts (Figma 239:3706); the scene lets clicks through, so the buttons keep working */
+.v3-footer_scene { z-index: 4 !important; }
