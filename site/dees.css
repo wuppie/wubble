@@ -122,3 +122,19 @@ img { max-width: none; }
 .about_cols { grid-column-gap: 0; }
 .steps_card { border-radius: 0; min-height: 0; grid-row-gap: 0; }
 .steps_climber { top: auto; width: auto; }
+/* round 2, from measuring staging vs the prototype with getComputedStyle */
+:root { --edge: calc(108 * 100vw / 1728); }
+body { font-weight: 700; color: #fff; }
+.hero_title, .hero_outro-text, .clients_title, .about_text, .about_col-title, .steps_title, .steps_card-title, .result_lead, .result_title, .footer_title { letter-spacing: normal; }
+.hero_title { width: max-content; }
+.hero_side.is-right { text-align: left; }
+.clients_text, .result_text { font-weight: 500; }
+.button { padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); text-transform: none; letter-spacing: normal; font-weight: 700; font-family: inherit; white-space: nowrap; }
+.result_buttons .button { font-size: calc(28 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); }
+.about_text { flex-direction: column; }
+.steps_component { padding-left: var(--edge); padding-right: var(--edge); }
+.steps_title { padding-left: 0; }
+.result_component { padding-left: var(--edge); }
+.result_body { flex: none; }
+.nav_component { left: var(--edge); right: auto; width: calc(1394 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); font-weight: 700; padding: 0; }
+.nav_component a { font-size: inherit; line-height: inherit; font-weight: 700; }
