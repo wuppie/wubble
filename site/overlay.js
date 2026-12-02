@@ -1,0 +1,78 @@
+/* Menu (Figma 304:6613) + contact popup (297:6062), shared by every page. Builds its own markup; needs GSAP.
+   Opening: the veil fades in, the menu panel drops from the top / the contact panel scales up, contents rise in.
+   Every link to #contact (Let's talk, Krijgen, Book a meeting) opens the popup instead of scrolling. Esc / veil / "sluiten" close. */
+(() => {
+  if (!window.gsap) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, T = reduce ? 0 : 1;
+  const POSTER = 'img/v3/hero-tpose.png';
+  document.body.insertAdjacentHTML('beforeend', `
+<div class="ov-veil" data-ov-close></div>
+<nav class="ov-menu" aria-label="Menu" aria-hidden="true">
+  <div class="ov-menu_nav"><span>Dees</span><span>Kun je</span><span>Krijgen</span></div>
+  <button class="ov-close" type="button" data-ov-close>sluiten</button>
+  <div class="ov-menu_links"><a href="index.html"><span>Home</span></a><a href="services.html"><span>Diensten</span></a><a href="about.html"><span>Over Dees</span></a><a href="#contact"><span>Contact</span></a></div>
+  <div class="ov-menu_btns"><a class="ov-pill" href="mailto:hallo@deeskunjekrijgen.io">hello@deeskunjekrijgen.io</a><a class="ov-pill is-green" href="#contact"><i></i>Plan een afspraak</a></div>
+  <div class="ov-menu_dees" aria-hidden="true"><img src="${POSTER}" alt=""></div>
+</nav>
+<div class="ov-contact" role="dialog" aria-modal="true" aria-labelledby="ov-contact-title" aria-hidden="true">
+  <div class="ov-contact_top"><h2 id="ov-contact-title">Extra digitale handjes nodig?</h2><button class="ov-close" type="button" data-ov-close>sluiten</button></div>
+  <p class="ov-contact_intro">Vertel me wat er ligt. Dan kijken we samen wat ik kan oppakken.</p>
+  <form novalidate>
+    <input name="naam" placeholder="Je naam" autocomplete="name" required>
+    <input name="email" type="email" placeholder="Je e-mailadres" autocomplete="email" required>
+    <input name="telefoon" type="tel" placeholder="Je telefoonnummer" autocomplete="tel">
+    <textarea name="bericht" rows="1" placeholder="Waar kan ik je mee helpen?"></textarea>
+    <button class="ov-send" type="submit">Verzenden</button>
+  </form>
+  <p class="ov-thanks">Dank je! Ik neem snel contact met je op.</p>
+</div>`);
+  if (!document.querySelector('.h-menu')) document.body.insertAdjacentHTML('beforeend', '<button class="ov-menu-btn" type="button">Menu</button>');
+
+  const veil = document.querySelector('.ov-veil'), menu = document.querySelector('.ov-menu'), contact = document.querySelector('.ov-contact');
+  let open = null;
+  // with Lenis, stopping it blocks the scroll and the scrollbar stays (no sideways jump); only without Lenis hide the overflow
+  const lock = on => { if (window.lenis) on ? lenis.stop() : lenis.start(); else document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  const show = el => {
+    if (open === el) return; if (open) hide(true);
+    open = el; lock(true); el.setAttribute('aria-hidden', 'false');
+    gsap.to(veil, { autoAlpha: 1, duration: .5 * T, ease: 'power2.out', overwrite: true });
+    if (el === menu) {
+      gsap.fromTo(menu, { autoAlpha: 1, yPercent: -105 }, { yPercent: 0, duration: 1 * T, ease: 'expo.out', overwrite: true });
+      gsap.fromTo(menu.querySelectorAll('.ov-menu_links span'), { yPercent: 110 }, { yPercent: 0, duration: .9 * T, ease: 'expo.out', stagger: .06, delay: .2 * T });
+      gsap.fromTo(menu.querySelectorAll('.ov-pill'), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8 * T, ease: 'expo.out', stagger: .08, delay: .4 * T });
+      gsap.fromTo(menu.querySelector('.ov-menu_dees'), { yPercent: 40 }, { yPercent: 0, duration: 1.2 * T, ease: 'expo.out', delay: .25 * T });
+    } else {
+      contact.classList.remove('is-sent');
+      gsap.fromTo(contact, { autoAlpha: 0, scale: .92, clipPath: 'inset(50% 0% 50% 0%)' }, { autoAlpha: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: .9 * T, ease: 'expo.out', overwrite: true });
+      gsap.fromTo(contact.querySelectorAll('h2, .ov-contact_intro, form > *'), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8 * T, ease: 'expo.out', stagger: .05, delay: .2 * T });
+      setTimeout(() => contact.querySelector('input').focus({ preventScroll: true }), 400);
+    }
+  };
+  const hide = quick => {
+    if (!open) return; const el = open; open = null; el.setAttribute('aria-hidden', 'true');
+    const d = quick ? 0 : T;
+    if (el === menu) {   // smooth close: links and Dees ease out first, then the panel glides up (was .7 s expo.in: a snap)
+      gsap.to(menu.querySelectorAll('.ov-menu_links span'), { yPercent: -110, duration: .5 * d, ease: 'power3.in', stagger: .04, overwrite: true });
+      gsap.to(menu.querySelector('.ov-menu_dees'), { yPercent: 30, duration: .8 * d, ease: 'power3.in', overwrite: true });
+      gsap.to(menu, { yPercent: -105, duration: 1.1 * d, ease: 'power4.inOut', delay: .15 * d, overwrite: true, onComplete: () => gsap.set(menu, { autoAlpha: 0 }) });
+    }
+    else gsap.to(contact, { autoAlpha: 0, scale: .95, duration: .45 * d, ease: 'power2.in', overwrite: true });
+    if (!quick) { gsap.to(veil, { autoAlpha: 0, duration: .8 * d, delay: (el === menu ? .5 : .15) * d, ease: 'power2.inOut', overwrite: true }); lock(false); }
+  };
+
+  // links to #contact open the popup (capture phase: before site.js' smooth scroll on the same anchors)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#contact"], [data-contact]');
+    if (a) { e.preventDefault(); e.stopPropagation(); show(contact); return; }
+    if (e.target.closest('.h-menu, .ov-menu-btn')) { e.preventDefault(); e.stopPropagation(); open === menu ? hide() : show(menu); return; }
+    if (e.target.closest('[data-ov-close]')) { hide(); }
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  // shortcut: the form only checks name + e-mail and shows a thank-you; wire it to a real endpoint (Webflow form / worker) in the live build
+  contact.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, ok = f.naam.value.trim() && /\S+@\S+\.\S+/.test(f.email.value);
+    if (!ok) { gsap.fromTo(f.querySelectorAll('input:invalid, input[name="naam"]:placeholder-shown'), { x: -8 }, { x: 0, duration: .5, ease: 'elastic.out(1, .3)' }); return; }
+    contact.classList.add('is-sent');
+  });
+})();

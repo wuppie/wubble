@@ -1,0 +1,71 @@
+/* shared base for the Dees subpages (services.html, service.html) */
+
+/* Figma 249:4260 "Services page". Same system as the homepage: 1728 design frame, one page margin (--gutter),
+   content column from 1/3 (--col). Inter Display Medium for all text (scale in type.css),
+   Playfair Display Bold Italic only for accent words. */
+:root { --u: calc(100vw / 1728); --gutter: calc(57 * var(--u)); --col: calc(576 * var(--u)); --section: calc(200 * var(--u));
+  --red: #ff003d; --ink: #14171f; --white: #fff; --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); font-weight: 700; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+em { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; }
+.small { font-family: 'Inter', system-ui, sans-serif; font-optical-sizing: auto; font-weight: 500; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u));
+  background: var(--ink); color: var(--white); font-size: calc(28 * var(--u)); line-height: 1; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.button.is-red { background: var(--red); }
+
+/* nav (same as home) */
+.nav_component { position: fixed; z-index: 50; left: var(--gutter); right: var(--gutter); top: calc(13 * var(--u)); display: flex; justify-content: space-between;
+  color: var(--red); font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); }
+
+/* hero: landscape red card with Dees' head, side lines, page title */
+.s-hero { position: relative; height: calc(1000 * var(--u)); }
+.s-hero_card { position: absolute; left: calc(550 * var(--u)); top: calc(200 * var(--u)); width: calc(628 * var(--u)); height: calc(365 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--red);
+  box-shadow: 0 calc(60 * var(--u)) calc(60 * var(--u)) rgba(0,0,0,.18); }
+/* Figma: the 1126px Dees render, clipped to a 356px-high window starting 10px below the card top -> head only */
+.s-hero_head { position: absolute; left: calc(301 * var(--u)); top: calc(210 * var(--u)); width: calc(1126 * var(--u)); height: calc(356 * var(--u)); overflow: hidden;
+  filter: drop-shadow(calc(-30 * var(--u)) calc(30 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.25)); }
+.s-hero_head img { width: calc(1256 * var(--u)); height: auto; margin: calc(-230 * var(--u)) 0 0 calc(-65 * var(--u)); }   /* v5s T-pose render: head fills the window, arms below it */
+.s-hero_text { position: absolute; width: calc(368 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); }
+.s-hero_text.is-left { left: var(--gutter); top: calc(299 * var(--u)); }
+.s-hero_text.is-right { right: var(--gutter); top: calc(388 * var(--u)); text-align: right; }
+.s-hero_title { position: absolute; left: 0; right: 0; top: calc(745 * var(--u)); text-align: center; color: var(--red); font-size: calc(84 * var(--u)); line-height: calc(72 * var(--u)); letter-spacing: -0.035em; }
+
+/* the result (same as home) */
+.section_result { display: grid; grid-template-columns: calc(var(--col) - var(--gutter)) 1fr; padding: 0 var(--gutter) var(--section); }
+.result_label { font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.result_body { max-width: calc(1000 * var(--u)); display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.result_lead, .result_title { font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); letter-spacing: -0.015em; }
+.result_lead { max-width: 23em; }
+.result_text { font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); max-width: 34em; }
+.result_contact { display: flex; align-items: center; gap: calc(20 * var(--u)); margin-top: calc(10 * var(--u)); }
+.result_photo { width: calc(200 * var(--u)); height: calc(200 * var(--u)); border-radius: calc(28 * var(--u)); object-fit: cover; margin-right: calc(40 * var(--u)); }
+.result_dot { width: calc(12 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: #2fd36b; }
+
+/* footer (static version of the home footer) */
+.s-footer { margin: 0 var(--gutter) var(--gutter); border-radius: calc(20 * var(--u)); background: var(--red); color: var(--white); padding: calc(180 * var(--u)) calc(80 * var(--u)) calc(120 * var(--u)); }
+.s-footer_top { display: flex; justify-content: space-between; align-items: center; padding-bottom: calc(80 * var(--u)); border-bottom: 1px solid rgba(255,255,255,.5); }
+.s-footer_title { font-size: calc(160 * var(--u)); line-height: calc(115 * var(--u)); letter-spacing: calc(-4.8 * var(--u)); }
+.s-footer_lead { width: calc(619 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(42 * var(--u)); }
+.s-footer_lead a { text-decoration: underline; }
+.s-footer_bottom { display: flex; justify-content: space-between; align-items: flex-end; padding-top: calc(80 * var(--u)); }
+.s-footer_label { font-size: calc(21 * var(--u)); line-height: calc(48 * var(--u)); }
+.s-footer_big { font-size: calc(36 * var(--u)); }
+.s-footer_social { display: flex; align-items: center; gap: calc(20 * var(--u)); }
+.s-footer_social > a:not(.button) { width: calc(200 * var(--u)); font-size: calc(36 * var(--u)); }
+.reveal { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .button, .s-card_icon, .s-card_media img { transition: none; } }
+
+/* footer reveal (2026-11-23): the page is one white sheet that scrolls away and uncovers the footer, which stays put underneath; white footer, red text */
+.s-page { position: relative; z-index: 1; background: var(--white); border-radius: 0 0 calc(20 * var(--u)) calc(20 * var(--u)); box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(20,23,31,.14); }
+.s-footer { position: sticky; bottom: 0; z-index: 0; margin: 0; border-radius: 0; background: var(--white); color: var(--red); padding: calc(140 * var(--u)) var(--gutter) calc(120 * var(--u)); }   /* text on the page margin */
+.s-footer_top { border-bottom-color: rgba(255,0,61,.4); }
+
+/* [data-stack] curve: a wide ellipse in the section's own colour on top of it, flattened by site.js while the section scrolls in */
+.s-curve { position: absolute; left: -25%; width: 150%; bottom: 100%; height: 0; background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none; }
+
+/* v3 footer (2026-11-24): blue text on white, buttons blue with green text */
+.s-footer { color: #001be5 !important; }
+.s-footer_top { border-bottom-color: rgba(0,27,229,.35) !important; }
+.s-footer .button { background: #001be5; color: #0fea59; }

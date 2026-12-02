@@ -1,0 +1,56 @@
+/* Type scale based on noth.in/studio (2026-11-23), then ~30% smaller on request; 1728 grid (noth: 1rem = 1vw = 17.28u).
+   One family, one weight (Medium 500), headings line-height 1 / letter-spacing -0.01em, text line-height 1.2.
+   Playfair Display Bold Italic stays for single accent words. Loaded last on every page, so it wins over the older per-section sizes. */
+:root {
+  --t-h1: calc(60 * var(--u));
+  --t-h2: calc(46 * var(--u));
+  --t-h3: calc(30 * var(--u));
+  --t-xl: calc(23 * var(--u));
+  --t-l:  calc(19 * var(--u));
+  --t-m:  calc(14 * var(--u));
+  --t-s:  calc(12 * var(--u));
+}
+
+/* one weight everywhere (noth uses 500 for everything); accents keep Playfair Bold Italic */
+body, body * { font-weight: 500 !important; }
+body { font-optical-sizing: none; font-variation-settings: 'opsz' 32; }   /* Inter Display = Inter at its display optical size, also for small text */
+body em, body em * { font-weight: 700 !important; }
+.small, .result_label, .result_text, .result_btn, .hero_text, .s-hero_text { font-family: var(--font) !important; }   /* body text in the same family as the headings */
+
+/* h1: page titles */
+.s-hero_title, .s-how_title, .sv-title { font-size: var(--t-h1) !important; line-height: 1 !important; letter-spacing: -0.01em !important; }
+.sv-title em { font-size: 1em !important; }
+
+/* h2: big statements */
+.s-services_statement, .outro_text, .road_lead { font-size: var(--t-h2) !important; line-height: 1 !important; letter-spacing: -0.01em !important; }
+
+/* h3: section leads */
+.result_lead, .result_title, .sv-intro_text, .clients_text, .about_statement, .about_col-title, .road_title, .statement_text, .process_text { font-size: var(--t-h3) !important; line-height: 1.05 !important; letter-spacing: -0.01em !important; }
+.sv-intro_text em, .road_title em { font-size: 1em !important; }
+
+/* XL: card/step titles, answers to scan */
+.s-card_title, .s-step_title, .sv-step_title, .sv-step_body, .sv-q, .s-footer_lead, .footer_lead, .statement_cta, .s-footer_big, .footer_clock, .s-footer_social > a:not(.button), .footer_social > a:not(.button) { font-size: var(--t-xl) !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; }
+
+/* L: paragraphs */
+.result_text, .s-how_sub, .s-hero_text, .hero_text, .s-card_text { font-size: var(--t-l) !important; line-height: 1.2 !important; letter-spacing: 0 !important; }
+
+/* M: small text, lists, numbers */
+.s-step_text, .sv-a > p, .road_text, .about_col-list, .sv-step_list > div, .s-footer_label, .footer_label, .s-step_num, .sv-step_num, .road_num, .about_photo figcaption { font-size: var(--t-m) !important; line-height: 1.2 !important; letter-spacing: 0 !important; }
+
+/* labels: noth's "( who, what, where )" */
+.result_label, .s-label, .s-how_label, .sv-process_label, .sv-faq_label, .s-clients_label, .services_tag, .clients_card-name { font-size: var(--t-m) !important; line-height: 1.2 !important; letter-spacing: 0 !important; }
+.result_label::before, .s-label::before, .s-how_label::before, .sv-process_label::before, .sv-faq_label::before, .s-clients_label::before { content: '( '; }
+.result_label::after, .s-label::after, .s-how_label::after, .sv-process_label::after, .sv-faq_label::after, .s-clients_label::after { content: ' )'; }
+
+/* buttons: small caps-style like noth's btn text */
+.button { font-size: var(--t-s) !important; letter-spacing: .08em !important; text-transform: uppercase; }
+
+/* titles bold (request 2026-11-23); all other text stays Medium */
+.s-hero_title, .s-how_title, .sv-title, .s-services_statement, .outro_text, .road_lead,
+.result_lead, .result_title, .sv-intro_text, .about_col-title, .road_title, .statement_title, .process_text,
+.s-card_title, .s-step_title, .sv-step_title, .sv-q, .services_title, .footer_title, .s-footer_title, .hero_marquee,
+h1, h2, h3 { font-weight: 700 !important; }
+.result_label, .s-label, .s-how_label, .sv-process_label, .sv-faq_label, .s-clients_label { font-weight: 500 !important; }   /* labels stay Medium, even when they are h2 */
+
+/* SplitText measures Inter (opsz 32) a few px narrower than it renders; a split line must never wrap again */
+.split-line { white-space: nowrap; }
