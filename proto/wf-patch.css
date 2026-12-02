@@ -1,0 +1,6 @@
+/* Webflow-only additions (not in the prototype): CMS list wrappers must not break the flex row; --h per step (prototype used style="--h:N"). */
+.h-steps_row .w-dyn-list, .h-steps_row .w-dyn-items, .h-steps_row .w-dyn-item { display: contents; }
+.h-steps_row .w-dyn-item:nth-child(1) .h-step { --h: 340; }
+.h-steps_row .w-dyn-item:nth-child(2) .h-step { --h: 401; }
+.h-steps_row .w-dyn-item:nth-child(3) .h-step { --h: 458; }
+.h-steps_row .w-dyn-item:nth-child(4) .h-step { --h: 508; }
