@@ -1,0 +1,8 @@
+/* Webflow-only helpers for the Dees scripts (hero zoom, footer stickers, split lines) */
+.split-line { white-space: nowrap; }
+.footer_physics { position: absolute; inset: 0; pointer-events: none; }
+.footer_physics img { position: absolute; left: 0; top: 0; object-fit: contain; will-change: transform; filter: drop-shadow(0 10px 14px rgba(0,0,0,.18)); }
+.hero-zoom.is-zooming { scale: var(--hz) !important; translate: 0 var(--hy) !important; filter: blur(var(--hb)) opacity(var(--ho)) !important; }
+.hero-zoom-model.is-zooming > canvas, .hero-zoom-model.is-zooming > img { scale: var(--hz) !important; transform-origin: 50% calc(var(--dees-h, 100%) * .25); }
+.hero-zoom-model { filter: none !important; }
+.hero-zoom.hero-done, .hero-zoom-model.hero-done > * { visibility: hidden !important; }

@@ -134,10 +134,10 @@
 
   // Hero on scroll (after reddottours.com/destinations): the model zooms to 1.5 and blurs 40px over one screen, the words zoom to 1.1 and blur
   // 20px over half a screen; everything fades and keeps its place on screen. Values go to CSS variables (.hero-zoom in overlay.css).
-  const heroEl = document.querySelector('.h-hero, .v3-hero');
+  const heroEl = document.querySelector('.section_hero, [data-hero]');
   if (heroEl) {
-    const heroModel = document.querySelector('[data-hero-tilt]'), maxBlur = matchMedia('(pointer: coarse)').matches ? .35 : 1;   // phones: less blur (GPU)
-    const words = [...heroEl.querySelectorAll('.h-big, .h-marquee, .h-side, .h-icon, .v3-hero_word, .v3-hero_big, .v3-hero_text, .v3-hero_card')];
+    const heroModel = document.querySelector('[data-hero-tilt], .section_hero [data-character="hero"]'), maxBlur = matchMedia('(pointer: coarse)').matches ? .35 : 1;   // phones: less blur (GPU)
+    const words = [...heroEl.querySelectorAll('.hero_title, .hero_marquee, .hero_side, .hero_icon, .hero_outro, [data-hero-word]')];
     words.forEach(w => w.classList.add('hero-zoom')); if (heroModel) heroModel.classList.add('hero-zoom-model');
     const put = (e, p, zoom, blur, hy) => { const v = { hz: 1 + zoom * p, hb: blur * maxBlur * p + 'px', ho: 1 - p, hy: hy + 'px' };
       for (const k in v) e.style.setProperty('--' + k, v[k]);

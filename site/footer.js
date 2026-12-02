@@ -2,9 +2,9 @@
    The stickers drop in once the footer is being uncovered and can be pushed with the mouse; padded static walls around
    the title, texts and buttons keep them off the copy. Needs GSAP + ScrollTrigger + Matter. */
 (() => {
-  const foot = document.querySelector('.v3-footer'), scene = foot && foot.querySelector('.v3-footer_scene');
+  const foot = document.querySelector('footer[data-curve]'), scene = foot && foot.querySelector('.footer_scene');
   // shortcut: for now 10x the green asterisk (Leroy 2026-11-26) instead of the [data-particle-src] stickers; back to those when the new icon set is chosen
-  const srcs = scene ? Array(10).fill('img/v3/asterisk-green.svg') : [];
+  const srcs = scene ? Array(10).fill('https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b10129333a78180fb91082e_asterisk-green.svg') : [];
   if (!window.Matter || !window.gsap || !window.ScrollTrigger || !srcs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const { Engine, Bodies, Body, Composite } = Matter;
   const engine = Engine.create(); engine.gravity.y = 1;
@@ -16,7 +16,7 @@
     const w = foot.clientWidth, hh = foot.clientHeight, t = 200, pad = Math.max(18, w * .014);
     walls.push(Bodies.rectangle(w / 2, hh + t / 2, w * 2, t, { isStatic: true }),
                Bodies.rectangle(-t / 2, hh / 2, t, hh * 4, { isStatic: true }), Bodies.rectangle(w + t / 2, hh / 2, t, hh * 4, { isStatic: true }));
-    foot.querySelectorAll('.v3-footer_title, .v3-footer_lead, .v3-footer_label, .v3-footer_time, .v3-footer_social > *, .footer_cta, .footer_legal > *').forEach(el => {
+    foot.querySelectorAll('.footer_title, .footer_lead, .footer_label, .footer_time, .footer_social > *, .footer_bottom > .button, .footer_legal > *').forEach(el => {
       const b = rel(el); if (!b.w) return;
       walls.push(Bodies.rectangle(b.x + b.w / 2, b.y + b.h / 2, b.w + pad * 2, b.h + pad * 2, { isStatic: true, chamfer: { radius: pad } }));
     });
@@ -34,7 +34,7 @@
     pusher = Bodies.circle(-999, -999, size * .7, { isStatic: true }); Composite.add(engine.world, pusher);
   };
   // the page sheet scrolls away over the sticky footer: drop them in when its bottom is a little over halfway up
-  ScrollTrigger.create({ trigger: '.s-page', start: 'bottom 55%', refreshPriority: -1, onEnter: spawn });
+  ScrollTrigger.create({ trigger: [...document.querySelectorAll('[data-stack]')].pop(), start: 'bottom 55%', refreshPriority: -1, onEnter: spawn });
   let last = null;
   foot.addEventListener('pointermove', e => {
     if (!pusher) return; const f = foot.getBoundingClientRect(), x = e.clientX - f.left, y = e.clientY - f.top;
