@@ -138,3 +138,13 @@ body { font-weight: 700; color: #fff; }
 .result_body { flex: none; }
 .nav_component { left: var(--edge); right: auto; width: calc(1394 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); font-weight: 700; padding: 0; }
 .nav_component a { font-size: inherit; line-height: inherit; font-weight: 700; }
+/* footer: footer.css + overlay.css values of the prototype, on the Webflow Footer component classes */
+.footer_component { padding: 40px 0; }
+.footer_top { height: auto; padding: 0 var(--edge) calc(56 * var(--u)); width: 100%; }
+.footer_title { font-size: calc(98 * var(--u)); line-height: calc(96 * var(--u)); letter-spacing: calc(-2.94 * var(--u)); }
+.footer_lead { font-size: calc(36 * var(--u)); line-height: calc(42 * var(--u)); }
+.footer_bottom { align-items: center; padding: 0 var(--edge); width: 100%; }
+.footer_label { font-size: calc(21 * var(--u)); line-height: calc(48 * var(--u)); }
+.footer_time { font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.footer_bottom > .button:not(.is-blue) { position: absolute; left: calc(524 * var(--u)); top: 50%; transform: translateY(-50%); font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); }
+.footer_legal { display: grid; grid-template-columns: calc(395 * var(--u)) calc(395 * var(--u)) 1fr auto; padding: 0 var(--edge); width: 100%; font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); }
