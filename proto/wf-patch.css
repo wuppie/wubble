@@ -4,3 +4,10 @@
 .h-steps_row .w-dyn-item:nth-child(2) .h-step { --h: 401; }
 .h-steps_row .w-dyn-item:nth-child(3) .h-step { --h: 458; }
 .h-steps_row .w-dyn-item:nth-child(4) .h-step { --h: 508; }
+/* Webflow element defaults the prototype does not have (Webflow's base CSS beats the prototype's `*` reset) */
+body { font-size: 16px; line-height: normal; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin-top: 0; margin-bottom: 0; }
+ul, ol { padding-left: 0; }
+.w-inline-block { max-width: none; }
+.nav_component { padding: 0; }
+.h-step img { flex-shrink: 0; }   /* lazy-loaded image without width/height attrs would collapse in the short flex column */

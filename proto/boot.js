@@ -1,9 +1,11 @@
 /* Loads the prototype's CSS + JS literally, in the prototype's own order (route A). Base = folder of this file. */
 (() => {
   const base = document.currentScript.src.replace(/[^/]*$/, '');
-  const css = n => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + n; l.onload = l.onerror = r; document.head.appendChild(l); });
+  const css = n => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = /^https:/.test(n) ? n : base + n; l.onload = l.onerror = r; document.head.appendChild(l); });
   const js = n => new Promise(r => { const s = document.createElement('script'); s.src = base + n; s.onload = s.onerror = r; document.body.appendChild(s); });
-  Promise.all(['home.css', 'footer.css', 'overlay.css', 'wf-patch.css'].map(css)).then(() => document.fonts && document.fonts.ready).then(async () => {
+  // prototype <head>: Inter (opsz 14..32) from Google Fonts
+  [['preconnect','https://fonts.googleapis.com'],['preconnect','https://fonts.gstatic.com','anonymous']].forEach(([r,h,c]) => { const l = document.createElement('link'); l.rel = r; l.href = h; if (c) l.crossOrigin = c; document.head.appendChild(l); });
+  Promise.all(['https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;14..32,600;14..32,700&display=swap', 'home.css', 'footer.css', 'overlay.css', 'wf-patch.css'].map(css)).then(() => document.fonts && document.fonts.ready).then(async () => {
     window.__deesCss = true;
     // Webflow image elements cannot point at external URLs: the prototype's picsum placeholders are set here (same URLs as index.html)
     ['zen','plus','gamma','wijchen','sticky','foedsie','euromaxx','pyra','zen2','plus2','gamma2','wijchen2','sticky2','foedsie2'].forEach((k, i) => { const im = document.querySelectorAll('.h-wheel_card img')[i]; if (im) im.src = 'https://picsum.photos/seed/dees-' + k + '/480/480'; });
