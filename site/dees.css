@@ -113,3 +113,12 @@ img { max-width: none; }
 .clients_card:nth-child(12) { background: #eee url(https://picsum.photos/seed/dees-wijchen2/480/480) center / cover; }
 .clients_card:nth-child(13) { background: #eee url(https://picsum.photos/seed/dees-sticky2/480/480) center / cover; }
 .clients_card:nth-child(14) { background: #eee url(https://picsum.photos/seed/dees-foedsie2/480/480) center / cover; }
+/* resets of Webflow's own class styles (max-width, padding, grid, radius) so the prototype layout wins */
+.section_hero .hero_component { display: block; min-height: 0; padding: 0; }
+.hero_side, .clients_content, .about_text, .result_body { max-width: none; }
+.hero_marquee-text { margin-right: 0; }
+.hero_outro { max-width: none; margin: 0; grid-row-gap: 0; }
+.clients_component { display: block; min-height: 0; padding: 0; }
+.about_cols { grid-column-gap: 0; }
+.steps_card { border-radius: 0; min-height: 0; grid-row-gap: 0; }
+.steps_climber { top: auto; width: auto; }
