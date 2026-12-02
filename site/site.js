@@ -1,5 +1,5 @@
 document.head.insertAdjacentHTML("beforeend", "<link rel=stylesheet href=\"" + document.currentScript.src.replace("site.js", "wf.css") + "\">");   // Webflow: helper css next to this file
-document.head.insertAdjacentHTML("beforeend", "<link rel=stylesheet href=\""+document.currentScript.src.replace("site.js","dees.css")+"\">");   // Webflow layout css
+const __l=document.createElement("link");__l.rel="stylesheet";__l.href=document.currentScript.src.replace("site.js","dees.css");window.__deesCss=new Promise(r=>{__l.onload=__l.onerror=r;setTimeout(r,4000)});document.head.appendChild(__l);   // Webflow layout css; text splitting waits for it
 if(document.querySelector("[data-steps]")){const h=document.createElement("script");h.src=document.currentScript.src.replace("site.js","home.js");document.body.appendChild(h);}   // Home-only animations
 /* Shared motion for the Dees subpages (services.html, service.html) — same language as the homepage.
    Everything is attribute-driven so the Webflow build can reuse it:
@@ -43,7 +43,7 @@ if(document.querySelector("[data-steps]")){const h=document.createElement("scrip
   }
 
   // wait for both weights: bold titles load lazily, and splitting lines before they arrive leaves ragged line breaks
-  Promise.all(['500 1em Inter', '700 1em Inter'].map(f => document.fonts.load(f))).catch(() => {}).then(() => document.fonts.ready).then(() => {
+  Promise.all([window.__deesCss, ...['500 1em Inter', '700 1em Inter'].map(f => document.fonts.load(f))]).catch(() => {}).then(() => document.fonts.ready).then(() => {
     // line reveals
     if (window.SplitText) document.querySelectorAll('[data-split]').forEach(el => {
       new SplitText(el, { type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'split-line',
