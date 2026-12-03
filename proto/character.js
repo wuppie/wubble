@@ -171,6 +171,9 @@ function studioEnv(r) {
   box(0xffead8, 4.2, 6, 6, -5, 4, 6); box(0xffeee8, 1.2, 5, 5, 6, 1.5, 4); box(0xfff6f0, 1.5, 8, 5, 0, 8, 0); box(0xffe4d2, 2.6, 2.5, 7, 6, 3, -5); box(0xdfe8ff, 2.4, 2.5, 7, -6, 3, -5); box(0xffd2bd, .8, 8, 4, 0, -5, 4);
   const p = new THREE.PMREMGenerator(r), t = p.fromScene(s, .06).texture; p.dispose(); return t;
 }
+// a Studio model on the hero is used by every figure on the page, with its own textures and look
+const studioOf = h => { const u = h && h.getAttribute('data-model'); return u && /studio-v[0-9]+/.test(u) ? u : null; };
+const studioLook = (h, st, o) => h.hasAttribute('data-look') ? import('../js/dees-look.js').then(m => m.applyDeesLook(THREE, RoomEnvironment, st.r, st.scene, o)).catch(e => console.warn('[dees-character] look failed', e)) : null;
 function prep(obj, studio) {
   obj.traverse(o => {
     if (!o.isMesh) return;
@@ -512,7 +515,8 @@ async function cta(el, heroEl) {
   const gsap = await wait(() => window.gsap);
   const ctaSel = '[data-character="cta"]';
   let poster = el.querySelector('[data-character-poster]');
-  const modelUrl = el.getAttribute('data-model') || (heroEl && (heroEl.getAttribute('data-model') || heroEl.getAttribute('data-anim-preload')));
+  const studio = studioOf(heroEl);
+  const modelUrl = studio || el.getAttribute('data-model') || (heroEl && (heroEl.getAttribute('data-model') || heroEl.getAttribute('data-anim-preload')));
   const texUrl = el.getAttribute('data-texture') || (heroEl && heroEl.getAttribute('data-texture'));
   const flip = (el.getAttribute('data-texture-flip') || (heroEl && heroEl.getAttribute('data-texture-flip'))) !== 'false';
   const walkUrl = el.getAttribute('data-anim-walk'), kickUrl = el.getAttribute('data-anim-kick');
@@ -537,12 +541,13 @@ async function cta(el, heroEl) {
     if (r.height && r.top < vh - share * Math.min(vh, r.height) + margin && r.bottom > -margin) { clearInterval(t); res(); } }, 120); });
   await inView(1400, 0);
   let base; try { base = await loadFBX(modelUrl); } catch (e) { console.warn('[dees-character] cta model failed', e); canvas.remove(); return; }
-  const model = SkeletonUtils.clone(base); prep(model);
+  const model = SkeletonUtils.clone(base); prep(model, !!studio);
   if (el.hasAttribute('data-cape')) capeFlutter(model);
   model.position.set(0, 0, 0);
   const pivot = new THREE.Group(); pivot.add(model); st.scene.add(pivot);
-  loadTex(texUrl, flip).then(t => applyTex(model, t)).catch(() => {});
-  const no = normalOpts(el.hasAttribute('data-normal-map') ? el : heroEl); loadTex(no.url, flip, true).then(n => applyTex(model, null, n, no.scale)).catch(() => {});
+  if (studio) await studioLook(heroEl, st, model);
+  if (!studio) loadTex(texUrl, flip).then(t => applyTex(model, t)).catch(() => {});
+  const no = normalOpts(studio ? null : el.hasAttribute('data-normal-map') ? el : heroEl); loadTex(no.url, flip, true).then(n => applyTex(model, null, n, no.scale)).catch(() => {});
   const h = fit(model) || 180;
   const mixer = new THREE.AnimationMixer(model);
   const useFly = el.hasAttribute('data-anim-fly');
@@ -648,13 +653,15 @@ async function climber(el, heroEl) {
   const st = stage(canvas);
   const cam = new THREE.OrthographicCamera(0, 1, 0, -1, -5000, 5000); cam.position.z = 1000;
   const draw = softLayer(st), src = heroEl || el;
-  let base; try { base = await loadFBX(el.getAttribute('data-model') || src.getAttribute('data-model') || src.getAttribute('data-anim-preload')); }
+  let base; try { base = await loadFBX(studioOf(src) || el.getAttribute('data-model') || src.getAttribute('data-model') || src.getAttribute('data-anim-preload')); }
   catch (e) { console.warn('[dees-character] climber model failed', e); canvas.remove(); return; }
-  const model = SkeletonUtils.clone(base); prep(model);
+  const studio = !!studioOf(src);
+  const model = SkeletonUtils.clone(base); prep(model, studio);
   const flip = (src.getAttribute('data-texture-flip') || '') !== 'false';
-  loadTex(el.getAttribute('data-texture') || src.getAttribute('data-texture'), flip).then(t => applyTex(model, t)).catch(() => {});
+  if (!studio) loadTex(el.getAttribute('data-texture') || src.getAttribute('data-texture'), flip).then(t => applyTex(model, t)).catch(() => {});
   const h = fit(model) || 180;
   const body = new THREE.Group(); body.add(model); st.scene.add(body); el.__deesModel = model;
+  if (studio) await studioLook(src, st, model);
   const mixer = new THREE.AnimationMixer(model);
   const clip = async url => { if (!url) return null; try { return mixer.clipAction(clipOf(await loadFBX(url), model)); } catch (e) { return null; } };
   const [walk, idle, dance, jump] = await Promise.all([clip(el.getAttribute('data-anim-walk')), clip(el.getAttribute('data-anim-idle') || src.getAttribute('data-anim-idle')), clip(el.getAttribute('data-anim-dance')), clip(el.getAttribute('data-anim-jump'))]);
