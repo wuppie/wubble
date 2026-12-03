@@ -13,3 +13,5 @@ ul, ol { padding-left: 0; }
 .h-step img { flex-shrink: 0; }   /* lazy-loaded image without width/height attrs would collapse in the short flex column */
 /* Services: CMS wrappers must not break the card row */
 .v3-cards .w-dyn-list, .v3-cards .w-dyn-items, .v3-cards .w-dyn-item { display: contents; }
+/* Webflow sets html{height:100%}: Lenis then never sees the page grow (pin spacers) and stops scrolling halfway */
+html { height: auto; }

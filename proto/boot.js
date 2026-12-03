@@ -7,6 +7,8 @@
   [['preconnect','https://fonts.googleapis.com'],['preconnect','https://fonts.gstatic.com','anonymous']].forEach(([r,h,c]) => { const l = document.createElement('link'); l.rel = r; l.href = h; if (c) l.crossOrigin = c; document.head.appendChild(l); });
   // extra/combo classes travel as data-cls (Webflow cannot set them on build)
   document.querySelectorAll('[data-cls]').forEach(e => e.classList.add(...e.dataset.cls.split(' ')));
+  // Webflow drops data-* on image elements: restore the poster marker (hides the poster once the 3D model shows)
+  document.querySelectorAll('[data-character] > img').forEach(i => i.setAttribute('data-character-poster', ''));
   const page = document.querySelector('.v3-services') ? 'services' : 'home';
   Promise.all(['https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;14..32,600;14..32,700&display=swap', page + '.css', 'footer.css', 'overlay.css', 'wf-patch.css'].map(css)).then(() => document.fonts && document.fonts.ready).then(async () => {
     window.__deesCss = true;
