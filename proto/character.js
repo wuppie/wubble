@@ -495,7 +495,7 @@ async function hero(el) {
       look.head.rotation.y += cur.x * LOOK.yaw * .6; look.neck.rotation.y += cur.x * LOOK.yaw * .4;
       look.head.rotation.x += cur.y * LOOK.pitch * .6; look.neck.rotation.x += cur.y * LOOK.pitch * .4; }
     base.rotation.y = (el.__spin || 0) * Math.PI * 2;   // page can spin her (turns), e.g. on scroll
-    if (landed) heroFrame(st, canvas, el, h, .8, .94); else frame(st, canvas, h, .8, .94);
+    if (landed) heroFrame(st, canvas, el, h, .66, .80); else frame(st, canvas, h, .66, .80);
     const o = { w: canvas.clientWidth || 1, h: canvas.clientHeight || 1, boxH: landed ? st.boxH : 0, shadow: HERO_SHADOW() };
     if (!st.warm) { st.warm = true; draw({ ...o, blur: 10, alpha: .5 }); draw({ ...o, melt: true }); }   // build the blur shaders now, not on the first scroll
     bt += dt; if (bt >= .18) bt = Math.random() < .15 ? -.08 : -3 - 4 * Math.random();   // now and then straight again
