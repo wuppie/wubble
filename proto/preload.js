@@ -9,7 +9,7 @@
   el.setAttribute('data-preloader', ''); el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Loading');
   // layout after foyer-loader: asterisk ( frame ) percent
   const F = 'var(--f)', paren = flip => `<svg viewBox="0 0 68 224" style="height:${F};margin:0 calc(${F}*.08);${flip ? 'transform:scaleX(-1)' : ''}"><path d="M38 0H68C45 33 33 71 33 112S45 191 68 224H38C13 191 0 153 0 112S13 33 38 0Z"/></svg>`;
-  el.style.cssText = '--f:min(24vw,200px);position:fixed;inset:0;z-index:999;background:#0d0d0d;color:#f4f3ef;fill:#f4f3ef';
+  el.style.cssText = '--f:min(24vw,200px);position:fixed;inset:0;z-index:999;background:#0fea59;color:#001be5;fill:#001be5';
   const side = 'position:absolute;top:50%;display:flex;align-items:center;transform:translateY(-50%)';
   el.innerHTML = `<div style="${side};right:calc(50% + ${F}/2)"><svg viewBox="-50 -50 100 100" style="width:calc(${F}*.38);margin-right:calc(${F}*.08)">${[0, 60, 120, 180, 240, 300].map(d => `<path d="M-6 0L-11-48H11L6 0Z" transform="rotate(${d})"/>`).join('')}</svg>${paren()}</div>
     <div data-preloader-frame style="position:absolute;left:calc(50% - ${F}/2);top:calc(50% - ${F}/2);width:${F};height:${F};background:#001be5;border-radius:4px"></div>
