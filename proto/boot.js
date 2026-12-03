@@ -20,7 +20,7 @@
     // the prototype's service page has no footer stagger
     if (page === 'service') document.querySelectorAll('.v3-footer_top, .v3-footer_bottom, .footer_legal').forEach(e => e.removeAttribute('data-stagger'));
     // btn-hover is `defer` in the prototype, so it runs last: overlay.js buttons must exist
-    for (const n of ['site.js', 'footer.js', page + '.js', 'overlay.js', 'btn-hover.js']) await js(n);
+    for (const n of ['site.js', 'footer.js', page + '.js', 'overlay.js', 'btn-hover.js', 'transition.js']) await js(n);
     import(base + 'character.js');
     if (page === 'about') import(base + 'cloth.js');
   });
