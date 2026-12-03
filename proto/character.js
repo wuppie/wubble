@@ -173,7 +173,9 @@ function studioEnv(r) {
 }
 // a Studio model on the hero is used by every figure on the page, with its own textures and look
 const studioOf = h => { const u = h && h.getAttribute('data-model'); return u && /studio-v[0-9]+/.test(u) ? u : null; };
-const studioLook = (h, st, o) => h.hasAttribute('data-look') ? import('../js/dees-look.js').then(m => m.applyDeesLook(THREE, RoomEnvironment, st.r, st.scene, o)).catch(e => console.warn('[dees-character] look failed', e)) : null;
+// SkeletonUtils.clone shares materials, and patching one twice breaks its shader: each figure gets its own copy
+const ownMats = o => { o.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(x => x.clone()) : m.material.clone(); }); return o; };
+const studioLook = (h, st, o) => h.hasAttribute('data-look') ? import('../js/dees-look.js').then(m => m.applyDeesLook(THREE, RoomEnvironment, st.r, st.scene, ownMats(o))).catch(e => console.warn('[dees-character] look failed', e)) : null;
 function prep(obj, studio) {
   obj.traverse(o => {
     if (!o.isMesh) return;
