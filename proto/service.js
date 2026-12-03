@@ -17,7 +17,7 @@
     return { x: k.right - c.left - 40 * U(), y: r.top - c.top + r.height / 2 + 250 * U() }; };   // feet half her height (500) below the panel's middle   // left of the centre line: she stands over the card's right edge and covers part of it
   (function sync() {
     requestAnimationFrame(sync);
-    const pr = proc.getBoundingClientRect(); if (pr.top > innerHeight || pr.bottom < 0) return;   // off screen
+    const pr = proc.getBoundingClientRect(); if (innerWidth < 768 || pr.top > innerHeight || pr.bottom < 0) return;   // off screen, or phone (steps simply stacked)
     let cur = 0, k = 1;
     while (k < rows.length && rows[k].getBoundingClientRect().top <= 1) cur = k++;
     rows.forEach((r, i) => { const v = i < cur ? 'hidden' : ''; if (r.style.visibility !== v) r.style.visibility = v; });   // fully covered panels need no drawing
@@ -34,7 +34,7 @@
     }
     climber.deesPos = { x: at.x, y: at.y - pos.lift, state: pos.state || 'idle' };
   })();
-  if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (window.gsap && window.ScrollTrigger && innerWidth >= 768 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Mixamo 'Jumping Down' (one-shot, ~3 s) each time a new step takes over; back to idle after it
     let jumpT; const hop = window.hopDees = () => { pos.state = 'jump'; clearTimeout(jumpT); jumpT = setTimeout(() => { pos.state = 'idle'; }, 1800); };
     const drawList = row => row.querySelectorAll('.sv-list li').forEach((li, i) => gsap.to(li, { '--draw': 1, duration: .8, delay: .15 + i * .08, ease: 'power3.out', overwrite: true }));

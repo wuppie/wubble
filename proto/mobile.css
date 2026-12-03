@@ -102,3 +102,46 @@
   html .s-step_title { font-size: 22px !important; line-height: 25px !important; }
   html .s-step_text { font-size: 16px !important; line-height: 23px !important; }
 }
+
+/* ---- about + service detail ---- */
+@media (max-width: 767px) {
+  .v3-hero_card, .sv-climber, .sv-divider, .sv-row_line { display: none !important; }
+  .ab-cloth ~ * .v3-hero_frame, .v3-hero_frame { max-width: 100%; }
+  .v3-hero .v3-hero_big { width: 100%; left: 0 !important; top: 0 !important; text-align: center; font-size: 13vw; line-height: 1.1; white-space: normal; color: var(--green); z-index: 1; }
+  html .v3-label { width: auto; font-size: 15px; line-height: 20px; }
+  .sv-process, .ab-cloth { height: auto; }
+  .ab-cloth { height: 130vw; }
+  .ab-cloth_stage { position: relative; height: 100%; }
+  .sv-pin { position: static; height: auto; overflow: visible; }
+  .sv-stage { position: static; }
+  .sv-stage .v3-label { position: static; padding: 32px 20px 0; color: var(--blue); background: var(--white); }
+  html .sv-row { position: relative; inset: auto; visibility: visible !important; box-shadow: none; }
+  .sv-row_in { flex-direction: column; height: auto; gap: 24px; padding: 32px 20px; }
+  .sv-media, .sv-content { width: 100%; padding: 0; gap: 12px; }
+  .sv-card { width: 100%; height: 56vw; }
+  .sv-card .sv-num { left: 16px; font-size: 80px; }
+  .sv-caption { font-size: 14px; line-height: 20px; }
+  .sv-kicker, .sv-list_label { font-size: 14px; line-height: 20px; margin-bottom: 8px; }
+  .sv-list_label { margin-top: 24px; }
+  .sv-title { width: auto; font-size: 26px; line-height: 30px; margin-bottom: 12px; }
+  .sv-lead { width: auto; font-size: 16px; line-height: 24px; }
+  .sv-list { width: 100%; }
+  .sv-list li { font-size: 16px; line-height: 22px; padding: 10px 0; }
+  .sv-list li + li::before { transform: none; }
+  .sv-faq { padding: 48px 20px; }
+  .sv-faq_inner { flex-direction: column; gap: 24px; }
+  .sv-faq_side, .sv-faq_list { width: 100%; }
+  .sv-faq_label { font-size: 15px; line-height: 20px; }
+  .sv-faq_list { gap: 20px; }
+  .sv-q { font-size: 20px; line-height: 26px; }
+  .sv-a p { font-size: 16px; line-height: 24px; padding-top: 12px; }
+  .ab-result { padding: 56px 20px; }
+  .ab-result_label { font-size: 15px; line-height: 20px; }
+  .ab-result_lead { width: 100%; font-size: 28px; line-height: 32px; }
+  .ab-stats { width: 100%; height: auto; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  html .ab-stats .ab-stat { position: static; width: 100%; padding: 28px 24px; }
+  .ab-num { font-size: 40px; line-height: 44px; }
+  .ab-what { font-size: 22px; line-height: 28px; padding: 6px 0 0; white-space: normal; }
+  .ab-stat img { display: none; }
+  .ab-note { position: static; width: 100%; font-size: 15px; line-height: 22px; }
+}
