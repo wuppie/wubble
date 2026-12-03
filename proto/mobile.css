@@ -1,0 +1,71 @@
+/* Phones only. The pages scale from the 1728px design (--u), which makes type 4-6px here: real sizes below. Loaded last. */
+@media (max-width: 767px) {
+  /* header */
+  .s-page a.w--current, .h-menu ~ a { font-size: 14px !important; }
+
+  /* hero */
+  html .h-side { display: none !important; }
+  .h-hero { height: 170vh; }
+  .h-hero .h-big { bottom: calc(148vh - 635 * var(--u) + .2em); }
+  .h-hero .h-marquee { margin-top: 22vh; }
+  html .h-dees { top: calc(18vh - 65 * var(--u)); }
+  .h-outro { top: 120vh; }
+  .h-outro_text { width: 88vw; min-height: 0; font-size: 28px; line-height: 30px; }
+  .h-btn, .v3-btn { font-size: 16px; line-height: 20px; padding: 14px 18px; border-radius: 14px; }
+
+  /* clients */
+  /* sections as tall as their content, not a screen each */
+  .h-clients { height: auto; }
+  .h-clients_stage { position: relative; height: 620px; }
+  .h-clients_content { top: 300px; }
+  .h-wheel_card { width: 30vw; }
+  .h-clients_title { font-size: 40px; line-height: 44px; white-space: normal; }
+  .h-clients_content { gap: 20px; }
+  .h-clients_text { width: 86vw; font-size: 16px; line-height: 24px; }
+
+  /* about */
+  .h-about { padding: 48px 20px 64px; min-height: 0; }
+  .h-about_row { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0; }
+  .h-about_num { font-size: 80px; line-height: 1; order: 0; }
+  .h-about_mid { order: 1; width: 100%; height: auto; padding-top: 55vw; }
+  .h-about_text { font-size: 18px; line-height: 27px; padding: 0 0 32px; }
+  .h-about_cols { width: 100%; min-height: 0; flex-direction: column; gap: 32px; }
+  .h-col { padding: 0; gap: 12px; }
+  .h-col h3 { font-size: 22px; line-height: 26px; }
+  .h-col ul, .h-col.is-likes ul, .h-col.is-is ul, .h-col.is-trusted ul { width: 100%; font-size: 16px; line-height: 22px; gap: 6px; }
+
+  /* staircase: four steps stay side by side (Dees climbs them), only the step title fits */
+  .h-steps { height: calc(600px + 110vh); }
+  .h-steps_stage { height: 600px; padding: 72px 12px 24px; gap: 24px; }
+  .h-steps_title { width: 100%; padding-left: 8px; font-size: 28px; line-height: 31px; }
+  .h-steps_row { gap: 6px; }
+  .h-step { padding: 0 6px 12px; }
+  .h-climber { height: 460px; }
+  .h-step img { width: 18px; height: 18px; margin-bottom: 8px; }
+  .h-step_title { width: auto; padding: 0; font-size: 10px; line-height: 13px; overflow-wrap: anywhere; hyphens: auto; }
+  .h-step_text { display: none; }
+
+  /* result */
+  .v3-result { flex-direction: column; gap: 20px; padding: 80px 20px; }
+  .v3-result_label, .v3-result_body, .v3-result_lead, .v3-result_text { width: 100%; }
+  .v3-result_label { font-size: 15px; line-height: 20px; }
+  .v3-result_body { gap: 18px; }
+  .v3-result_lead { font-size: 32px; line-height: 35px; }
+  .v3-result_text { font-size: 16px; line-height: 24px; }
+  .v3-result_title { font-size: 20px; line-height: 27px; }
+  .v3-buttons { flex-wrap: wrap; gap: 12px; }
+
+  /* footer: texts stacked on top, Dees below them */
+  .v3-footer, .footer_component { justify-content: flex-start; gap: 16px !important; padding: 72px 0 16px !important; }
+  html .footer_top, html .v3-footer_top { flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 20px 16px !important; }
+  .footer_title, .v3-footer_title { font-size: 36px !important; line-height: 38px !important; letter-spacing: -1px !important; }
+  .footer_lead, .v3-footer_lead { width: 100% !important; font-size: 16px !important; line-height: 22px !important; }
+  html .footer_bottom, html .v3-footer_bottom { flex-wrap: wrap; gap: 12px; padding: 0 20px !important; }
+  .v3-footer_label { font-size: 13px; line-height: 20px; }
+  .v3-footer_time { font-size: 18px; line-height: 22px; }
+  html .footer_cta { position: static !important; transform: none !important; font-size: 15px; line-height: 20px; padding: 12px 14px; border-radius: 14px; }
+  .footer_social, .v3-footer_social { gap: 8px; }
+  .footer_social a, .v3-footer_social a { font-size: 15px !important; line-height: 20px !important; padding: 10px 14px !important; border-radius: 12px; }
+  html .footer_legal { grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 0 20px !important; font-size: 12px; line-height: 18px; }
+  .v3-footer_scene { top: 46% !important; }
+}

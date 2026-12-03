@@ -99,7 +99,7 @@
 
   // staircase: the stage is sticky while the section is held; Dees walks from step to step and climbs up each one, the step she stands on turns blue
   const sec = document.querySelector('[data-steps]'), steps = [...sec.querySelectorAll('.h-step')], climber = sec.querySelector('[data-character="climber"]');
-  const SU = () => Math.min(innerWidth / 1728, innerHeight / 1184);   // the staircase's own unit (see .h-steps)
+  const SU = () => Math.min(innerWidth / (innerWidth < 768 ? 900 : 1728), innerHeight / 1184);   // phones: taller steps, bigger Dees   // the staircase's own unit (see .h-steps)
   const size = () => climber.setAttribute('data-height', (SU() * 380 / climber.offsetHeight).toFixed(4));   // Dees ~380 tall (was 290; Leroy: a bit bigger)
   size(); addEventListener('resize', size);
   // scroll behaviour of the v2 staircase (index-v2-old.html), without its WebGL background:
