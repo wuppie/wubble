@@ -171,7 +171,7 @@ function studioEnv(r) {
   box(0xffead8, 4.2, 6, 6, -5, 4, 6); box(0xffeee8, 1.2, 5, 5, 6, 1.5, 4); box(0xfff6f0, 1.5, 8, 5, 0, 8, 0); box(0xffe4d2, 2.6, 2.5, 7, 6, 3, -5); box(0xdfe8ff, 2.4, 2.5, 7, -6, 3, -5); box(0xffd2bd, .8, 8, 4, 0, -5, 4);
   const p = new THREE.PMREMGenerator(r), t = p.fromScene(s, .06).texture; p.dispose(); return t;
 }
-function prep(obj) {
+function prep(obj, studio) {
   obj.traverse(o => {
     if (!o.isMesh) return;
     o.frustumCulled = false;
@@ -190,7 +190,7 @@ function prep(obj) {
       if ('shininess' in m) { m.shininess = 12; m.specular && m.specular.set(0x161616); }
       // white rims on the black hair: the Fresnel specular of the direct lights flares up at every grazing curl edge. Keep a quarter of it
       // (a soft sheen) and make the surface a bit more matte; diffuse light and colours stay as they are.
-      if (m.isMeshStandardMaterial && !m.userData.softSpec) {
+      if (!studio && m.isMeshStandardMaterial && !m.userData.softSpec) {
         m.userData.softSpec = true; m.roughness = Math.max(m.roughness, .85);
         const prev = m.onBeforeCompile;
         m.onBeforeCompile = (sh, r) => { if (prev) prev(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n  reflectedLight.directSpecular *= 0.25;'); };
@@ -199,7 +199,7 @@ function prep(obj) {
       }
     });
     // inner "backing" shell: same skinned mesh pushed slightly inward, dark hair colour — fills the gaps between hair curls
-    if (o.isSkinnedMesh && !o.userData.backed) {
+    if (!studio && o.isSkinnedMesh && !o.userData.backed) {
       o.userData.backed = true;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
       o.userData.backInset = (o.geometry.boundingBox.max.y - o.geometry.boundingBox.min.y) * 0.0035;
@@ -411,7 +411,8 @@ async function hero(el) {
 
   const st = stage(canvas), draw = softLayer(st);
   const modelUrl = el.getAttribute('data-model') || preloadUrl;
-  const texUrl = el.getAttribute('data-texture'), flip = el.getAttribute('data-texture-flip') !== 'false';
+  const studio = /studio-v8/.test(modelUrl);
+  const texUrl = studio ? null : el.getAttribute('data-texture'), flip = el.getAttribute('data-texture-flip') !== 'false';
   let pm = 0, pc = 0, pt = texUrl ? 0 : 1, p2 = 0;
   const prog = () => emit('dees:char-progress', { p: Math.min(1, pm * .55 + pc * .15 + pt * .12 + p2 * .18) });
   let base, danceSrc, tex;
@@ -425,10 +426,12 @@ async function hero(el) {
   pc = 1; prog();
   el = liveEl(heroSel, el); poster = el.querySelector('[data-character-poster]');
   if (!inPreloader && canvas.parentNode !== el) el.appendChild(canvas);
-  prep(base); applyTex(base, tex); st.scene.add(base);
-  const no = normalOpts(el); loadTex(no.url, flip, true).then(n => applyTex(base, null, n, no.scale)).catch(() => {});
+  prep(base, studio); applyTex(base, tex); st.scene.add(base);
+  const no = normalOpts(studio ? null : el); loadTex(no.url, flip, true).then(n => applyTex(base, null, n, no.scale)).catch(() => {});
   el.__deesBase = base; el.__deesTex = tex;
   const h = fit(base) || 180;
+  // data-look: after prep + fit; a failed import keeps the standard lights
+  if (el.hasAttribute('data-look')) await import('../js/dees-look.js').then(m => m.applyDeesLook(THREE, RoomEnvironment, st.r, st.scene, base)).catch(e => console.warn('[dees-character] look failed', e));
   const mixer = new THREE.AnimationMixer(base);
   const dance = mixer.clipAction(clipOf(danceSrc || base, base)); dance.play();
   let idle = null, landed = !inPreloader, switched = false;
