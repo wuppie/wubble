@@ -8,6 +8,19 @@
   const h3d = document.querySelector('[data-character="hero"]');
   if (h3d) { ['data-model', 'data-anim-idle', 'data-anim-preload'].forEach(a => h3d.getAttribute(a) && hint('preload', h3d.getAttribute(a), 'fetch')); hint('modulepreload', 'https://esm.sh/three@0.186.1'); }
   const pre = js('preload.js');
+  // counter on the green page-transition curtain (preloader style). On <html>: body is still hidden on arrival.
+  window.__deesCounter = (from) => {
+    const el = document.createElement('div'); el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = '--f:min(24vw,200px);position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;gap:calc(var(--f)*.1);pointer-events:none;color:#001be5;fill:#001be5;opacity:0;transition:opacity .35s';
+    const paren = flip => `<svg viewBox="0 0 68 224" style="height:var(--f);${flip ? 'transform:scaleX(-1)' : ''}"><path d="M38 0H68C45 33 33 71 33 112S45 191 68 224H38C13 191 0 153 0 112S13 33 38 0Z"/></svg>`;
+    el.innerHTML = `<svg viewBox="-50 -50 100 100" style="width:calc(var(--f)*.38)">${[0, 60, 120, 180, 240, 300].map(d => `<path d="M-6 0L-11-48H11L6 0Z" transform="rotate(${d})"/>`).join('')}</svg>${paren()}<span style="min-width:3.2em;text-align:center;font:600 calc(var(--f)*.2)/1 Inter,sans-serif;font-variant-numeric:tabular-nums">${from}%</span>${paren(true)}`;
+    document.documentElement.appendChild(el);
+    const n = el.querySelector('span'); let v = from, goal = from < 50 ? 50 : 99;
+    const t = setInterval(() => { v += (goal - v) * (goal === 100 ? .4 : .08); n.textContent = Math.round(v) + '%'; }, 40);
+    requestAnimationFrame(() => { el.style.opacity = '1'; });
+    return { done() { goal = 100; setTimeout(() => { el.style.opacity = '0'; setTimeout(() => { clearInterval(t); el.remove(); }, 400); }, 250); }, drop() { clearInterval(t); el.remove(); } };
+  };
+  if (document.documentElement.classList.contains('is-curtain')) window.__deesCount = window.__deesCounter(50);
   // prototype <head>: Inter (opsz 14..32) from Google Fonts
   [['preconnect','https://fonts.googleapis.com'],['preconnect','https://fonts.gstatic.com','anonymous']].forEach(([r,h,c]) => { const l = document.createElement('link'); l.rel = r; l.href = h; if (c) l.crossOrigin = c; document.head.appendChild(l); });
   // extra/combo classes travel as data-cls (Webflow cannot set them on build)

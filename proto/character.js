@@ -388,6 +388,20 @@ function heroFrame(st, canvas, el, h, frac, feet) {
   st.cam.setViewOffset(w, boxH, 0, 0, w, ch);   // (also updates the projection)
 }
 
+// preloader: head and shoulders fill the frame. The figure box has its head at .14 of the height (frac .66, feet .80), crop centre .29.
+// k = 1 framed portrait, 0 free; clip is in unscaled canvas px
+function clipTo(canvas, w, h, side, k) {
+  const x = Math.max(0, (w - side) / 2) * k, y = (.29 * h - side / 2) * k, b = (h - .29 * h - side / 2) * k;
+  canvas.style.clipPath = k ? `inset(${y}px ${x}px ${b}px ${x}px)` : 'none';
+}
+function portrait(canvas, w, h) {
+  const f = document.querySelector('[data-preloader-frame]'); if (!f) return;
+  const r = f.getBoundingClientRect(), side = .3 * h, s = r.width / side;
+  window.gsap.set(canvas, { left: r.left + r.width / 2, top: r.top + r.height / 2 + .21 * h * s, scale: s });
+  canvas.style.background = '#001be5';
+  clipTo(canvas, w, h, side, 1);
+}
+
 // ---------------- HERO ----------------
 const LOOK = { yaw: .6, pitch: .35 };   // max head turn toward the mouse (radians, neck + head together); signs measured on the Mixamo bones
 async function hero(el) {
@@ -406,11 +420,12 @@ async function hero(el) {
       const r = liveEl(heroSel, el).getBoundingClientRect();
       const w = r.width > 10 ? r.width : Math.min(innerHeight, innerWidth) * .78, hh = r.height > 10 ? r.height : w;
       canvas.style.width = w + 'px'; canvas.style.height = hh + 'px';
+      portrait(canvas, w, hh);
     };
     canvas.style.cssText = 'position:fixed;left:50%;top:50%;display:block;pointer-events:none;z-index:1000;opacity:0;';
-    sizeToHero();
-    gsap.set(canvas, { xPercent: -50, yPercent: -50, scale: .6 });
     document.body.appendChild(canvas);
+    gsap.set(canvas, { xPercent: -50, yPercent: -50 });
+    sizeToHero();
     const onRs = () => { if (!window.__deesPreloaderDone) sizeToHero(); else removeEventListener('resize', onRs); };
     addEventListener('resize', onRs);
   } else { canvas.style.cssText = innerCss + 'opacity:0;'; el.appendChild(canvas); }
@@ -470,6 +485,9 @@ async function hero(el) {
     if (poster) poster.style.visibility = 'hidden';
     toIdle();
     gsap.set(canvas, { width: r.width, height: r.height });   // left/top stay the centre (xPercent -50)
+    const frameK = { k: 1 };   // the frame opens while she zooms out; its blue is the page's blue
+    gsap.to(frameK, { k: 0, duration: 1.4, ease: 'power3.inOut', onUpdate: () => clipTo(canvas, r.width, r.height, .3 * r.height, frameK.k) });
+    gsap.to(canvas, { backgroundColor: 'rgba(0,27,229,0)', duration: .9, delay: .5 });
     gsap.to(canvas, { left: r.left + r.width / 2, top: r.top + r.height / 2, scale: 1, duration: 1.4, ease: 'power3.inOut',
       onComplete: () => { el = liveEl('[data-character="hero"]', el); poster = el.querySelector('[data-character-poster]'); el.appendChild(canvas); canvas.style.cssText = innerCss; gsap.set(canvas, { clearProps: 'transform' }); landed = true; if (poster) poster.style.visibility = 'hidden'; } });
   };
