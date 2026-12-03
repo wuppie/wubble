@@ -9,15 +9,21 @@
      colour split / blur near the top and bottom.
    - Click a poster: it is lifted by the point that was clicked (that point moves first, the rest trails) to the front, and a
      blue info sheet (also cloth) flies in next to it. Click, Esc or scrolling closes it.
-   Poster data comes from the <img> attributes: alt (title), data-lede, data-facts ("Label|Value;Label|Value"). */
+   Poster data comes from the [data-cloth-item] elements (editable in Webflow): img + [data-cloth-title|lede|dienst|jaar]. */
 import * as THREE from 'https://esm.sh/three@0.186.1';
 
 const el = document.querySelector('[data-cloth]');
 if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const BLUE = '#001be5', GREEN = '#0fea59', HND = '"Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif', INTER = 'Inter, system-ui, sans-serif';
-  const data = [...el.querySelectorAll('img')].map(i => ({ src: i.src, title: i.alt || '', lede: i.dataset.lede || '',
-    facts: (i.dataset.facts || '').split(';').filter(Boolean).map(f => f.split('|')) }));
-  el.querySelectorAll('img').forEach(i => i.remove());
+  // empty Webflow image elements keep the old picsum placeholder; a photo chosen in the Designer replaces it
+  const SEEDS = ['zen', 'plus', 'gamma', 'wijchen', 'sticky', 'foedsie', 'euromaxx', 'pyra'];
+  const data = [...el.querySelectorAll('[data-cloth-item]')].map((it, n) => {
+    const text = k => it.querySelector(`[data-cloth-${k}]`)?.textContent.trim() || '';
+    const src = it.querySelector('img')?.getAttribute('src') || '', title = text('title');
+    return { src: !src || src.includes('placeholder') ? `https://picsum.photos/seed/dees-${SEEDS[n % 8]}/840/1120` : src, title, lede: text('lede'),
+      facts: [['Klant', title], ['Dienst', text('dienst')], ['Jaar', text('jaar')]].filter(f => f[1]) };
+  });
+  el.querySelectorAll('[data-cloth-item]').forEach(i => i.remove());
   const coarse = matchMedia('(pointer: coarse)').matches;
   const r = new THREE.WebGLRenderer({ antialias: !coarse });
   r.setPixelRatio(Math.min(coarse ? 1.25 : 2, devicePixelRatio || 1));               // phone GPU budget

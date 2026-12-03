@@ -17,3 +17,5 @@ ul, ol { padding-left: 0; }
 html { height: auto; }
 /* Service: hidden CMS rich text, read by build.js */
 .sv-src { display: none; }
+/* About carousel source items: read by cloth.js, never shown */
+[data-cloth-item] { display: none !important; }
