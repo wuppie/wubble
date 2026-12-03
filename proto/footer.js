@@ -3,8 +3,8 @@
    the title, texts and buttons keep them off the copy. Needs GSAP + ScrollTrigger + Matter. */
 (() => {
   const foot = document.querySelector('.v3-footer'), scene = foot && foot.querySelector('.v3-footer_scene');
-  // shortcut: for now 10x the green asterisk (Leroy 2026-11-26) instead of the [data-particle-src] stickers; back to those when the new icon set is chosen
-  const srcs = scene ? Array(10).fill('https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b10129333a78180fb91082e_asterisk-green.svg') : [];
+  // shortcut: for now 3x the green asterisk (Leroy 2026-11-26) instead of the [data-particle-src] stickers; back to those when the new icon set is chosen
+  const srcs = scene ? Array(3).fill('https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b10129333a78180fb91082e_asterisk-green.svg') : [];
   if (!window.Matter || !window.gsap || !window.ScrollTrigger || !srcs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const { Engine, Bodies, Body, Composite } = Matter;
   const engine = Engine.create(); engine.gravity.y = 1;

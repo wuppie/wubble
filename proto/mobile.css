@@ -5,11 +5,7 @@
 
   /* hero */
   html .h-side { display: none !important; }
-  .h-hero { height: 170vh; }
-  .h-hero .h-big { bottom: calc(148vh - 635 * var(--u) + .2em); }
-  .h-hero .h-marquee { margin-top: 22vh; }
-  html .h-dees { top: calc(18vh - 65 * var(--u)); }
-  .h-outro { top: 120vh; }
+  .h-hero { height: 700px; }
   .h-outro_text { width: 88vw; min-height: 0; font-size: 28px; line-height: 30px; }
   .h-btn, .v3-btn { font-size: 16px; line-height: 20px; padding: 14px 18px; border-radius: 14px; }
 
@@ -28,7 +24,6 @@
   .h-about_row { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0; }
   .h-about_num { font-size: 80px; line-height: 1; order: 0; }
   .h-about_mid { order: 1; width: 100%; height: auto; padding-top: 22vw; }
-  html .h-dees.hero-zoom-model.is-about { top: calc(-65 * var(--u)); }   /* without the hero's 18vh offset: head right under the years */
   .h-about_text { font-size: 18px; line-height: 27px; padding: 0 0 32px; }
   .h-about_cols { width: 100%; min-height: 0; flex-direction: column; gap: 32px; }
   .h-col { padding: 0; gap: 12px; }
@@ -98,8 +93,11 @@
   html .s-how_label, html .s-step_num { font-size: 15px !important; line-height: 20px !important; }
   html .s-how_title { font-size: 30px !important; line-height: 33px !important; }
   html .s-how_sub { width: 100%; font-size: 16px !important; line-height: 24px !important; }
-  html .s-how_steps { grid-template-columns: 1fr; gap: 24px; margin-top: 32px !important; padding-bottom: 0; }
-  .s-how_line, .s-how_dees, .s-step_plus { display: none; }
+  html .s-how_steps { grid-template-columns: 1fr; gap: 24px; margin-top: 32px !important; }
+  .s-step_plus { display: none; }
+  html .s-how_steps { padding-bottom: 170px; }
+  html .s-how_dees { left: -20px; right: -20px; height: 220px; }
+  .s-how_ball { width: 26px; height: 26px; margin-left: -13px; }
   html .s-step_title { font-size: 22px !important; line-height: 25px !important; }
   html .s-step_text { font-size: 16px !important; line-height: 23px !important; }
 }
@@ -157,4 +155,37 @@
   .ov-menu .ov-pill { font-size: 16px; line-height: 20px; padding: 14px 18px; border-radius: 14px; }
   .ov-menu .ov-pill i { width: 8px; height: 8px; }
   .ov-menu_dees { left: 30vw; top: calc(100dvh - 230px); width: 120vw; height: 120vw; }
+}
+
+/* ---- phone round 2 ---- */
+@media (max-width: 767px) {
+  html .nav_component { left: 20px !important; width: calc(100vw - 130px) !important; top: 12px; }
+  html .nav_component a { font-size: 14px !important; line-height: 40px !important; }
+  html .h-dees:not(.is-about) { position: absolute; top: 40px; }
+  html .h-hero .h-big { top: 160px; bottom: auto; }
+  .h-hero .h-marquee { top: 250px; bottom: auto; }
+  html .h-outro { top: 440px; transform: none; }
+  html .v3-hero { padding: 96px 0 24px; }
+  html .v3-hero_frame { height: 94vw !important; }
+  html .v3-hero_dees[data-character] { top: -19vw !important; width: 140vw !important; height: 140vw !important; margin-left: -70vw !important; }
+  html .v3-hero_dees[data-character] img[data-character-poster] { left: 20vw; top: 17vw; width: 100vw; height: 100vw; }
+  html .v3-hero_text { top: 80vw !important; }
+  /* footer: shorter, Dees higher */
+  html .v3-footer, html .footer_component { height: 620px; }
+  html .v3-footer_scene { top: 290px !important; }
+  .v3-footer_scene .footer_physics { top: -290px; }   /* sticker positions are measured from the footer: without this they land on the links */
+}
+
+/* about hero: taller white card holding years, Dees and texts; Dees absolute (fixed, she showed through over the footer) */
+@media (max-width: 767px) {
+  html .section_about-hero { padding: 72px 12px 24px; min-height: 0; height: auto; }
+  html .about-hero_component { position: relative; width: 100%; height: 560px; margin: 0; }
+  html .about-hero_card { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html .about-hero_number { position: absolute; z-index: 1; top: 20px; bottom: auto; font-size: 24vw; line-height: 1; }
+  html .about-hero_number.is-hero-left { left: 20px; right: auto; }
+  html .about-hero_number.is-hero-right { right: 20px; left: auto; }
+  html .about-hero_model { position: absolute !important; z-index: 2; top: 60px !important; bottom: auto; left: 50% !important; right: auto; width: 400px !important; height: 400px !important; margin: 0 0 0 -200px !important; }
+  html .about-hero_text { position: absolute; z-index: 3; top: auto !important; bottom: 20px; width: calc(50% - 26px) !important; font-size: 13px; line-height: 18px; }
+  html .about-hero_text.is-hero-left { left: 18px !important; right: auto; }
+  html .about-hero_text.is-hero-right { right: 18px !important; left: auto !important; }
 }

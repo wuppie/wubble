@@ -111,7 +111,7 @@
     Object.assign(svg.style, { position: 'absolute', left: '0', width: '100%', zIndex: '3', pointerEvents: 'none', overflow: 'visible' },
       below ? { top: 'calc(100% - 2px)' } : { top: '-2px' });   // 2px overlap: no hairline gap between the section and its bulge
     svg.append(path); into.prepend(svg);
-    const size = () => { svg.style.height = Math.round(innerWidth / 1728 * 160) + 'px'; }; size(); addEventListener('resize', size);
+    const size = () => { svg.style.height = Math.round(Math.max(innerWidth / 1728 * 160, innerWidth < 768 ? 60 : 0)) + 'px'; }; size(); addEventListener('resize', size);
     const st = { d: 1 };
     const draw = () => { const y = Math.max(0, st.d) * 100 + 2;
       path.setAttribute('d', `M0,0 H1000 V2 C1000,2 800,${y} 500,${y} S0,2 0,2 Z`); };
@@ -125,7 +125,7 @@
     sec.style.position = 'relative'; sec.style.zIndex = i + 1;
     // the incoming section's own top edge is clipped into a curve, so the real content behind it (the section it covers) shows in the
     // dip; a painted bulge in the colour above hid that content behind a flat colour (Leroy 2026-11-26). See-through sections keep a straight edge.
-    if (i > 0 && !isClear(bgOf(sec))) clipEdge(sec);
+    if (i > 0 && !isClear(bgOf(sec))) { if (innerWidth >= 768) clipEdge(sec); else edge(sec, bgOf(stack[i - 1])); }   // phones: nothing is pinned behind a clip
     const next = stack[i + 1];
     if (next && innerWidth >= 768 && !sec.hasAttribute('data-own-pin'))   // phones: no stacking pin (a taller pinned section stuck out under the footer)
       // data-pin-top: pin from the top even when taller than the screen (content stays put while the next slides over)
@@ -136,7 +136,7 @@
   // Hero on scroll (after reddottours.com/destinations): the model zooms to 1.5 and blurs 40px over one screen, the words zoom to 1.1 and blur
   // 20px over half a screen; everything fades and keeps its place on screen. Values go to CSS variables (.hero-zoom in overlay.css).
   const heroEl = document.querySelector('.h-hero, .v3-hero');
-  if (heroEl) {
+  if (heroEl && innerWidth >= 768) {   // phones: short static hero, no zoom
     const heroModel = document.querySelector('[data-hero-tilt]'), maxBlur = matchMedia('(pointer: coarse)').matches ? .35 : 1;   // phones: less blur (GPU)
     const words = [...heroEl.querySelectorAll('.h-big, .h-marquee, .h-side, .h-icon, .v3-hero_word, .v3-hero_big, .v3-hero_text, .v3-hero_card')];
     words.forEach(w => w.classList.add('hero-zoom')); if (heroModel) heroModel.classList.add('hero-zoom-model');

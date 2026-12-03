@@ -115,7 +115,7 @@
     p += (target - p) * .1; if (Math.abs(target - p) < .0004) p = target;
     enter += (enterT - enter) * .1; if (Math.abs(enterT - enter) < .0004) enter = enterT;
     const cr = climber.getBoundingClientRect(), rects = steps.map(s => s.getBoundingClientRect());
-    const xA = rects[0].left - cr.left + rects[0].width * .3, xB = rects[last].left - cr.left + rects[last].width * .5;
+    const xA = rects[0].left - cr.left + rects[0].width * (innerWidth < 768 ? .55 : .3), xB = rects[last].left - cr.left + rects[last].width * .5;
     const x = xA + (xB - xA) * clamp((p - .05) / .85);
     // the first step rises as the section comes in; every next step grows while Dees walks towards it (from the middle of the
     // step she is on to the point where she hops), so it is up just in time

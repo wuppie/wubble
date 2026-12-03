@@ -53,7 +53,7 @@
   const how = document.querySelector('[data-how]');
   // Section pins (title to line centred) for 1.5 screens of scroll, linear scrub; a step every .5, each lasting .4.
   // Dees walks behind the + and pushes it along the line; the line draws under her, each step's texts rise in as she passes.
-  if (how && innerWidth >= 768) {   // phones: steps simply stacked, no pin
+  if (how) {
     const box = how.querySelector('.s-how_steps'), steps = [...how.querySelectorAll('.s-step')], line = how.querySelector('.s-how_line'),
       ball = how.querySelector('.s-how_ball'), dees = how.querySelector('[data-character="climber"]');
     const off = () => dees.offsetWidth - box.offsetWidth;               // canvas starts this far left of the line
@@ -64,9 +64,9 @@
     gsap.set(steps.map(s => s.querySelector('.s-step_plus')), { autoAlpha: .15 });
     gsap.set(line, { scaleX: 0 });
     const tl = gsap.timeline({ defaults: { ease: 'none' },
-      scrollTrigger: { trigger: how, pin: true, scrub: true, invalidateOnRefresh: true,
-        start: 'top top',   // full-screen panel: pins at the top, content is centred in it (CSS)
-        end: () => '+=' + innerHeight * 1.5 } });
+      scrollTrigger: { trigger: innerWidth < 768 ? box : how, pin: innerWidth >= 768, scrub: true,   // phones: no pin, she walks under the steps while you scroll invalidateOnRefresh: true,
+        start: innerWidth < 768 ? 'top 70%' : 'top top',   // full-screen panel: pins at the top, content is centred in it (CSS)
+        end: () => innerWidth < 768 ? 'bottom bottom' : '+=' + innerHeight * 1.5 } });
     // one continuous walk (no stops between steps, so she never flips to idle mid-scroll); steps light up as she reaches them
     const walkEnd = .5 * (steps.length - 1) + .4;
     tl.fromTo(pos, { x: 0 }, { x: () => box.offsetWidth, duration: walkEnd }, 0)
