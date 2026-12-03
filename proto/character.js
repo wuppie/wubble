@@ -61,6 +61,7 @@ const loadFBX = (url, onProg) => {
   return cache[url];
 };
 const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
+const heroWarm = () => { if (window.__deesHeroWarm) return; window.__deesHeroWarm = true; emit('dees:warm'); emit('dees:hero-warm'); };
 const wait = (test, ms = 15000) => new Promise(res => { const t0 = performance.now(); const i = setInterval(() => { const v = test(); if (v || performance.now() - t0 > ms) { clearInterval(i); res(v); } }, 50); });
 
 // keep animations in place: lock Hips X/Z to their first-frame value
@@ -371,7 +372,7 @@ function softLayer(st) {
 const vw = n => innerWidth * n / 100;
 const capDPR = (w, h, px) => { const d = window.devicePixelRatio || 1; return Math.max(Math.min(1, d), Math.min(DPR(), Math.sqrt(px * Math.max(1, d) / (w * h)))); };   // pixel budget
 // upload the model and build the shaders while the page loads: doing it at first sight stopped the scroll for 0.3-2 s. Then leave the canvas empty.
-function warm(st, obj, paint) { const v = obj.visible; obj.visible = true; st.scene.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); paint(); obj.visible = false; paint(); obj.visible = v; }
+function warm(st, obj, paint) { setTimeout(() => emit('dees:warm')); const v = obj.visible; obj.visible = true; st.scene.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); paint(); obj.visible = false; paint(); obj.visible = v; }
 const HERO_SHADOW = () => ({ x: -vw(3.47), y: vw(3.47), blur: vw(1.65), a: .4 });
 // hero canvas: only the part of the (very tall) box that can be on screen, at a pixel count the GPU can keep up with
 function heroFrame(st, canvas, el, h, frac, feet) {
@@ -408,7 +409,7 @@ async function hero(el) {
     };
     canvas.style.cssText = 'position:fixed;left:50%;top:50%;display:block;pointer-events:none;z-index:1000;opacity:0;';
     sizeToHero();
-    gsap.set(canvas, { xPercent: -50, yPercent: -50 });
+    gsap.set(canvas, { xPercent: -50, yPercent: -50, scale: .6 });
     document.body.appendChild(canvas);
     const onRs = () => { if (!window.__deesPreloaderDone) sizeToHero(); else removeEventListener('resize', onRs); };
     addEventListener('resize', onRs);
@@ -427,7 +428,7 @@ async function hero(el) {
       modelUrl === preloadUrl ? null : loadFBX(preloadUrl, p => { pc = p; prog(); }).then(v => { pc = 1; prog(); return v; }),
       loadTex(texUrl, flip).then(v => { pt = 1; prog(); return v; }).catch(() => { pt = 1; prog(); return null; })
     ]);
-  } catch (e) { console.warn('[dees-character] hero model failed', e); emit('dees:char-progress', { p: 1 }); canvas.remove(); return; }
+  } catch (e) { console.warn('[dees-character] hero model failed', e); heroWarm(); emit('dees:char-progress', { p: 1 }); canvas.remove(); return; }
   pc = 1; prog();
   el = liveEl(heroSel, el); poster = el.querySelector('[data-character-poster]');
   if (!inPreloader && canvas.parentNode !== el) el.appendChild(canvas);
@@ -438,11 +439,13 @@ async function hero(el) {
   // data-look: after prep + fit; a failed import keeps the standard lights
   if (el.hasAttribute('data-look')) await import('../js/dees-look.js').then(m => m.applyDeesLook(THREE, RoomEnvironment, st.r, st.scene, base)).catch(e => console.warn('[dees-character] look failed', e));
   const mixer = new THREE.AnimationMixer(base);
-  const dance = mixer.clipAction(clipOf(danceSrc || base, base)); dance.play();
+  const dance = mixer.clipAction(clipOf(danceSrc || base, base));
+  if (!inPreloader) dance.play();
   let idle = null, landed = !inPreloader, switched = false;
-  const toIdle = () => { if (!idle || switched) return; switched = true; idle.reset().play(); dance.crossFadeTo(idle, .9, false); };
-  loadFBX(idleUrl, p => { p2 = p; prog(); }).then(f => { idle = mixer.clipAction(clipOf(f, base)); p2 = 1; prog(); if (landed || window.__deesPreloaderDone) toIdle(); })
-    .catch(() => { p2 = 1; prog(); });
+  const toIdle = () => { if (!idle || switched) return; switched = true; idle.reset().play(); if (dance.isRunning()) dance.crossFadeTo(idle, .9, false); };
+  const idleLoaded = loadFBX(idleUrl, p => { p2 = p; prog(); }).then(f => { idle = mixer.clipAction(clipOf(f, base)); p2 = 1; prog(); if (inPreloader || landed || window.__deesPreloaderDone) toIdle(); })
+    .catch(() => { p2 = 1; prog(); dance.play(); });
+  if (inPreloader) await idleLoaded;   // she is first seen idling
 
   // wave: optional one-shot clip (data-anim-wave, e.g. a Mixamo "Waving" FBX/JSON). Triggered by window event 'dees:wave'
   // once the hero is idle: idle -> wave -> idle.
@@ -466,9 +469,8 @@ async function hero(el) {
     const r = el.getBoundingClientRect();
     if (poster) poster.style.visibility = 'hidden';
     toIdle();
-    const cr = canvas.getBoundingClientRect();
-    gsap.set(canvas, { left: cr.left, top: cr.top, width: r.width, height: r.height, xPercent: 0, yPercent: 0 });
-    gsap.to(canvas, { left: r.left, top: r.top, duration: 1.4, ease: 'power3.inOut',
+    gsap.set(canvas, { width: r.width, height: r.height });   // left/top stay the centre (xPercent -50)
+    gsap.to(canvas, { left: r.left + r.width / 2, top: r.top + r.height / 2, scale: 1, duration: 1.4, ease: 'power3.inOut',
       onComplete: () => { el = liveEl('[data-character="hero"]', el); poster = el.querySelector('[data-character-poster]'); el.appendChild(canvas); canvas.style.cssText = innerCss; gsap.set(canvas, { clearProps: 'transform' }); landed = true; if (poster) poster.style.visibility = 'hidden'; } });
   };
   if (inPreloader) {
@@ -502,7 +504,7 @@ async function hero(el) {
     base.rotation.y = (el.__spin || 0) * Math.PI * 2;   // page can spin her (turns), e.g. on scroll
     if (landed) heroFrame(st, canvas, el, h, .66, .80); else frame(st, canvas, h, .66, .80);
     const o = { w: canvas.clientWidth || 1, h: canvas.clientHeight || 1, boxH: landed ? st.boxH : 0, shadow: HERO_SHADOW() };
-    if (!st.warm) { st.warm = true; draw({ ...o, blur: 10, alpha: .5 }); draw({ ...o, melt: true }); }   // build the blur shaders now, not on the first scroll
+    if (!st.warm) { st.warm = true; draw({ ...o, blur: 10, alpha: .5 }); draw({ ...o, melt: true }); setTimeout(heroWarm); }   // build the blur shaders now, not on the first scroll
     bt += dt; if (bt >= .18) bt = Math.random() < .15 ? -.08 : -3 - 4 * Math.random();   // now and then straight again
     shut = calm.matches ? 0 : Math.min(1, 1.2 * Math.sin(Math.PI * Math.max(0, bt) / .18) ** 2);
     BLINK.value = el.__blink ?? shut;   // __blink: dev only, freezes the lids
@@ -541,8 +543,9 @@ async function cta(el, heroEl) {
   const liveSec = () => { reattach(); return sec; };
   const inView = (margin, share) => new Promise(res => { const t = setInterval(() => { const r = liveSec().getBoundingClientRect(), vh = window.innerHeight;
     if (r.height && r.top < vh - share * Math.min(vh, r.height) + margin && r.bottom > -margin) { clearInterval(t); res(); } }, 120); });
-  await inView(1400, 0);
-  let base; try { base = await loadFBX(modelUrl); } catch (e) { console.warn('[dees-character] cta model failed', e); canvas.remove(); return; }
+  // load + warm right after the hero, not on scroll (hero first: it preps the shared model)
+  if (heroEl && !window.__deesHeroWarm) await new Promise(r => addEventListener('dees:hero-warm', r, { once: true }));
+  let base; try { base = await loadFBX(modelUrl); } catch (e) { console.warn('[dees-character] cta model failed', e); emit('dees:warm'); canvas.remove(); return; }
   const model = SkeletonUtils.clone(base); prep(model, !!studio);
   if (el.hasAttribute('data-cape')) capeFlutter(model);
   model.position.set(0, 0, 0);

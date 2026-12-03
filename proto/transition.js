@@ -10,7 +10,8 @@
   const store = on => { try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} };
   if (root.classList.contains('is-curtain')) {
     store(false);
-    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]).then(() => { foot(); root.classList.add('is-opening'); setTimeout(() => { clear(); window.ScrollTrigger && ScrollTrigger.refresh(); }, time + 50); });   // the page slid in with `top`: pins measured meanwhile start too late and jump
+    const model = new Promise(r => document.querySelector('[data-character="hero"]') ? addEventListener('dees:hero-warm', r, { once: true }) : r());   // stay covered until the hero model can be drawn
+    Promise.race([Promise.all([document.fonts.ready, model]), new Promise(r => setTimeout(r, 6000))]).then(() => { foot(); root.classList.add('is-opening'); setTimeout(() => { clear(); window.ScrollTrigger && ScrollTrigger.refresh(); }, time + 50); });   // the page slid in with `top`: pins measured meanwhile start too late and jump
   }
   let going = false;
   addEventListener('pageshow', e => { if (!e.persisted) return; going = false; store(false); clear(); window.lenis && lenis.start(); });   // back/forward cache: never come back covered
