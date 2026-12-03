@@ -18,6 +18,7 @@
 
   // footer stickers: footer.js (shared with service.html)
 
+  if (innerWidth >= 768) {   // phones: the cards are simply stacked (no pin, no sideways scroll)
   // Locomotive-style scroll motion (scrubbed with the scroll):
   // cards rise in from below, each at its own speed (further right = starts lower), so they arrive staggered
   gsap.utils.toArray('.v3-card').forEach((c, i) => gsap.fromTo(c, { y: () => innerHeight * (.22 + i * .09), rotation: 1.5 + i * .6 }, { y: 0, rotation: 0, ease: 'none',
@@ -43,6 +44,8 @@
   // keyboard: tabbing to a card brings it into view
   row.addEventListener('focusin', e => { const c = e.target.closest('.v3-card'); if (c && c.matches(':focus-visible')) goTo(pin.start + Math.min(dist(), c.offsetLeft - row.querySelector('.v3-card').offsetLeft)); });
 
+  }
+
   // client names loop (track holds 2 copies -> move half)
   gsap.to('[data-marquee]', { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });
 
@@ -50,7 +53,7 @@
   const how = document.querySelector('[data-how]');
   // Section pins (title to line centred) for 1.5 screens of scroll, linear scrub; a step every .5, each lasting .4.
   // Dees walks behind the + and pushes it along the line; the line draws under her, each step's texts rise in as she passes.
-  if (how) {
+  if (how && innerWidth >= 768) {   // phones: steps simply stacked, no pin
     const box = how.querySelector('.s-how_steps'), steps = [...how.querySelectorAll('.s-step')], line = how.querySelector('.s-how_line'),
       ball = how.querySelector('.s-how_ball'), dees = how.querySelector('[data-character="climber"]');
     const off = () => dees.offsetWidth - box.offsetWidth;               // canvas starts this far left of the line

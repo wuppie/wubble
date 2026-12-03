@@ -69,3 +69,36 @@
   html .footer_legal { grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 0 20px !important; font-size: 12px; line-height: 18px; }
   .v3-footer_scene { top: 46% !important; }
 }
+
+/* ---- services ---- */
+@media (max-width: 767px) {
+  [data-stack] { min-height: 0; }
+  .v3-hero { padding: 96px 0 24px; }
+  .v3-hero_frame { width: 100%; height: 150vw !important; margin: 0; }
+  .v3-hero_word { width: 100%; top: 0; text-align: center; font-size: 19vw; line-height: 1; }
+  html .v3-hero_dees[data-character] { position: absolute !important; top: -34vw !important; width: 170vw !important; height: 170vw !important; margin-left: -85vw !important; }
+  html .v3-hero_dees[data-character] img[data-character-poster] { left: 24vw; top: 21vw; width: 122vw; height: 122vw; }
+  html .v3-hero_text { top: 128vw !important; font-size: 13px; line-height: 18px; }
+  html .v3-hero_text.is-left { left: 20px !important; width: calc(50% - 30px) !important; }
+  html .v3-hero_text.is-right { left: calc(50% + 10px) !important; width: calc(50% - 30px) !important; }
+  .v3-services { padding: 48px 0 0 20px; }
+  .v3-label, .v3-clients_label { font-size: 15px; line-height: 20px; }
+  .v3-statement { width: calc(100% - 20px); font-size: 30px; line-height: 33px; }
+  .v3-cards { flex-direction: column; gap: 12px; padding: 24px 20px 24px 0; overflow: visible; }
+  .v3-card { width: 100%; padding: 32px 24px; }
+  .v3-card_title { width: auto; font-size: 22px; line-height: 25px; }
+  .v3-card_icon { width: 28px; height: 28px; }
+  .v3-card_text { width: auto; font-size: 15px; line-height: 21px; }
+  .v3-clients { flex-direction: column; align-items: flex-start; gap: 12px; padding: 48px 0; }
+  .v3-clients_label { width: auto; }
+  .v3-clients_marquee { width: 100%; }
+  .v3-clients_track { font-size: 30px; line-height: 34px; }
+  html .s-how { height: auto !important; padding: 56px 20px !important; }
+  html .s-how_label, html .s-step_num { font-size: 15px !important; line-height: 20px !important; }
+  html .s-how_title { font-size: 30px !important; line-height: 33px !important; }
+  html .s-how_sub { width: 100%; font-size: 16px !important; line-height: 24px !important; }
+  html .s-how_steps { grid-template-columns: 1fr; gap: 24px; margin-top: 32px !important; padding-bottom: 0; }
+  .s-how_line, .s-how_dees, .s-step_plus { display: none; }
+  html .s-step_title { font-size: 22px !important; line-height: 25px !important; }
+  html .s-step_text { font-size: 16px !important; line-height: 23px !important; }
+}
