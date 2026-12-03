@@ -1,0 +1,182 @@
+/* Figma 249:4260 "Services page" (v3). 1728 design frame: 1u = 1px in Figma. Helvetica Now Display (local; Webflow needs the licensed webfont) + Inter Display. */
+:root { --u: calc(100vw / 1728); --blue: #001be5; --green: #0fea59; --white: #fff; --ink: #14171f; --red: #ff003d;
+  --hnd: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; --inter: 'Inter', system-ui, sans-serif; --font: var(--hnd); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--white); }
+body { font-family: var(--hnd); font-weight: 700; color: var(--white); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+.inter { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 500; }
+
+/* nav (Figma 249:4261) */
+.nav_component { position: fixed; z-index: 50; left: calc(57 * var(--u)); right: calc(57 * var(--u)); top: calc(13 * var(--u)); display: flex; justify-content: space-between;
+  font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); color: var(--white); }
+.nav_component a { transition: color .5s cubic-bezier(.19,1,.22,1); }
+
+/* the page is one sheet that scrolls away over the sticky footer */
+.s-page { position: relative; z-index: 1; background: var(--blue); border-radius: 0 0 calc(20 * var(--u)) calc(20 * var(--u)); box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(20,23,31,.14); }
+
+/* hero (265:5200): frame 1516 x 522 at x 106, y 200 */
+.v3-hero { background: var(--blue); padding: calc(200 * var(--u)) 0 calc(180 * var(--u)); }
+.v3-hero_frame { position: relative; width: calc(1516 * var(--u)); height: calc(522 * var(--u)); margin-left: calc(106 * var(--u)); }
+.v3-hero_card { position: absolute; left: 0; top: calc(16 * var(--u)); width: 100%; height: calc(506 * var(--u)); background: var(--white); }
+.v3-hero_dees { position: absolute; left: calc(16.5 * var(--u)); top: calc(54 * var(--u)); width: calc(1483 * var(--u)); height: calc(469 * var(--u));
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); }
+.v3-hero_dees img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.v3-hero_clip { position: absolute; inset: 0; overflow: hidden; }
+.v3-hero_big { position: absolute; font-size: calc(140 * var(--u)); line-height: calc(72 * var(--u)); color: var(--blue); letter-spacing: -0.01em; }
+.v3-hero_big.is-left { left: calc(97 * var(--u)); top: calc(177 * var(--u)); }
+.v3-hero_big.is-right { left: calc(1078 * var(--u)); top: calc(316 * var(--u)); }
+.v3-hero_text { position: absolute; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); color: var(--blue); }
+.v3-hero_text.is-left { left: calc(109 * var(--u)); top: calc(293 * var(--u)); width: calc(368 * var(--u)); }
+.v3-hero_text.is-right { left: calc(1080 * var(--u)); top: calc(186 * var(--u)); width: calc(346 * var(--u)); }
+
+/* services (249:4301): x 108; label 24/50 regular, statement 68/68 bold; cards 653 x 408 */
+.v3-services { background: var(--blue); padding: 0 0 calc(100 * var(--u)) calc(108 * var(--u)); }
+.v3-label { font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); font-weight: 400; }
+.v3-statement { width: calc(960 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.v3-cards { display: flex; gap: calc(30 * var(--u)); padding: calc(80 * var(--u)) calc(108 * var(--u)) calc(80 * var(--u)) calc(10 * var(--u)); overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.v3-cards::-webkit-scrollbar { display: none; }
+.v3-cards.is-drag { cursor: grabbing; }
+/* horizontal scroll: a full-screen stage sticks while the row moves sideways; the track gives it the scroll distance (script; reduced motion keeps the
+   native sideways scroll). No GSAP pin: the section around it has its own GSAP pin, whose transform breaks a fixed pin inside it. */
+.v3-cards_track.is-pinned { display: flex; flex-direction: column; }
+.v3-cards_track.is-done { justify-content: flex-end; }   /* past the end: rest at the bottom, because sticky stops working once the section itself is fixed */
+.is-pinned .v3-cards_stage { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; }
+.is-pinned .v3-cards { flex: none; width: max-content; overflow: visible; }
+.v3-card { flex: none; width: calc(653 * var(--u)); padding: calc(120 * var(--u)) calc(60 * var(--u)); background: var(--white); color: var(--blue); display: flex; flex-direction: column; }
+.v3-card.is-green { background: var(--green); }
+.v3-card_top { display: flex; justify-content: space-between; align-items: center; padding-bottom: calc(40 * var(--u)); }
+.v3-card_title { width: calc(385 * var(--u)); font-size: calc(38 * var(--u)); line-height: calc(32 * var(--u)); }
+.v3-card_icon { width: calc(48 * var(--u)); height: calc(48 * var(--u)); transition: transform 1s cubic-bezier(.19,1,.22,1); }
+.v3-card:hover .v3-card_icon { transform: rotate(180deg); }
+.v3-card_text { width: calc(533 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); font-weight: 500; }
+
+/* clients (249:4905): label 444 wide (Inter Display 24/50), names 68/68 bold, edge fades (270:5381/5382) */
+.v3-clients { background: var(--blue); display: flex; align-items: center; padding: 0 0 calc(180 * var(--u)) calc(108 * var(--u)); }
+.v3-clients_label { flex: none; width: calc(444 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-clients_marquee { position: relative; flex: 1; overflow: hidden; }
+.v3-clients_marquee::before, .v3-clients_marquee::after { content: ''; position: absolute; top: 0; bottom: 0; width: calc(244 * var(--u)); z-index: 1; pointer-events: none; }
+.v3-clients_marquee::before { left: calc(-27 * var(--u)); background: linear-gradient(90deg, var(--blue), rgba(0,27,229,0)); }
+.v3-clients_marquee::after { right: 0; background: linear-gradient(90deg, rgba(0,27,229,0), var(--blue)); }
+.v3-clients_track { display: inline-flex; white-space: nowrap; font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); will-change: transform; }
+.v3-clients_track span { padding-right: .3em; }
+
+/* how we work: kept as it was (Figma note 271:5507), white full-width background, blue text */
+/* how we work: Dees-style (label on the margin, content from 1/3), Dees pushes a red asterisk along the line */
+.s-how { display: grid; grid-template-columns: calc(var(--col) - var(--gutter)) 1fr; padding: 0 var(--gutter) var(--section); }
+.s-how_label { font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.s-how_title { font-size: calc(84 * var(--u)); line-height: calc(80 * var(--u)); letter-spacing: -0.035em; }
+.s-how_sub { margin-top: calc(24 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); max-width: 18em; }
+.s-how_steps { --lane: calc(190 * var(--u)); grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: calc(100 * var(--u)); position: relative; padding-bottom: var(--lane); }
+.s-how_line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--green, #0fea59); transform-origin: 0 50%; }
+.s-how_dees { position: absolute; left: calc(-320 * var(--u)); right: 0; bottom: 0; height: calc(260 * var(--u)); pointer-events: none; }
+.s-how_ball { position: absolute; left: 0; bottom: 0; width: calc(100 * var(--u)); height: calc(100 * var(--u)); margin-left: calc(-50 * var(--u)); }   /* sits on the line at hand height */
+.s-step { padding-right: calc(60 * var(--u)); position: relative; }
+.s-step_plus { position: absolute; left: calc(-10 * var(--u)); bottom: calc(-1 * var(--lane) - 10 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.s-step_num { font-weight: 400; font-size: calc(24 * var(--u)); color: var(--red); }
+.s-step_title { margin: calc(20 * var(--u)) 0 calc(16 * var(--u)); font-size: calc(38 * var(--u)); line-height: calc(40 * var(--u)); letter-spacing: -0.015em; }
+.s-step_text { font-size: calc(22 * var(--u)); line-height: calc(30 * var(--u)); max-width: 16em; }
+
+
+.s-how { background: var(--white); padding: calc(180 * var(--u)) var(--gutter) calc(180 * var(--u)); }
+.s-how, .s-how * { color: var(--blue); }
+:root { --gutter: calc(57 * var(--u)); --col: calc(576 * var(--u)); --section: calc(200 * var(--u)); }
+
+/* the result (265:5304): label column 444, content 1069 */
+.v3-result { background: var(--blue); display: flex; padding: calc(180 * var(--u)) 0 calc(260 * var(--u)) calc(107.5 * var(--u)); }
+.v3-result_label { flex: none; width: calc(444 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-result_body { width: calc(1069 * var(--u)); display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.v3-result_lead { width: calc(960 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.v3-result_text { width: calc(896 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-result_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-buttons { display: flex; gap: calc(20 * var(--u)); }
+.v3-btn { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--white); color: var(--blue);
+  font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.v3-btn.is-green { background: var(--green); }
+.v3-btn img { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+
+/* footer (265:5231): white, py 180, gap 80; sticky underneath the page */
+.v3-footer { position: sticky; bottom: 0; z-index: 0; background: var(--white); color: var(--blue); padding: calc(180 * var(--u)) 0; display: flex; flex-direction: column; gap: calc(80 * var(--u)); overflow: hidden; }
+.v3-footer_dees { position: absolute; left: 50%; top: calc(71 * var(--u)); width: calc(626 * var(--u)); height: calc(862 * var(--u)); transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); }
+.v3-footer_dees img { width: 100%; height: 100%; object-fit: cover; border-radius: calc(20 * var(--u)); }
+.v3-footer_top { position: relative; display: flex; justify-content: space-between; align-items: center; height: calc(431 * var(--u)); padding: 0 calc(80 * var(--u)) calc(80 * var(--u)); border-bottom: 1px solid var(--blue); }
+.v3-footer_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(98 * var(--u)); line-height: calc(96 * var(--u)); letter-spacing: calc(-2.94 * var(--u)); white-space: nowrap; }
+.v3-footer_lead { position: relative; width: calc(619 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(42 * var(--u)); }
+.v3-footer_lead a { text-decoration: underline; }
+.v3-footer_bottom { position: relative; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 calc(80 * var(--u)); }
+.v3-footer_label { font-size: calc(21 * var(--u)); line-height: calc(48 * var(--u)); }
+.v3-footer_time { font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-footer_social { display: flex; gap: calc(20 * var(--u)); width: calc(704 * var(--u)); }
+.v3-footer_social a { padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--blue); color: var(--green); font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+
+/* ===== fixes 2026-11-24 ===== */
+/* each section owns its top space (as in Figma), so a title never sits against the edge when the section slides over the one before */
+.v3-hero { padding: calc(200 * var(--u)) 0 calc(100 * var(--u)); }
+.v3-services { padding: calc(180 * var(--u)) 0 0 calc(108 * var(--u)); }
+.v3-clients { padding: calc(100 * var(--u)) 0 calc(180 * var(--u)) calc(108 * var(--u)); }
+.v3-result { padding-top: calc(200 * var(--u)); }
+/* cards: white; green only on hover, asterisk turns blue */
+.v3-card { transition: background-color .5s cubic-bezier(.19,1,.22,1); }
+.v3-card:hover { background: var(--green); }
+.v3-card_icon { position: relative; display: block; }
+.v3-card_icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .4s; }
+.v3-card_icon .is-hover { opacity: 0; }
+.v3-card:hover .v3-card_icon .is-hover { opacity: 1; }
+.v3-card:hover .v3-card_icon img:first-child { opacity: 0; }
+/* how we work: same type as the rest of the page (label = .v3-label, title = .v3-statement, sub = .v3-result_text, step title/text = card title/text); no italics */
+.s-how { padding: calc(120 * var(--u)) var(--gutter) calc(140 * var(--u)) !important; }
+.s-how_label, .s-step_num { font-family: var(--hnd); font-weight: 400; font-size: calc(24 * var(--u)) !important; line-height: calc(50 * var(--u)) !important; }
+.s-how_title { font-size: calc(68 * var(--u)) !important; line-height: calc(68 * var(--u)) !important; letter-spacing: 0 !important; }
+.s-how_sub { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 500; font-size: calc(26 * var(--u)) !important; line-height: calc(36 * var(--u)) !important; max-width: none; width: calc(896 * var(--u)); }
+.s-step_title { margin: calc(8 * var(--u)) 0 calc(16 * var(--u)); font-size: calc(38 * var(--u)) !important; line-height: calc(40 * var(--u)) !important; letter-spacing: 0 !important; }
+.s-step_text { font-family: var(--hnd); font-weight: 500; font-size: calc(24 * var(--u)) !important; line-height: calc(32 * var(--u)) !important; max-width: none; }
+.s-how_steps { margin-top: calc(70 * var(--u)) !important; }
+/* full width (Leroy 2026-11-26): one column, label above the title, the three steps span the whole content width from the site edge */
+.s-how { grid-template-columns: 1fr; }
+.s-how_steps { grid-column: 1 / -1; }
+.s-how_dees { left: calc(-1 * var(--edge, 108px)); }   /* her lane starts at the screen edge, left of the first step */
+
+/* ===== hero v2 (Figma 265:5200, 2026-11-24): blue, huge green "Deeservice" (Inter Display Bold 300/72), Dees in T-pose in front, white side texts ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.v3-hero { padding: calc(200 * var(--u)) 0 0; }
+.v3-hero_frame { height: calc(1330 * var(--u)) !important; }
+.v3-hero_word { position: absolute; left: 0; top: calc(138 * var(--u)); width: calc(1583 * var(--u)); font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700;
+  font-size: calc(300 * var(--u)); line-height: calc(72 * var(--u)); color: var(--green); white-space: nowrap; letter-spacing: -0.03em; }
+.v3-hero_text { color: var(--white) !important; top: calc(326 * var(--u)) !important; }
+.v3-hero_text.is-left { left: calc(18 * var(--u)) !important; width: calc(368 * var(--u)) !important; }
+.v3-hero_text.is-right { left: calc(1080 * var(--u)) !important; width: calc(436 * var(--u)) !important; }
+/* the render: 1472 x 1472 (object-contain in Figma's 4655 x 1472 box), centred on the frame, 6 above it */
+.v3-hero_dees { left: 50% !important; top: calc(-6 * var(--u)) !important; width: calc(1472 * var(--u)) !important; height: calc(1472 * var(--u)) !important; margin-left: calc(-736 * var(--u));
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); transform-origin: 50% 60%; will-change: transform; }
+.v3-hero_dees img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* page sheet: no own background/shadow any more, the sections draw their own (curved) edges */
+.s-page { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* every stacking section is at least one screen tall, so it fully covers the pinned one below (nothing peeks out) */
+[data-stack] { min-height: 100vh; }
+.v3-services .v3-clients { padding-left: 0; padding-right: 0; }   /* the section already insets 108 */
+
+/* Dees stays fixed on screen; the services title + cards slide over her (Figma: services has no background of its own). How we work (white) then covers her. */
+.v3-hero_frame { height: calc(522 * var(--u)) !important; }
+.v3-hero_dees { position: fixed !important; top: calc(194 * var(--u)) !important; z-index: 0; }
+.v3-services { background: transparent !important; }
+.v3-hero { background: var(--blue); }
+.s-page { background: var(--blue) !important; }
+
+/* How we work: one full screen, content centred vertically */
+.s-how { height: 100vh !important; min-height: 0; align-content: center; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* footer scene (homepage-style): flying 3D Dees + physics stickers, behind the footer copy */
+.v3-footer_scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.v3-footer_stickers { display: none; }
+.v3-footer_model { position: absolute; inset: 0; }
+.v3-footer_model img { position: absolute; left: 50%; top: calc(71 * var(--u)); width: calc(626 * var(--u)); height: calc(862 * var(--u)); transform: translateX(-50%); object-fit: cover; }
+.v3-footer_top, .v3-footer_bottom { z-index: 3; }
+.footer_physics { position: absolute; inset: 0; pointer-events: none; }
+.footer_physics img { position: absolute; left: 0; top: 0; object-fit: contain; will-change: transform; filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.18)); }
+
+/* 3D hero Dees: the hero role draws her body at 80% of the box, feet at 94%; this box makes her head as big as in the Figma render and puts its top at y 223 */
+.v3-hero_dees[data-character] { width: calc(2060 * var(--u)) !important; height: calc(2060 * var(--u)) !important; margin-left: calc(-1030 * var(--u)); top: calc(-65 * var(--u)) !important; }
+.v3-hero_dees[data-character] img[data-character-poster] { left: calc(294 * var(--u)); top: calc(259 * var(--u)); width: calc(1472 * var(--u)); height: calc(1472 * var(--u)); }
