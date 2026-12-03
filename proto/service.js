@@ -76,7 +76,7 @@
   }
 
   // the fixed hero Dees is only needed until the process section covers her
-  if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '.sv-process', start: 'top bottom', refreshPriority: -1,
+  if (window.ScrollTrigger && innerWidth >= 768) ScrollTrigger.create({ trigger: '.sv-process', start: 'top bottom', refreshPriority: -1,
     onEnter: () => gsap.to('.v3-hero_dees', { autoAlpha: 0, duration: .5, ease: 'power2.out', overwrite: true }),
     onLeaveBack: () => gsap.to('.v3-hero_dees', { autoAlpha: 1, duration: .5, ease: 'power2.out', overwrite: true }) });
 

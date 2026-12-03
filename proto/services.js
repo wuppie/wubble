@@ -5,7 +5,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // the fixed Dees is only needed until How we work covers her (she must not show through further down or above the footer)
-  ScrollTrigger.create({ trigger: '.s-how', start: 'top bottom', refreshPriority: -1,   // fade her out as soon as How we work comes in, so the curve above it is one clean shape
+  if (innerWidth >= 768) ScrollTrigger.create({ trigger: '.s-how', start: 'top bottom', refreshPriority: -1,   // fade her out as soon as How we work comes in, so the curve above it is one clean shape
     onEnter: () => gsap.to('.v3-hero_dees', { autoAlpha: 0, duration: .5, ease: 'power2.out', overwrite: true }),
     onLeaveBack: () => gsap.to('.v3-hero_dees', { autoAlpha: 1, duration: .5, ease: 'power2.out', overwrite: true }) });
 
@@ -65,14 +65,14 @@
     gsap.set(line, { scaleX: 0 });
     const tl = gsap.timeline({ defaults: { ease: 'none' },
       scrollTrigger: { trigger: innerWidth < 768 ? box : how, pin: innerWidth >= 768, scrub: true,   // phones: no pin, she walks under the steps while you scroll invalidateOnRefresh: true,
-        start: innerWidth < 768 ? 'top 70%' : 'top top',   // full-screen panel: pins at the top, content is centred in it (CSS)
-        end: () => innerWidth < 768 ? 'bottom bottom' : '+=' + innerHeight * 1.5 } });
+        start: innerWidth < 768 ? 'bottom 95%' : 'top top',   // phones: from the moment her lane (bottom of the list) is on screen   // full-screen panel: pins at the top, content is centred in it (CSS)
+        end: () => innerWidth < 768 ? 'bottom 35%' : '+=' + innerHeight * 1.5 } });
     // one continuous walk (no stops between steps, so she never flips to idle mid-scroll); steps light up as she reaches them
     const walkEnd = .5 * (steps.length - 1) + .4;
-    tl.fromTo(pos, { x: 0 }, { x: () => box.offsetWidth, duration: walkEnd }, 0)
+    tl.fromTo(pos, { x: () => innerWidth < 768 ? 60 : 0 }, { x: () => box.offsetWidth - (innerWidth < 768 ? 26 : 0), duration: walkEnd }, 0)
       .fromTo(ball, { rotation: 0 }, { rotation: 720 * steps.length, duration: walkEnd }, 0)
       .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: walkEnd }, 0);
-    steps.forEach((st, i) => {
+    if (innerWidth >= 768) steps.forEach((st, i) => {   // phones: the texts are always readable
       const t = .5 * i;
       tl.set(st.querySelector('.s-step_plus'), { autoAlpha: 1 }, t)
         .fromTo(st.querySelector('.s-step_num'), { autoAlpha: .15 }, { autoAlpha: 1, duration: .2 }, t)

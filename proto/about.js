@@ -13,7 +13,7 @@
   // hero: the card opens from its centre, Dees rises; the fixed hero Dees fades once the carousel covers her
   gsap.from('.v3-hero_card', { scaleX: .6, scaleY: .4, autoAlpha: 0, duration: 1.4, ease: 'expo.out' });
   gsap.from('.v3-hero_dees', { yPercent: 10, autoAlpha: 0, duration: 1.6, ease: 'expo.out', delay: .2 });
-  ScrollTrigger.create({ trigger: '.ab-cloth', start: 'top bottom', onEnter: () => gsap.to('.v3-hero_dees', { autoAlpha: 0, duration: .5, overwrite: true }),
+  if (innerWidth >= 768) ScrollTrigger.create({ trigger: '.ab-cloth', start: 'top bottom', onEnter: () => gsap.to('.v3-hero_dees', { autoAlpha: 0, duration: .5, overwrite: true }),
     onLeaveBack: () => gsap.to('.v3-hero_dees', { autoAlpha: 1, duration: .5, overwrite: true }) });
   // stats: the blocks fly in from different sides and settle into the grid while the section scrolls up (scrubbed), the asterisks spin in
   const statsTl = gsap.timeline({ scrollTrigger: { trigger: '.ab-stats', start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
