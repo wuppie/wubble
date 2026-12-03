@@ -27,7 +27,8 @@
   .h-about { padding: 48px 20px 64px; min-height: 0; }
   .h-about_row { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0; }
   .h-about_num { font-size: 80px; line-height: 1; order: 0; }
-  .h-about_mid { order: 1; width: 100%; height: auto; padding-top: 55vw; }
+  .h-about_mid { order: 1; width: 100%; height: auto; padding-top: 22vw; }
+  html .h-dees.hero-zoom-model.is-about { top: calc(-65 * var(--u)); }   /* without the hero's 18vh offset: head right under the years */
   .h-about_text { font-size: 18px; line-height: 27px; padding: 0 0 32px; }
   .h-about_cols { width: 100%; min-height: 0; flex-direction: column; gap: 32px; }
   .h-col { padding: 0; gap: 12px; }
@@ -144,4 +145,16 @@
   .ab-what { font-size: 22px; line-height: 28px; padding: 6px 0 0; white-space: normal; }
   .ab-stat img { display: none; }
   .ab-note { position: static; width: 100%; font-size: 15px; line-height: 22px; }
+}
+
+/* ---- menu: full screen ---- */
+@media (max-width: 767px) {
+  .ov-menu { left: 0; margin: 0; width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .ov-menu_nav { left: 20px; top: 14px; gap: 6px; font-size: 14px; line-height: 40px; }
+  .ov-menu .ov-close { right: 16px; top: 14px; width: auto; height: 40px; padding: 0 18px; border-radius: 40px; font-size: 14px; }
+  .ov-menu_links { left: 20px; top: 96px; font-size: 44px; line-height: 52px; }
+  .ov-menu_btns { left: 20px; top: 332px; gap: 10px; }
+  .ov-menu .ov-pill { font-size: 16px; line-height: 20px; padding: 14px 18px; border-radius: 14px; }
+  .ov-menu .ov-pill i { width: 8px; height: 8px; }
+  .ov-menu_dees { left: 30vw; top: calc(100dvh - 230px); width: 120vw; height: 120vw; }
 }

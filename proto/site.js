@@ -127,7 +127,8 @@
     // dip; a painted bulge in the colour above hid that content behind a flat colour (Leroy 2026-11-26). See-through sections keep a straight edge.
     if (i > 0 && !isClear(bgOf(sec))) clipEdge(sec);
     const next = stack[i + 1];
-    if (next && !sec.hasAttribute('data-own-pin'))   // data-pin-top: pin from the top even when taller than the screen (content stays put while the next slides over)
+    if (next && innerWidth >= 768 && !sec.hasAttribute('data-own-pin'))   // phones: no stacking pin (a taller pinned section stuck out under the footer)
+      // data-pin-top: pin from the top even when taller than the screen (content stays put while the next slides over)
       ScrollTrigger.create({ trigger: sec, start: () => sec.offsetHeight <= innerHeight || sec.hasAttribute('data-pin-top') ? 'top top' : 'bottom bottom',
         endTrigger: next, end: 'top top', pin: true, pinSpacing: false, invalidateOnRefresh: true });
   });
