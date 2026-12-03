@@ -411,7 +411,7 @@ async function hero(el) {
 
   const st = stage(canvas), draw = softLayer(st);
   const modelUrl = el.getAttribute('data-model') || preloadUrl;
-  const studio = /studio-v8/.test(modelUrl);
+  const studio = /studio-vd+/.test(modelUrl);
   const texUrl = studio ? null : el.getAttribute('data-texture'), flip = el.getAttribute('data-texture-flip') !== 'false';
   let pm = 0, pc = 0, pt = texUrl ? 0 : 1, p2 = 0;
   const prog = () => emit('dees:char-progress', { p: Math.min(1, pm * .55 + pc * .15 + pt * .12 + p2 * .18) });
