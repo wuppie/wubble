@@ -8,16 +8,29 @@
   // Dees stands in front of the card on a fixed layer and hops each time a new step takes over.
   const proc = document.querySelector('[data-process]'), rows = [...proc.querySelectorAll('.sv-row')], climber = proc.querySelector('[data-character="climber"]');
   const pos = { lift: 0 }, U = () => innerWidth / 1728;
-  const size = () => climber.setAttribute('data-height', (U() * 500 / climber.offsetHeight).toFixed(4));   // Dees 500 tall (was 430; Leroy: slightly bigger)
+  const size = () => climber.setAttribute('data-height', ((innerWidth < 768 ? 170 : U() * 500) / climber.offsetHeight).toFixed(4));   // Dees 500 tall (was 430; Leroy: slightly bigger)
   size(); addEventListener('resize', size);
   // (2026-11-26, Figma 239:3706) Dees stands in the middle of the page, on the centre line between the step and its text, vertically
   // centred in the current panel; positions come from the real panel rects every frame (they slide and scale). She waits while the next
   // panel slides up and jumps (arc) as soon as its top edge reaches her legs, landing in the middle of the new panel.
   const feet = row => { const r = row.getBoundingClientRect(), k = row.querySelector('.sv-card').getBoundingClientRect(), c = climber.getBoundingClientRect();
     return { x: k.right - c.left - 40 * U(), y: r.top - c.top + r.height / 2 + 250 * U() }; };   // feet half her height (500) below the panel's middle   // left of the centre line: she stands over the card's right edge and covers part of it
+  // phones: the climber layer is the screen itself (CSS: fixed); she stands on the card of the step in view and jumps to the next one
+  const m = { cur: -1 };
+  const phone = pr => {
+    const on = pr.top < innerHeight * .5 && pr.bottom > innerHeight * .6, v = on ? '' : 'hidden';
+    if (climber.style.visibility !== v) climber.style.visibility = v;
+    if (!on) return;
+    let cur = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .5) cur = i; });
+    const k = rows[cur].querySelector('.sv-card').getBoundingClientRect(), to = { x: k.right - 60, y: k.bottom - 8 }, now = performance.now();
+    if (cur !== m.cur) { m.from = m.at || to; m.t = now; m.cur = cur; }
+    const e = Math.min(1, (now - m.t) / 800), s = e * e * (3 - 2 * e);
+    m.at = { x: m.from.x + (to.x - m.from.x) * s, y: m.from.y + (to.y - m.from.y) * s - Math.sin(s * Math.PI) * 90 };
+    climber.deesPos = { x: m.at.x, y: m.at.y, state: e < 1 ? 'jump' : 'idle' };
+  };
   (function sync() {
     requestAnimationFrame(sync);
-    const pr = proc.getBoundingClientRect(); if (innerWidth < 768 || pr.top > innerHeight || pr.bottom < 0) return;   // off screen, or phone (steps simply stacked)
+    const pr = proc.getBoundingClientRect(); if (innerWidth < 768) return phone(pr); if (pr.top > innerHeight || pr.bottom < 0) return;   // off screen
     let cur = 0, k = 1;
     while (k < rows.length && rows[k].getBoundingClientRect().top <= 1) cur = k++;
     rows.forEach((r, i) => { const v = i < cur ? 'hidden' : ''; if (r.style.visibility !== v) r.style.visibility = v; });   // fully covered panels need no drawing

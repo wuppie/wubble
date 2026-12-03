@@ -104,7 +104,7 @@
 
 /* ---- about + service detail ---- */
 @media (max-width: 767px) {
-  .v3-hero_card, .sv-climber, .sv-divider, .sv-row_line { display: none !important; }
+  .v3-hero_card, .sv-divider, .sv-row_line { display: none !important; }
   .ab-cloth ~ * .v3-hero_frame, .v3-hero_frame { max-width: 100%; }
   .v3-hero .v3-hero_big { width: 100%; left: 0 !important; top: 0 !important; text-align: center; font-size: 13vw; line-height: 1.1; white-space: normal; color: var(--green); z-index: 1; }
   html .v3-label { width: auto; font-size: 15px; line-height: 20px; }
@@ -188,4 +188,18 @@
   html .about-hero_text { position: absolute; z-index: 3; top: auto !important; bottom: 20px; width: calc(50% - 26px) !important; font-size: 13px; line-height: 18px; }
   html .about-hero_text.is-hero-left { left: 18px !important; right: auto; }
   html .about-hero_text.is-hero-right { right: 18px !important; left: auto !important; }
+}
+
+/* ---- service detail + faq ---- */
+@media (max-width: 767px) {
+  html .v3-result { margin-top: 0 !important; }   /* the -100vh of the pinned desktop process covered the last steps */
+  html .sv-climber { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  html .v3-hero .v3-hero_big.is-right { top: 15vw !important; }
+  html .v3-hero_frame:has(.v3-hero_big) { height: 116vw !important; }
+  html .v3-hero_frame:has(.v3-hero_big) .v3-hero_dees[data-character] { top: 2vw !important; }
+  html .v3-hero_frame:has(.v3-hero_big) .v3-hero_text { top: 100vw !important; }
+  .sv-faq_side { display: contents; }
+  .sv-faq_label { order: 0; }
+  .sv-faq_list { order: 1; }
+  .sv-faq_side > a { order: 2; align-self: flex-start; }
 }
