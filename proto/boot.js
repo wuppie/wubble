@@ -17,7 +17,10 @@
     if (page === 'about' || page === 'service') await new Promise(r => { const s = document.createElement('script'); s.src = base + 'build.js'; s.dataset.base = base; s.onload = s.onerror = r; document.body.appendChild(s); });
     // Webflow image elements cannot point at external URLs: the prototype's picsum placeholders are set here (same URLs as index.html)
     ['zen','plus','gamma','wijchen','sticky','foedsie','euromaxx','pyra','zen2','plus2','gamma2','wijchen2','sticky2','foedsie2'].forEach((k, i) => { const im = document.querySelectorAll('.h-wheel_card img')[i]; if (im) im.src = 'https://picsum.photos/seed/dees-' + k + '/480/480'; });
-    for (const n of ['btn-hover.js', 'site.js', 'footer.js', page + '.js', 'overlay.js']) await js(n);
+    // the prototype's service page has no footer stagger
+    if (page === 'service') document.querySelectorAll('.v3-footer_top, .v3-footer_bottom, .footer_legal').forEach(e => e.removeAttribute('data-stagger'));
+    // btn-hover is `defer` in the prototype, so it runs last: overlay.js buttons must exist
+    for (const n of ['site.js', 'footer.js', page + '.js', 'overlay.js', 'btn-hover.js']) await js(n);
     import(base + 'character.js');
     if (page === 'about') import(base + 'cloth.js');
   });
