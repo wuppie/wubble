@@ -15,3 +15,5 @@ ul, ol { padding-left: 0; }
 .v3-cards .w-dyn-list, .v3-cards .w-dyn-items, .v3-cards .w-dyn-item { display: contents; }
 /* Webflow sets html{height:100%}: Lenis then never sees the page grow (pin spacers) and stops scrolling halfway */
 html { height: auto; }
+/* Service: hidden CMS rich text, read by build.js */
+.sv-src { display: none; }

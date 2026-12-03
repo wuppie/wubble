@@ -1,0 +1,124 @@
+/* Figma 239:3706 "Single service" (v3), rebuilt 2026-11-25 from get_design_context. 1728 design frame: 1u = 1px in Figma.
+   Same base as services.html: Helvetica Now Display (local; Webflow needs the licensed webfont) + Inter Display. */
+:root { --u: calc(100vw / 1728); --blue: #001be5; --green: #0fea59; --white: #fff;
+  --hnd: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; --inter: 'Inter', system-ui, sans-serif; --ease: cubic-bezier(.19,1,.22,1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--white); }
+body { font-family: var(--hnd); font-weight: 700; color: var(--white); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+.inter { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* nav (239:3707) */
+.nav_component { position: fixed; z-index: 50; left: calc(57 * var(--u)); right: calc(57 * var(--u)); top: calc(13 * var(--u)); display: flex; justify-content: space-between;
+  font-size: calc(28 * var(--u)); line-height: calc(72 * var(--u)); color: var(--white); }
+.nav_component a { transition: color .5s var(--ease); }
+
+/* the page is one sheet that scrolls away over the sticky footer; sections draw their own (curved) edges */
+.s-page { position: relative; z-index: 1; background: var(--blue); }
+[data-stack] { min-height: 100vh; }
+
+/* hero (265:5199): frame 1516 x 522 at x 106, y 140; green card 1516 x 506 at y 16; Dees (T-pose render, 4655 x 1472 box, object-contain) in front */
+.v3-hero { background: var(--blue); padding: calc(140 * var(--u)) 0 0; }
+.v3-hero_frame { position: relative; width: calc(1516 * var(--u)); height: calc(522 * var(--u)); margin-left: calc(106 * var(--u)); }
+.v3-hero_card { position: absolute; left: 0; top: calc(16 * var(--u)); width: 100%; height: calc(506 * var(--u)); background: var(--green); }
+.v3-hero_big { position: absolute; font-size: calc(80 * var(--u)); line-height: calc(72 * var(--u)); color: var(--blue); white-space: nowrap; }
+.v3-hero_big.is-left { left: calc(97 * var(--u)); top: calc(177 * var(--u)); }
+.v3-hero_big.is-right { left: calc(951 * var(--u)); top: calc(347 * var(--u)); }
+.v3-hero_text { position: absolute; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); color: var(--blue); }
+.v3-hero_text.is-left { left: calc(109 * var(--u)); top: calc(293 * var(--u)); width: calc(368 * var(--u)); }
+.v3-hero_text.is-right { left: calc(1080 * var(--u)); top: calc(186 * var(--u)); width: calc(346 * var(--u)); }
+/* the real 3D Dees, fixed on screen like on services.html; the intro slides over her. The hero role draws her body at 80% of the box, feet at 94%:
+   Figma figure = 1193 tall, crown at y 177, feet at y 1370 -> box 1491, top -32. Poster = the 1472 render at y 134 (frame top 140 - 6), centred. */
+.v3-hero_dees { position: fixed; z-index: 0; left: 50%; top: calc(-32 * var(--u)); width: calc(1491 * var(--u)); height: calc(1491 * var(--u)); margin-left: calc(-745.5 * var(--u));
+  filter: drop-shadow(calc(-60 * var(--u)) calc(60 * var(--u)) calc(28 * var(--u)) rgba(0,0,0,.25)); transform-origin: 50% 60%; will-change: transform; pointer-events: none; }
+.v3-hero_dees img[data-character-poster] { position: absolute; left: calc(9.5 * var(--u)); top: calc(166 * var(--u)); width: calc(1472 * var(--u)); height: calc(1472 * var(--u)); object-fit: contain; }
+
+/* intro (265:5092): x 108 + pl 120, pt 40, gap 20; label 24/50 regular, statement 68/68 bold, green button 36/36 p 20 */
+.v3-intro { background: var(--blue);   /* opaque: it slides over the pinned hero (card + Dees) like every other section */ padding: calc(180 * var(--u)) 0 calc(80 * var(--u)) calc(228 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(20 * var(--u)); }
+.v3-label { font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); font-weight: 400; width: calc(444 * var(--u)); }
+.v3-statement { width: calc(960 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.v3-btn { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--white); color: var(--blue);
+  font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); white-space: nowrap; }
+.v3-btn.is-green { background: var(--green); }
+.v3-btn.is-big { padding: calc(20 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-btn img { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+
+/* process: trionn.com/services "service list" (measured 2026-11-25). The section pins; the steps lie on top of each other and each next one
+   slides up from below (yPercent 100 -> 0, scrubbed, 1.2 screens per step) while the content of the one underneath moves up out.
+   Each step: a hairline at its top that draws out from the centre with an asterisk on the centre line; left half = media (caption + green card,
+   Dees stands in front of it, on a fixed layer), right half = title, text and a list whose dividers draw in. Type and colours: Figma 239:3706 / v3. */
+/* no GSAP pin (it fought the site.js stack pins): the section is 1 + 1.2 per extra step + 1 screens tall and its stage is CSS-sticky;
+   the last screen holds still while the result (margin-top -100vh) slides over it */
+.sv-process { position: relative; height: calc(100vh * (1 + 1.2 * 3 + 1)); background: var(--white); color: var(--blue); }
+.sv-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.v3-result { margin-top: -100vh; }   /* slides over the pinned process during its last screen of pin (trionn: next section margin-top -100dvh) */
+.sv-divider { position: absolute; z-index: 4; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,27,229,.15); transform-origin: 50% 0; pointer-events: none; }
+.sv-stage { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.sv-stage .v3-label { position: absolute; left: calc(80 * var(--u)); top: calc(120 * var(--u)); }
+.sv-climber { position: absolute; inset: 0 36% 0 0; }   /* she stays in the left half: a smaller 3D canvas */
+.sv-row { position: absolute; inset: 0; z-index: 1; background: var(--white); box-shadow: 0 calc(-24 * var(--u)) calc(60 * var(--u)) rgba(0,27,229,.12); }   /* the shadow shows the next step lying on top */
+.sv-row, .sv-row_in { will-change: transform; }   /* keep them as ready layers: without it the sinking panel (scale) was redrawn every frame */
+.sv-row_line { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 0; }
+.sv-row_line i { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(0,27,229,.15); transform-origin: 50% 0; }
+.sv-row_line img { position: absolute; left: 50%; top: 0; width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin: calc(-10 * var(--u)) 0 0 calc(-10 * var(--u)); }
+.sv-row_in { display: flex; width: 100%; height: 100%; }
+.sv-media { width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(40 * var(--u)); }
+.sv-caption { font-weight: 400; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); text-align: center; }
+.sv-card { position: relative; width: calc(606 * var(--u)); height: calc(393 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--green); overflow: hidden; }
+.sv-card .sv-num { position: absolute; left: calc(36 * var(--u)); bottom: calc(10 * var(--u)); font-size: calc(220 * var(--u)); line-height: 1; letter-spacing: -0.04em; }
+.sv-content { width: 50%; display: flex; flex-direction: column; justify-content: center; padding-left: calc(152 * var(--u)); }
+.sv-kicker { margin-bottom: calc(24 * var(--u)); font-weight: 400; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); }
+.sv-title { width: calc(560 * var(--u)); margin-bottom: calc(30 * var(--u)); font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); }
+.sv-lead { width: calc(560 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+.sv-list_label { margin: calc(80 * var(--u)) 0 calc(30 * var(--u)); font-weight: 400; font-size: calc(24 * var(--u)); line-height: calc(30 * var(--u)); opacity: .75; }   /* .75 keeps it muted but passes WCAG AA on white (~5.7:1) */
+.sv-list { width: calc(480 * var(--u)); list-style: none; }
+.sv-list li { position: relative; padding: calc(16 * var(--u)) 0; font-weight: 500; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); }
+.sv-list li:first-child { padding-top: 0; }
+.sv-list li + li::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: var(--blue); transform: scaleX(var(--draw, 0)); transform-origin: 0 50%; }
+
+/* the result (265:5304): label column 444, content 1069; same block as services.html */
+.v3-result { background: var(--blue); display: flex; padding: calc(200 * var(--u)) 0 calc(260 * var(--u)) calc(107.5 * var(--u)); }
+.v3-result_label { flex: none; width: calc(444 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-result_body { width: calc(1069 * var(--u)); display: flex; flex-direction: column; gap: calc(30 * var(--u)); }
+.v3-result_lead { width: calc(960 * var(--u)); font-size: calc(68 * var(--u)); line-height: calc(68 * var(--u)); }
+.v3-result_text { width: calc(896 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-result_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.v3-buttons { display: flex; gap: calc(20 * var(--u)); }
+
+/* faq (247:4185): white, p 60, content 1449 centred in 852; side 490 (label top, button bottom); questions 959, gap 40 */
+.sv-faq { background: var(--white); color: var(--blue); border-bottom: 1px solid var(--blue); display: flex; align-items: center; padding: 0 calc(60 * var(--u)); }
+.sv-faq_side { flex: none; width: calc(490 * var(--u)); align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.sv-faq_inner { display: flex; align-items: stretch; }
+.sv-faq_label { font-size: calc(24 * var(--u)); line-height: calc(50 * var(--u)); }
+.sv-faq_list { width: calc(959 * var(--u)); display: flex; flex-direction: column; gap: calc(40 * var(--u)); }
+.sv-item { border-bottom: 1px solid transparent; transition: padding .7s var(--ease), border-color .4s; }
+.sv-item.is-open { border-color: var(--blue); padding: calc(20 * var(--u)) 0; }
+.sv-q { display: block; width: 100%; font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.sv-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
+.sv-item.is-open .sv-a { grid-template-rows: 1fr; }
+.sv-a > div { overflow: hidden; }
+.sv-a p { padding-top: calc(30 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
+
+/* footer (265:5259): same as services.html; sticky underneath the page */
+.v3-footer { position: sticky; bottom: 0; z-index: 0; background: var(--white); color: var(--blue); padding: calc(180 * var(--u)) 0; display: flex; flex-direction: column; gap: calc(80 * var(--u)); overflow: hidden; }
+.v3-footer_top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; height: calc(431 * var(--u)); padding: 0 calc(80 * var(--u)) calc(80 * var(--u)); border-bottom: 1px solid var(--blue); }
+.v3-footer_title { font-family: var(--inter); font-variation-settings: 'opsz' 32; font-weight: 700; font-size: calc(98 * var(--u)); line-height: calc(96 * var(--u)); letter-spacing: calc(-2.94 * var(--u)); white-space: nowrap; }
+.v3-footer_lead { position: relative; width: calc(619 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(42 * var(--u)); }
+.v3-footer_lead a { text-decoration: underline; }
+.v3-footer_bottom { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 calc(80 * var(--u)); }
+.v3-footer_label { font-size: calc(21 * var(--u)); line-height: calc(48 * var(--u)); }
+.v3-footer_time { font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-footer_social { display: flex; gap: calc(20 * var(--u)); width: calc(704 * var(--u)); }
+.v3-footer_social a { padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--blue); color: var(--green); font-size: calc(36 * var(--u)); line-height: calc(36 * var(--u)); }
+.v3-footer_scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.v3-footer_model { position: absolute; inset: 0; }
+.v3-footer_model img { position: absolute; left: 50%; top: calc(71 * var(--u)); width: calc(626 * var(--u)); height: calc(862 * var(--u)); transform: translateX(-50%); object-fit: cover; }
+/* reveals (page script): split lines/chars sit in their own mask; elements start hidden only when JS runs (html.js-reveal) */
+.rv-mask { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+/* SplitText masks (classes end in -mask): room for descenders (j, g) and accents in tight line heights */
+[class$="-mask"] { padding: .12em 0 .26em; margin: -.12em 0 -.26em; }
+html.js-reveal .v3-hero_card { clip-path: inset(50% 50% 50% 50%); }
+html.js-reveal .v3-hero_dees { opacity: 0; }
