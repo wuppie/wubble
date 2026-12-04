@@ -86,7 +86,7 @@
       // she sits in the gap below the text and moves in with the section (so she never covers the text), then stands still where it pins
       const top = about.getBoundingClientRect().top, t = gsap.utils.clamp(0, 1, (innerHeight * .8 - top) / (innerHeight * .5)), e = t * t * (3 - 2 * t);
       const on = t > 0 && next.getBoundingClientRect().top > 0;
-      if (on !== shown) { shown = on; model.classList.toggle('is-about', on); if (!on) model.deesFx = { blur: 0, alpha: scrollY < innerHeight ? 1 - scrollY / innerHeight : 0 }; }
+      if (on !== shown) { shown = on; model.classList.toggle('is-about', on); if (!on) model.deesFx = { blur: 0, alpha: innerWidth < 768 ? 1 : scrollY < innerHeight ? 1 - scrollY / innerHeight : 0 }; }   // phones: no hero zoom to restore her afterwards
       if (!on) return;
       model.style.setProperty('--as', .8 * (1.15 - .15 * e)); model.style.setProperty('--ay', top + 60 * U() + 'px');
       model.deesFx = { blur: maxBlur * (1 - e), alpha: e, melt: true };
