@@ -115,6 +115,17 @@
     p += (target - p) * .1; if (Math.abs(target - p) < .0004) p = target;
     enter += (enterT - enter) * .1; if (Math.abs(enterT - enter) < .0004) enter = enterT;
     const cr = climber.getBoundingClientRect(), rects = steps.map(s => s.getBoundingClientRect());
+    if (innerWidth < 768) {   // phones: one step per screen, the row slides sideways while the section is held; same heights, same climb
+      const q = clamp((p - .05) / .85) * last, k = Math.min(last - 1, Math.floor(q)), f = q - k, s = smooth(clamp((f - .55) / .45));
+      const w = steps[0].offsetWidth, stride = w + 24, off = (k + s) * stride, left = rects[0].left - cr.left - (parseFloat(steps[0].style.translate) || 0);
+      steps.forEach(st => { st.style.height = full(st) + 'px'; st.style.setProperty('--t', 1); st.style.translate = -off + 'px'; });
+      const walk = clamp(f / .55), on = left + w * (.25 + .5 * walk), next = left + w * .25;
+      const y0 = rects[k].bottom - cr.top - full(steps[k]), y1 = rects[k + 1].bottom - cr.top - full(steps[k + 1]);
+      climber.deesPos = { x: on + (next - on) * s, y: y0 + (y1 - y0) * s - Math.sin(Math.PI * s) * 60, state: p > .93 ? 'dance' : null };
+      const at = p > .02 ? k + (s > .5 ? 1 : 0) : -1;
+      if (at !== lastStep) { lastStep = at; steps.forEach((el, j) => el.classList.toggle('is-lit', j <= at)); }
+      return;
+    }
     const xA = rects[0].left - cr.left + rects[0].width * (innerWidth < 768 ? .55 : .3), xB = rects[last].left - cr.left + rects[last].width * .5;
     const x = xA + (xB - xA) * clamp((p - .05) / .85);
     // the first step rises as the section comes in; every next step grows while Dees walks towards it (from the middle of the

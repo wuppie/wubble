@@ -218,3 +218,36 @@
   html .v3-footer_model { left: auto; right: -50px; top: 24px; bottom: auto; width: 230px; height: 300px; }
   html .v3-footer_model > img { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: contain; }
 }
+
+/* staircase: one step per screen, sliding sideways (home.js) */
+@media (max-width: 767px) {
+  .h-steps { height: calc(600px + 260vh); }
+  .h-steps_stage { overflow: hidden; }
+  .h-steps_row { gap: 24px; }
+  .h-step { flex: 0 0 calc(100vw - 40px); padding: 0 24px 24px; }
+  .h-steps_stage { padding-left: 20px; padding-right: 20px; }
+  .h-step img { width: 28px; height: 28px; margin-bottom: 12px; }
+  .h-step_title { font-size: 22px; line-height: 26px; padding-bottom: 6px; }
+  .h-step_text { display: block; font-size: 14px; line-height: 20px; }
+}
+
+/* contact popup: full screen (no transform: GSAP's centring is overruled) */
+@media (max-width: 767px) {
+  html .ov-contact { left: 0; top: 0; width: 100%; height: 100vh; height: 100dvh; max-height: none; padding: 20px; transform: none !important; translate: none !important; scale: none !important; box-shadow: none; }
+  html .ov-contact h2 { width: auto; max-width: 70%; font-size: 32px; line-height: 34px; }
+  html .ov-contact .ov-close { position: static; font-size: 16px; line-height: 34px; padding: 0; }
+  html .ov-contact_intro { width: 100%; margin-top: 16px; font-size: 16px; line-height: 24px; }
+  html .ov-contact form { gap: 10px; padding-top: 24px; }
+  html .ov-contact input, html .ov-contact textarea { padding: 14px 16px; font-size: 16px; line-height: 22px; }
+  html .ov-contact textarea { min-height: 110px; }
+  html .ov-send { width: auto; margin-top: 10px; padding: 16px 24px; font-size: 18px; line-height: 22px; }
+  html .ov-thanks { font-size: 24px; line-height: 30px; }
+}
+
+/* about hero, compact: texts on top, 1988 lower and behind Dees */
+@media (max-width: 767px) {
+  html .about-hero_component { height: 440px; }
+  html .about-hero_text { top: 18px !important; bottom: auto; }
+  html .section_about-hero .about-hero_component > .about-hero_number { top: 180px !important; z-index: 1; }
+  html .about-hero_model { top: 62px !important; width: 390px !important; height: 390px !important; margin-left: -195px !important; }
+}
