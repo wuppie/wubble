@@ -15,14 +15,12 @@
   // panel slides up and jumps (arc) as soon as its top edge reaches her legs, landing in the middle of the new panel.
   const feet = row => { const r = row.getBoundingClientRect(), k = row.querySelector('.sv-card').getBoundingClientRect(), c = climber.getBoundingClientRect();
     return { x: k.right - c.left - 40 * U(), y: r.top - c.top + r.height / 2 + 250 * U() }; };   // feet half her height (500) below the panel's middle   // left of the centre line: she stands over the card's right edge and covers part of it
-  // phones: the climber layer is the screen itself (CSS: fixed); she stands on the card of the step in view and jumps to the next one
+  // phones: the climber layer covers the whole section and scrolls natively (a fixed layer moved by JS lagged and jittered); she stands on the card of the step in view and jumps to the next one
   const m = { cur: -1 };
   const phone = pr => {
-    const on = pr.top < innerHeight * .5 && pr.bottom > innerHeight * .6, v = on ? '' : 'hidden';
-    if (climber.style.visibility !== v) climber.style.visibility = v;
-    if (!on) return;
+    if (pr.top > innerHeight || pr.bottom < 0) return;
     let cur = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .5) cur = i; });
-    const k = rows[cur].querySelector('.sv-card').getBoundingClientRect(), to = { x: k.right - 60, y: k.bottom + 14 }, now = performance.now();
+    const k = rows[cur].querySelector('.sv-card').getBoundingClientRect(), c = climber.getBoundingClientRect(), to = { x: k.right - c.left - 60, y: k.bottom - c.top + 14 }, now = performance.now();
     if (cur !== m.cur) { m.from = m.at || to; m.t = now; m.cur = cur; }
     const e = Math.min(1, (now - m.t) / 800), s = e * e * (3 - 2 * e);
     m.at = { x: m.from.x + (to.x - m.from.x) * s, y: m.from.y + (to.y - m.from.y) * s - Math.sin(s * Math.PI) * 90 };

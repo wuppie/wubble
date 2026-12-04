@@ -25,6 +25,7 @@
 
   const lenis = new Lenis({ lerp: .105, wheelMultiplier: .85 });   // trionn
   window.lenis = lenis;
+  ScrollTrigger.config({ ignoreMobileResize: true });   // phones: the address bar showing/hiding must not recalculate every trigger mid-scroll
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t); } }));

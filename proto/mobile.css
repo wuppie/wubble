@@ -59,6 +59,7 @@
   html .footer_bottom, html .v3-footer_bottom { flex-wrap: wrap; gap: 12px; padding: 0 20px !important; }
   .v3-footer_label { font-size: 13px; line-height: 20px; }
   .v3-footer_time { font-size: 18px; line-height: 22px; }
+  html .footer_cta { display: none !important; }
   html .footer_cta { position: static !important; transform: none !important; font-size: 15px; line-height: 20px; padding: 12px 14px; border-radius: 14px; }
   .footer_social, .v3-footer_social { gap: 8px; }
   .footer_social a, .v3-footer_social a { font-size: 15px !important; line-height: 20px !important; padding: 10px 14px !important; border-radius: 12px; }
@@ -193,7 +194,7 @@
 /* ---- service detail + faq ---- */
 @media (max-width: 767px) {
   html .v3-result { margin-top: 0 !important; }   /* the -100vh of the pinned desktop process covered the last steps */
-  html .sv-climber { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  html .sv-climber { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
   html .v3-hero .v3-hero_big.is-right { top: 15vw !important; }
   html .v3-hero_frame:has(.v3-hero_big) { height: 116vw !important; }
   html .v3-hero_frame:has(.v3-hero_big) .v3-hero_dees[data-character] { top: 2vw !important; }
