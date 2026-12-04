@@ -203,3 +203,9 @@
   .sv-faq_list { order: 1; }
   .sv-faq_side > a { order: 2; align-self: flex-start; }
 }
+
+/* header: words as one line on the 20px content edge, same centre line as the Menu button */
+@media (max-width: 767px) {
+  html .nav_component { top: 9px; justify-content: flex-start; column-gap: 4px; }
+  html .ov-menu-btn, html .h-menu { top: 12px !important; right: 20px !important; height: 34px !important; }
+}
