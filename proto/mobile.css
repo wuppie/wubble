@@ -264,3 +264,12 @@
   html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_big.is-right { top: 68vw !important; }
   html .v3-hero_frame:has(.v3-hero_big) .v3-hero_dees { z-index: 2; }
 }
+
+/* service hero: less air between the header and Dees (everything 20vw up) */
+@media (max-width: 767px) {
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) { height: 96vw !important; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_dees[data-character] { top: -18vw !important; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_big.is-left { top: 35vw !important; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_big.is-right { top: 48vw !important; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_text { top: 80vw !important; }
+}
