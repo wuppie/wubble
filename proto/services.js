@@ -46,6 +46,8 @@
 
   }
 
+  if (innerWidth < 768) gsap.utils.toArray('.v3-card, .s-step').forEach(el => gsap.from(el, { y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));   // phones: stacked, each rises in
+
   // client names loop (track holds 2 copies -> move half)
   gsap.to('[data-marquee]', { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });
 
@@ -58,7 +60,7 @@
       ball = how.querySelector('.s-how_ball'), dees = how.querySelector('[data-character="climber"]');
     const off = () => dees.offsetWidth - box.offsetWidth;               // canvas starts this far left of the line
     const stepX = i => i < steps.length ? steps[i].offsetLeft : box.offsetWidth;
-    const pos = { x: 0 }, behind = () => ball.offsetWidth * .8;        // her hands touch the asterisk
+    const pos = { x: 0 }, behind = () => ball.offsetWidth * (innerWidth < 768 ? 1.7 : .8);   // phones: she stays clear of the asterisk        // her hands touch the asterisk
     const sync = () => { dees.deesPos = { x: off() + pos.x - behind(), y: dees.offsetHeight }; gsap.set(ball, { x: pos.x }); };
     sync(); gsap.ticker.add(sync);
     gsap.set(steps.map(s => s.querySelector('.s-step_plus')), { autoAlpha: .15 });
@@ -69,7 +71,7 @@
         end: () => innerWidth < 768 ? 'bottom 35%' : '+=' + innerHeight * 1.5 } });
     // one continuous walk (no stops between steps, so she never flips to idle mid-scroll); steps light up as she reaches them
     const walkEnd = .5 * (steps.length - 1) + .4;
-    tl.fromTo(pos, { x: () => innerWidth < 768 ? 60 : 0 }, { x: () => box.offsetWidth - (innerWidth < 768 ? 26 : 0), duration: walkEnd }, 0)
+    tl.fromTo(pos, { x: () => innerWidth < 768 ? 90 : 0 }, { x: () => box.offsetWidth - (innerWidth < 768 ? 26 : 0), duration: walkEnd }, 0)
       .fromTo(ball, { rotation: 0 }, { rotation: 720 * steps.length, duration: walkEnd }, 0)
       .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: walkEnd }, 0);
     if (innerWidth >= 768) steps.forEach((st, i) => {   // phones: the texts are always readable

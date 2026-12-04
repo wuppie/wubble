@@ -29,7 +29,7 @@
   document.querySelectorAll('[data-character] > img').forEach(i => i.setAttribute('data-character-poster', ''));
   const has = s => document.querySelector(s);
   const page = has('.v3-services') ? 'services' : has('.ab-cloth') ? 'about' : has('.sv-process') ? 'service' : 'home';
-  if (page === 'service' && innerWidth >= 768 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
+  if (page === 'service' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
   Promise.all(['https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;14..32,600;14..32,700&display=swap', page + '.css', 'footer.css', 'overlay.css', 'wf-patch.css', 'mobile.css'].map(css)).then(() => document.fonts && document.fonts.ready).then(async () => {
     window.__deesCss = true;
     if (page === 'about' || page === 'service') await new Promise(r => { const s = document.createElement('script'); s.src = base + 'build.js'; s.dataset.base = base; s.onload = s.onerror = r; document.body.appendChild(s); });

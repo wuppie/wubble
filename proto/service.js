@@ -134,6 +134,7 @@
     const proc2 = document.querySelector('[data-process]'), procRows = [...proc2.querySelectorAll('.sv-row')];
     procRows.forEach(r => gsap.set(r.querySelector('.sv-card'), { clipPath: 'inset(100% 0% 0% 0% round 20px)' }));
     once(proc2, 'top 55%', () => stepIn(procRows[0]));
+    if (innerWidth < 768) procRows.slice(1).forEach(r => once(r, 'top 70%', () => stepIn(r)));   // phones: no process timeline, each step builds up as it scrolls in
     proc2._stepIn = stepIn;   // the process timeline calls this when a step takes over
     proc2._recheck && proc2._recheck();   // the reveals load after the fonts: catch up if the page opened mid-section
 

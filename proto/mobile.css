@@ -97,7 +97,7 @@
   .s-step_plus { display: none; }
   html .s-how_steps { padding-bottom: 170px; }
   html .s-how_dees { left: -20px; right: -20px; height: 220px; }
-  .s-how_ball { width: 26px; height: 26px; margin-left: -13px; }
+  .s-how_ball { width: 44px; height: 44px; margin-left: -22px; }
   html .s-step_title { font-size: 22px !important; line-height: 25px !important; }
   html .s-step_text { font-size: 16px !important; line-height: 23px !important; }
 }
@@ -208,4 +208,13 @@
 @media (max-width: 767px) {
   html .nav_component { top: 9px; justify-content: flex-start; column-gap: 4px; }
   html .ov-menu-btn, html .h-menu { top: 12px !important; right: 20px !important; height: 34px !important; }
+}
+
+/* footer: Dees top right, behind the intro text; footer only as tall as it needs */
+@media (max-width: 767px) {
+  html .v3-footer, html .footer_component { height: 520px; }
+  html .v3-footer .v3-footer_scene { top: 0 !important; z-index: 1 !important; }
+  .v3-footer_scene .footer_physics { top: 0; }
+  html .v3-footer_model { left: auto; right: -50px; top: 24px; bottom: auto; width: 230px; height: 300px; }
+  html .v3-footer_model > img { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: contain; }
 }

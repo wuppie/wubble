@@ -79,7 +79,7 @@
   // About: the hero Dees (same canvas, still fixed) blurs back in with the section, small enough for the gap between text and columns.
   (() => {
     const about = document.querySelector('.h-about'), next = document.querySelector('.h-steps');
-    about.classList.add('has-dees');
+    about.classList.add('has-dees'); model.classList.add('hero-zoom-model');   // the is-about styles hang on this class (site.js does not add it on phones)
     const maxBlur = matchMedia('(pointer: coarse)').matches ? 14 : 40;   // phones: less blur (GPU)
     let shown = false;
     gsap.ticker.add(() => {
