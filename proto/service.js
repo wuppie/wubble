@@ -22,7 +22,7 @@
     if (climber.style.visibility !== v) climber.style.visibility = v;
     if (!on) return;
     let cur = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .5) cur = i; });
-    const k = rows[cur].querySelector('.sv-card').getBoundingClientRect(), to = { x: k.right - 60, y: k.bottom - 8 }, now = performance.now();
+    const k = rows[cur].querySelector('.sv-card').getBoundingClientRect(), to = { x: k.right - 60, y: k.bottom + 14 }, now = performance.now();
     if (cur !== m.cur) { m.from = m.at || to; m.t = now; m.cur = cur; }
     const e = Math.min(1, (now - m.t) / 800), s = e * e * (3 - 2 * e);
     m.at = { x: m.from.x + (to.x - m.from.x) * s, y: m.from.y + (to.y - m.from.y) * s - Math.sin(s * Math.PI) * 90 };

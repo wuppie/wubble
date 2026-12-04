@@ -46,7 +46,10 @@
 
   }
 
-  if (innerWidth < 768) gsap.utils.toArray('.v3-card, .s-step').forEach(el => gsap.from(el, { y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));   // phones: stacked, each rises in
+  if (innerWidth < 768) gsap.utils.toArray('.s-step').forEach(el => gsap.from(el, { y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));   // phones: stacked, each rises in
+
+  if (innerWidth < 768) gsap.utils.toArray('.v3-card').forEach((c, i) => gsap.fromTo(c, { y: 140, x: i % 2 ? 40 : -40, rotation: i % 2 ? 5 : -5, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, ease: 'none',   // phones: the desktop's scrubbed rise, per stacked card
+    scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 62%', scrub: .6, invalidateOnRefresh: true } }));
 
   // client names loop (track holds 2 copies -> move half)
   gsap.to('[data-marquee]', { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });

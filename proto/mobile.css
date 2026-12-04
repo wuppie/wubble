@@ -251,3 +251,16 @@
   html .section_about-hero .about-hero_component > .about-hero_number { top: 180px !important; z-index: 1; }
   html .about-hero_model { top: 62px !important; width: 390px !important; height: 390px !important; margin-left: -195px !important; }
 }
+
+/* intro "Kennismaken": full button on phones */
+@media (max-width: 767px) {
+  html body .v3-intro .v3-btn { align-self: flex-start; width: auto !important; height: auto !important; margin-top: 20px; padding: 14px 20px !important; border-radius: 14px; font-size: 16px !important; line-height: 20px !important; }
+}
+
+/* service hero title: vertically centred on Dees, behind her, tighter lines */
+@media (max-width: 767px) {
+  html .v3-hero .v3-hero_frame .v3-hero_big { line-height: 1 !important; z-index: 3; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_big.is-left { top: 55vw !important; }
+  html .v3-hero .v3-hero_frame:has(.v3-hero_big) .v3-hero_big.is-right { top: 68vw !important; }
+  html .v3-hero_frame:has(.v3-hero_big) .v3-hero_dees { z-index: 2; }
+}

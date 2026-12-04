@@ -76,3 +76,21 @@
     contact.classList.add('is-sent');
   });
 })();
+
+/* Menu button over something green: it turns blue with green type (smooth, overlay.css), only while it touches it */
+(() => {
+  const green = c => /^rgba?\(15, 234, 89(, (1|0?\.[5-9]\d*))?\)$/.test(c);
+  setInterval(() => {
+    const btn = document.querySelector('.h-menu, .ov-menu-btn'); if (!btn || document.hidden) return;
+    const r = btn.getBoundingClientRect();
+    const hit = [[4, 4], [r.width - 4, 4], [r.width / 2, r.height / 2], [4, r.height - 4], [r.width - 4, r.height - 4]].some(([x, y]) => {
+      for (const e of document.elementsFromPoint(r.left + x, r.top + y)) {
+        if (btn.contains(e)) continue;
+        const s = getComputedStyle(e), c = e instanceof SVGPathElement ? s.fill : s.backgroundColor;
+        if (c !== 'rgba(0, 0, 0, 0)') return green(c);   // the first painted thing under the button decides
+      }
+      return false;
+    });
+    btn.classList.toggle('is-on-green', hit);
+  }, 120);
+})();
