@@ -10,7 +10,7 @@
 <nav class="ov-menu" aria-label="Menu" aria-hidden="true">
   <div class="ov-menu_nav"><span>Dees</span><span>Kun je</span><span>Krijgen</span></div>
   <button class="ov-close" type="button" data-ov-close>sluiten</button>
-  <div class="ov-menu_links"><a href="/"><span>Home</span></a><a href="/services"><span>Diensten</span></a><a href="/about"><span>Over Dees</span></a><a href="#contact"><span>Contact</span></a></div>
+  <div class="ov-menu_links"><a href="/"><span>Home</span></a><a href="/diensten"><span>Diensten</span></a><a href="/over-dees"><span>Over Dees</span></a><a href="#contact"><span>Contact</span></a></div>
   <div class="ov-menu_btns"><a class="ov-pill" href="mailto:hallo@deeskunjekrijgen.io">hello@deeskunjekrijgen.io</a><a class="ov-pill is-green" href="#contact"><i></i>Plan een afspraak</a></div>
   <div class="ov-menu_dees" aria-hidden="true"><img src="${POSTER}" alt=""></div>
 </nav>
