@@ -4,7 +4,7 @@
 (() => {
   if (!window.gsap) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, T = reduce ? 0 : 1;
-  const POSTER = 'https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b1012920112ddc6e566ac17_about-head.png';
+  const POSTER = 'https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b1012920112ddc6e566ac17_about-head-p-800.png';
   document.body.insertAdjacentHTML('beforeend', `
 <div class="ov-veil" data-ov-close></div>
 <nav class="ov-menu" aria-label="Menu" aria-hidden="true">
