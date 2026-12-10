@@ -81,11 +81,13 @@
     const about = document.querySelector('.h-about'), next = document.querySelector('.h-steps');
     about.classList.add('has-dees'); model.classList.add('hero-zoom-model');   // the is-about styles hang on this class (site.js does not add it on phones)
     let shown = false;
+    // .h-about is its own stacking layer: only inside it can she sit between its blue and its text
+    const spot = document.createComment('dees'); model.before(spot);
     gsap.ticker.add(() => {
       // she sits in the gap below the text and moves in with the section (so she never covers the text), then stands still where it pins
       const top = about.getBoundingClientRect().top, t = gsap.utils.clamp(0, 1, (innerHeight * .8 - top) / (innerHeight * .5)), e = t * t * (3 - 2 * t);
       const on = t > 0 && next.getBoundingClientRect().top > 0;
-      if (on !== shown) { shown = on; model.classList.toggle('is-about', on); if (!on) model.deesFx = { blur: 0, alpha: innerWidth < 768 ? 1 : scrollY < innerHeight ? 1 - scrollY / innerHeight : 0 }; }   // phones: no hero zoom to restore her afterwards
+      if (on !== shown) { shown = on; model.classList.toggle('is-about', on); on ? about.prepend(model) : spot.after(model); if (!on) model.deesFx = { blur: 0, alpha: innerWidth < 768 ? 1 : scrollY < innerHeight ? 1 - scrollY / innerHeight : 0 }; }   // phones: no hero zoom to restore her afterwards
       if (!on) return;
       model.style.setProperty('--as', .42 * (1.15 - .15 * e)); model.style.setProperty('--ay', top + 30 * U() + 'px');
       model.deesFx = { alpha: e, full: true };   // full: draw down to her feet
