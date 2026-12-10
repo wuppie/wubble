@@ -76,11 +76,10 @@
     });
   })();
 
-  // About: the hero Dees (same canvas, still fixed) blurs back in with the section, small enough for the gap between text and columns.
+  // About: the hero Dees (same canvas, still fixed) fades back in with the section, whole body, small enough for the gap between text and columns.
   (() => {
     const about = document.querySelector('.h-about'), next = document.querySelector('.h-steps');
     about.classList.add('has-dees'); model.classList.add('hero-zoom-model');   // the is-about styles hang on this class (site.js does not add it on phones)
-    const maxBlur = matchMedia('(pointer: coarse)').matches ? 14 : 40;   // phones: less blur (GPU)
     let shown = false;
     gsap.ticker.add(() => {
       // she sits in the gap below the text and moves in with the section (so she never covers the text), then stands still where it pins
@@ -88,8 +87,8 @@
       const on = t > 0 && next.getBoundingClientRect().top > 0;
       if (on !== shown) { shown = on; model.classList.toggle('is-about', on); if (!on) model.deesFx = { blur: 0, alpha: innerWidth < 768 ? 1 : scrollY < innerHeight ? 1 - scrollY / innerHeight : 0 }; }   // phones: no hero zoom to restore her afterwards
       if (!on) return;
-      model.style.setProperty('--as', .8 * (1.15 - .15 * e)); model.style.setProperty('--ay', top + 60 * U() + 'px');
-      model.deesFx = { blur: maxBlur * (1 - e), alpha: e, melt: true };
+      model.style.setProperty('--as', .42 * (1.15 - .15 * e)); model.style.setProperty('--ay', top + 30 * U() + 'px');
+      model.deesFx = { alpha: e, full: true };   // full: draw down to her feet
     });
   })();
 

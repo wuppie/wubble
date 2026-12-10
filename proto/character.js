@@ -376,7 +376,7 @@ function warm(st, obj, paint) { setTimeout(() => emit('dees:warm')); const v = o
 const HERO_SHADOW = () => ({ x: -vw(3.47), y: vw(3.47), blur: vw(1.65), a: .4 });
 // hero canvas: only the part of the (very tall) box that can be on screen, at a pixel count the GPU can keep up with
 function heroFrame(st, canvas, el, h, frac, feet) {
-  const w = el.clientWidth || 1, boxH = el.clientHeight || 1, ch = Math.round(Math.min(boxH, Math.max(boxH * .47, innerHeight * 1.06 - el.offsetTop)));
+  const w = el.clientWidth || 1, boxH = el.clientHeight || 1, ch = Math.round(Math.min(boxH, Math.max(boxH * (el.deesFx?.full ? .85 : .47), innerHeight * 1.06 - el.offsetTop)));
   if (st.w !== w || st.ch !== ch || st.boxH !== boxH) {
     Object.assign(st, { w, ch, boxH });
     st.r.setPixelRatio(capDPR(w, ch, 3.2e6));
@@ -514,7 +514,7 @@ async function hero(el) {
       if (el.isConnected) { el.appendChild(canvas); canvas.style.cssText = innerCss; if (poster) poster.style.visibility = 'hidden'; visible(el, v => { on = v; }); }
     }
     const fx = el.deesFx || {};   // { blur, alpha, melt } from the page
-    if (!on || fx.alpha === 0 || (el.style.visibility === 'hidden' && !fx.melt)) return;   // nothing to see: cost nothing
+    if (!on || fx.alpha === 0 || (el.style.visibility === 'hidden' && !fx.full)) return;   // nothing to see: cost nothing
     mixer.update(dt);
     if (look.head) { const e = Math.min(1, dt * 4); cur.x += (aim.x - cur.x) * e; cur.y += (aim.y - cur.y) * e;
       look.head.rotation.y += cur.x * LOOK.yaw * .6; look.neck.rotation.y += cur.x * LOOK.yaw * .4;
