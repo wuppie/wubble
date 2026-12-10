@@ -20,27 +20,21 @@
   const stop = e => e.preventDefault(), opt = { passive: false };
   addEventListener('wheel', stop, opt); addEventListener('touchmove', stop, opt);
 
-  let total = 0, ready = 0, model = 0, warm = 0;
+  let total = 0, ready = 0, model = 0;
   const track = p => { total++; return Promise.resolve(p).catch(() => {}).then(() => { ready++; }); };
   const when = test => new Promise(r => { const t = () => test() ? r() : setTimeout(t, 50); t(); });
   addEventListener('dees:char-progress', e => { model = e.detail.p; });
-  addEventListener('dees:warm', () => { warm++; });
-  const figures = [...document.querySelectorAll('[data-character]')];
-  const clips = new Set(figures.flatMap(e => [...e.attributes].filter(a => /^data-anim-/.test(a.name)).map(a => a.value)));
-  const jobs = [
-    track(when(() => window.__deesScripts).then(() => document.fonts.ready)),
-    ...[...document.images].map(i => { i.loading = 'eager'; return track(i.decode()); }),
-    ...[...clips].map(u => track(fetch(u).then(r => r.blob()))),
-    ...figures.map((_, i) => track(when(() => warm > i)))
-  ];
+  [...document.images].forEach(i => { i.loading = 'eager'; });
+  // only what the first screen needs: scripts, fonts and the hero Dees. Images and the other figures load behind the page.
+  const jobs = [track(when(() => window.__deesScripts).then(() => document.fonts.ready)), track(when(() => window.__deesHeroWarm))];
   let shown = 0;
   const t0 = performance.now();
   const tick = setInterval(() => {
     shown += (Math.floor(Math.min((ready / total) * .5 + model * .5, .99) * 100) - shown) * .25;
     count.textContent = Math.round(shown) + '%';
   }, 40);
-  // shortcut: hard cap of 30 s so a stalled asset never traps the visitor
-  Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 30000))])
+  // shortcut: hard cap of 12 s so a stalled asset never traps the visitor
+  Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 12000))])
     .then(() => new Promise(r => setTimeout(r, Math.max(500, 1800 - (performance.now() - t0)))))
     .then(() => {
       clearInterval(tick); count.textContent = '100%';

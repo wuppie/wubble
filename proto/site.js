@@ -148,7 +148,7 @@
     gsap.ticker.add(() => {   // after Lenis and ScrollTrigger, so the pin position is settled
       const y = Math.max(0, window.scrollY); if (y === last) return; last = y;
       const p = y / innerHeight, hy = Math.min(0, heroEl.getBoundingClientRect().top) * -1;   // while the hero is pinned its top stays put, so this follows the real offset
-      if (heroModel) { const q = Math.min(1, p); put(heroModel, q, .5, 40, 0); if (!heroModel.deesFx || !heroModel.deesFx.melt) heroModel.deesFx = { blur: 40 * maxBlur * q, alpha: 1 - q }; }   // melt = homepage About is using her
+      if (heroModel) { const q = Math.min(1, p); put(heroModel, q, .5, 40, 0); if (!heroModel.deesFx || !heroModel.deesFx.full) heroModel.deesFx = { blur: 40 * maxBlur * q, alpha: 1 - q }; }   // full = homepage About is using her
       words.forEach(w => put(w, Math.min(1, p * 2), .1, 20, hy));
     });
   }
