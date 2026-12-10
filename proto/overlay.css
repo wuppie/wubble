@@ -33,13 +33,15 @@
 .ov-contact_intro { width: calc(832 * var(--u)); margin-top: calc(10 * var(--u)); font-family: var(--inter, sans-serif); font-variation-settings: 'opsz' 32; font-weight: 500; font-size: calc(26 * var(--u)); line-height: calc(36 * var(--u)); }
 .ov-contact form { display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding: calc(30 * var(--u)) 0 0; }
 .ov-contact input, .ov-contact textarea { width: 100%; padding: calc(20 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--blue, #001be5); background: #fff; color: var(--blue, #001be5); border-radius: 0;
-  font-family: var(--hnd, sans-serif); font-weight: 700; font-size: calc(28 * var(--u)); line-height: calc(28 * var(--u)); outline: none; resize: none; }
+  font-family: var(--hnd, sans-serif); font-weight: 700; font-size: calc(28 * var(--u)); line-height: calc(28 * var(--u)); outline: none; resize: none; height: auto; margin: 0; }
 .ov-contact input::placeholder, .ov-contact textarea::placeholder { color: var(--blue, #001be5); opacity: 1; }
-.ov-contact input:focus, .ov-contact textarea:focus { box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--green, #0fea59); }
-.ov-send { align-self: flex-start; width: calc(216 * var(--u)); margin-top: calc(20 * var(--u)); padding: calc(22 * var(--u)) calc(20 * var(--u)); border: 0; cursor: pointer; background: var(--green, #0fea59); color: var(--blue, #001be5);
+.ov-contact input:focus, .ov-contact textarea:focus { border-color: var(--blue, #001be5); box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--green, #0fea59); }
+.ov-contact .w-form { margin: 0; }
+.ov-contact input[type="submit"] { align-self: flex-start; width: calc(216 * var(--u)); margin-top: calc(20 * var(--u)); padding: calc(22 * var(--u)) calc(20 * var(--u)); border: 0; cursor: pointer; background: var(--green, #0fea59); color: var(--blue, #001be5);
   font-family: var(--hnd, sans-serif); font-weight: 700; font-size: calc(34 * var(--u)); line-height: calc(28 * var(--u)); }
-.ov-thanks { display: none; padding-top: calc(40 * var(--u)); font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
-.ov-contact.is-sent form { display: none; } .ov-contact.is-sent .ov-thanks { display: block; }
+.ov-contact input[type="submit"]:hover { background: #fff; }
+.ov-contact .w-form-done { background: none; color: #fff; text-align: left; padding: 0; padding-top: calc(40 * var(--u)); font-size: calc(42 * var(--u)); line-height: calc(50 * var(--u)); }
+.ov-contact .w-form-fail { background: #fff; color: var(--blue, #001be5); }
 /* one left/right content edge for the whole site (Leroy 2026-11-26): 108 of 1728, always in screen-width units, so the logo and every
    left-aligned block line up on every page (sections had 57 / 60 / 80 / 120 / 203 / 228). Centred blocks stay centred. */
 :root { --edge: calc(108 * 100vw / 1728); }
