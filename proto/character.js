@@ -561,8 +561,10 @@ async function cta(el, heroEl) {
   const liveSec = () => { reattach(); return sec; };
   const inView = (margin, share) => new Promise(res => { const t = setInterval(() => { const r = liveSec().getBoundingClientRect(), vh = window.innerHeight;
     if (r.height && r.top < vh - share * Math.min(vh, r.height) + margin && r.bottom > -margin) { clearInterval(t); res(); } }, 120); });
-  // load + warm right after the hero, not on scroll (hero first: it preps the shared model)
+  // load + warm on approach, after the hero (hero first: it preps the shared model)
   if (heroEl && !window.__deesHeroWarm) await new Promise(r => addEventListener('dees:hero-warm', r, { once: true }));
+  // the sticky footer is always 'in view' while the page lies over it, so there the page's bottom edge decides
+  await whenNear(() => { const s = liveSec(); return near(s) && (!sheet || sheet.contains(s) || sheet.getBoundingClientRect().bottom < innerHeight * 2.5); });
   let base; try { base = await loadFBX(modelUrl); } catch (e) { console.warn('[dees-character] cta model failed', e); emit('dees:warm'); canvas.remove(); return; }
   const model = SkeletonUtils.clone(base); prep(model, !!studio);
   if (el.hasAttribute('data-cape')) capeFlutter(model);
@@ -664,6 +666,10 @@ async function cta(el, heroEl) {
   })();
 }
 
+// figures lower on the page are only built once the visitor is within 1.5 screens of them (hidden = never)
+const near = el => { const r = el.getBoundingClientRect(), m = innerHeight * 1.5; return r.height > 0 && r.top < innerHeight + m && r.bottom > -m; };
+const whenNear = test => new Promise(res => { const t = () => test() ? res() : setTimeout(t, 200); t(); });
+
 // ---------------- CLIMBER ([data-character="climber"]) ----------------
 // A canvas over its element; the page script steers it through el.deesPos = { x, y, state }
 // (x/y in CSS px from the element's top-left = where the feet go; state 'walk' | 'idle' | 'dance').
@@ -746,7 +752,7 @@ async function climber(el, heroEl) {
   const first = await wait(() => document.querySelector('[data-character="climber"]'), 20000);
   if (!first) return;
   const heroEl = document.querySelector('[data-character="hero"]');
-  document.querySelectorAll('[data-character="climber"]').forEach(e => climber(e, heroEl).catch(er => console.warn('[dees] climber', er)));
+  document.querySelectorAll('[data-character="climber"]').forEach(e => whenNear(() => near(e)).then(() => climber(e, heroEl)).catch(er => console.warn('[dees] climber', er)));
 })();
 
 // ---------------- LOOKING HEAD ([data-head-model]) ----------------
@@ -835,6 +841,6 @@ async function lookingHead(el) {
   if (window.__deesHeadsBooted) return; window.__deesHeadsBooted = true;
   const first = await wait(() => document.querySelector('[data-head-model]'), 20000);
   if (!first) return;
-  const scan = () => document.querySelectorAll('[data-head-model]').forEach(e => { if (!e.isConnected || e.__deesHead) return; lookingHead(e).catch(er => console.warn('[dees] head', er)); });
-  scan(); setInterval(scan, 1500);
+  const scan = () => document.querySelectorAll('[data-head-model]').forEach(e => { if (!e.isConnected || e.__deesHead || !near(e)) return; lookingHead(e).catch(er => console.warn('[dees] head', er)); });
+  scan(); setInterval(scan, 300);
 })();
