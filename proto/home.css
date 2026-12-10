@@ -152,3 +152,8 @@ a { color: inherit; text-decoration: none; }
 /* SplitText masks (site.js data-split): big type sits in line heights far below its size (168/72, 68/62): give the masks room so nothing is cut */
 [class$="-mask"] { padding: .12em 0 .26em; margin: -.12em 0 -.26em; }
 .h-clients_title [class$="-mask"] { padding: .45em .1em .3em; margin: -.45em -.1em -.3em; }
+
+/* About (Leroy 2026-12-10): columns close under the text, Dees behind all text (she is z 4); the staircase still slides over everything */
+@media (min-width: 768px) { .h-about { min-height: 0; } .h-about_cols { min-height: 0; } .h-col { padding-top: calc(60 * var(--u)); } }
+.h-about_row, .h-about_cols { position: relative; z-index: 5; }
+html .h-steps { z-index: 6; }
