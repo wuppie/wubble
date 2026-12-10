@@ -105,3 +105,6 @@ html.is-opening.is-back .s-page { animation-name: page-in-back; }
 .ov-menu-btn, .h-menu { transition: background-color .45s ease, color .45s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
 html .ov-menu-btn.is-on-green, html .h-menu.is-on-green { background: var(--blue, #001be5) !important; color: var(--green, #0fea59) !important; }
 .h-menu.is-on-green *, .ov-menu-btn.is-on-green * { color: inherit !important; transition: color .45s ease; }
+
+/* the Webflow menu uses a link as close button */
+.ov-menu a.ov-close { display: flex; align-items: center; justify-content: center; text-decoration: none; }

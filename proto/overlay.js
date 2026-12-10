@@ -1,22 +1,31 @@
-/* Menu (Figma 304:6613) + contact popup (297:6062), shared by every page. Builds the menu; the popup is the Webflow component "Contact popup" (texts, fields and sending are Webflow's). Needs GSAP.
+/* Menu (Figma 304:6613) + contact popup (297:6062), shared by every page. The menu is the Webflow component "Menu popup" (built here only on a page without it); the popup is the Webflow component "Contact popup" (texts, fields and sending are Webflow's). Needs GSAP.
    Opening: the veil fades in, the menu panel drops from the top / the contact panel scales up, contents rise in.
    Every link to #contact (Let's talk, Krijgen, Book a meeting) opens the popup instead of scrolling. Esc / veil / "sluiten" close. */
 (() => {
   if (!window.gsap) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, T = reduce ? 0 : 1;
   const POSTER = 'https://cdn.prod.website-files.com/6b0fb849ee89abb7bbcc3cbf/6b1012920112ddc6e566ac17_about-head-p-800.png';
-  document.body.insertAdjacentHTML('beforeend', `
-<div class="ov-veil" data-ov-close></div>
+  document.body.insertAdjacentHTML('beforeend', '<div class="ov-veil" data-ov-close></div>');
+  if (!document.querySelector('[data-menu-popup]')) document.body.insertAdjacentHTML('beforeend', `
 <nav class="ov-menu" aria-label="Menu" aria-hidden="true">
   <div class="ov-menu_nav"><span>Dees</span><span>Kun je</span><span>Krijgen</span></div>
   <button class="ov-close" type="button" data-ov-close>sluiten</button>
   <div class="ov-menu_links"><a href="/"><span>Home</span></a><a href="/diensten"><span>Diensten</span></a><a href="/over-dees"><span>Over Dees</span></a><a href="#contact"><span>Contact</span></a></div>
-  <div class="ov-menu_btns"><a class="ov-pill" href="mailto:hallo@deeskunjekrijgen.io">hello@deeskunjekrijgen.io</a><a class="ov-pill is-green" href="#contact"><i></i>Plan een afspraak</a></div>
+  <div class="ov-menu_btns"><a class="ov-pill" href="mailto:hallo@deeskunjekrijgen.online">hallo@deeskunjekrijgen.online</a><a class="ov-pill is-green" href="#contact"><i></i>Plan een afspraak</a></div>
   <div class="ov-menu_dees" aria-hidden="true"><img src="${POSTER}" alt=""></div>
 </nav>
 `);
   if (!document.querySelector('.h-menu')) document.body.insertAdjacentHTML('beforeend', '<button class="ov-menu-btn" type="button">Menu</button>');
 
+  const own = document.querySelector('[data-menu-popup]');
+  if (own) {   // Webflow cannot hold the spans, the dot or <nav>: add what the CSS and animations expect
+    own.classList.add('ov-menu');
+    own.setAttribute('role', 'navigation'); own.setAttribute('aria-label', 'Menu'); own.setAttribute('aria-hidden', 'true');
+    own.querySelector('.ov-close')?.setAttribute('data-ov-close', '');
+    own.querySelectorAll('.ov-menu_links a').forEach(a => { const s = document.createElement('span'); s.append(...a.childNodes); a.append(s); });
+    own.querySelector('.ov-pill.is-green')?.prepend(document.createElement('i'));
+    document.body.appendChild(own);
+  }
   const veil = document.querySelector('.ov-veil'), menu = document.querySelector('.ov-menu'), contact = document.querySelector('[data-contact-popup]');
   if (contact) {
     contact.classList.add('ov-contact');
