@@ -33,8 +33,8 @@
   Promise.all(['https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;14..32,600;14..32,700&display=swap', page + '.css', 'footer.css', 'overlay.css', 'wf-patch.css', 'mobile.css'].map(css)).then(() => document.fonts && document.fonts.ready).then(async () => {
     window.__deesCss = true;
     if (page === 'about' || page === 'service') await new Promise(r => { const s = document.createElement('script'); s.src = base + 'build.js'; s.dataset.base = base; s.onload = s.onerror = r; document.body.appendChild(s); });
-    // Webflow image elements cannot point at external URLs: the prototype's picsum placeholders are set here (same URLs as index.html)
-    ['zen','plus','gamma','wijchen','sticky','foedsie','euromaxx','pyra','zen2','plus2','gamma2','wijchen2','sticky2','foedsie2'].forEach((k, i) => { const im = document.querySelectorAll('.h-wheel_card img')[i]; if (im) im.src = 'https://picsum.photos/seed/dees-' + k + '/480/480'; });
+    // Webflow image elements cannot point at external URLs: the prototype's picsum placeholders are set here (same URLs as index.html), only on images without an own asset
+    ['zen','plus','gamma','wijchen','sticky','foedsie','euromaxx','pyra','zen2','plus2','gamma2','wijchen2','sticky2','foedsie2'].forEach((k, i) => { const im = document.querySelectorAll('.h-wheel_card img')[i]; if (im && /^$|\/placeholder\.[\w.]*svg/.test(im.getAttribute('src') || '')) im.src = 'https://picsum.photos/seed/dees-' + k + '/480/480'; });
     // the prototype's service page has no footer stagger
     if (page === 'service') document.querySelectorAll('.v3-footer_top, .v3-footer_bottom, .footer_legal').forEach(e => e.removeAttribute('data-stagger'));
     // btn-hover is `defer` in the prototype, so it runs last: overlay.js buttons must exist
