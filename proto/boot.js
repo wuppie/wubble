@@ -6,7 +6,7 @@
   // start the heavy downloads at once (same URLs the loaders ask for later)
   const hint = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; if (as) l.as = as; l.crossOrigin = 'anonymous'; l.href = href; document.head.appendChild(l); };
   // Draco copy of the studio model with smaller textures; remove this line to go back
-  document.querySelectorAll('[data-model*="studio-v12.glb"]').forEach(e => e.setAttribute('data-model', base.replace(/proto\/$/, 'models/') + 'dees-model-studio-v12-draco.glb'));
+  document.querySelectorAll('[data-model*="studio-v12.glb"]').forEach(e => e.setAttribute('data-model', base.replace(/proto\/$/, 'models/') + 'dees-model-studio-v12-draco-lite.glb'));
   const h3d = document.querySelector('[data-character="hero"]');
   if (h3d) { ['data-model', 'data-anim-idle', 'data-anim-preload'].forEach(a => h3d.getAttribute(a) && hint('preload', h3d.getAttribute(a), 'fetch')); hint('modulepreload', 'https://esm.sh/three@0.186.1');
     // 3D code + Draco decoder download alongside CSS/fonts/scripts (character.js still runs after them)
