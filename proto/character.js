@@ -398,7 +398,6 @@ function portrait(canvas, w, h) {
   const f = document.querySelector('[data-preloader-frame]'); if (!f) return;
   const r = f.getBoundingClientRect(), side = .3 * h, s = r.width / side;
   window.gsap.set(canvas, { left: r.left + r.width / 2, top: r.top + r.height / 2 + .21 * h * s, scale: s });
-  canvas.style.background = '#001be5';
   clipTo(canvas, w, h, side, 1);
 }
 
@@ -457,6 +456,7 @@ async function hero(el) {
   const dance = mixer.clipAction(clipOf(danceSrc || base, base));
   if (!inPreloader) dance.play();
   let idle = null, landed = !inPreloader, switched = false;
+  const shade = { k: inPreloader ? 0 : 1 };   // no shadow in the preloader: the crop would cut it into a visible square
   const toIdle = () => { if (!idle || switched) return; switched = true; idle.reset().play(); if (dance.isRunning()) dance.crossFadeTo(idle, .9, false); };
   const idleLoaded = loadFBX(idleUrl, p => { p2 = p; prog(); }).then(f => { idle = mixer.clipAction(clipOf(f, base)); p2 = 1; prog(); if (inPreloader || landed || window.__deesPreloaderDone) toIdle(); })
     .catch(() => { p2 = 1; prog(); dance.play(); });
@@ -485,9 +485,9 @@ async function hero(el) {
     if (poster) poster.style.visibility = 'hidden';
     toIdle();
     gsap.set(canvas, { width: r.width, height: r.height });   // left/top stay the centre (xPercent -50)
-    const frameK = { k: 1 };   // the frame opens while she zooms out; its blue is the page's blue
+    const frameK = { k: 1 };   // the crop opens while she zooms out
+    gsap.to(shade, { k: 1, duration: .9, delay: .5 });
     gsap.to(frameK, { k: 0, duration: 1.4, ease: 'power3.inOut', onUpdate: () => clipTo(canvas, r.width, r.height, .3 * r.height, frameK.k) });
-    gsap.to(canvas, { backgroundColor: 'rgba(0,27,229,0)', duration: .9, delay: .5 });
     gsap.to(canvas, { left: r.left + r.width / 2, top: r.top + r.height / 2, scale: 1, duration: 1.4, ease: 'power3.inOut',
       onComplete: () => { el = liveEl('[data-character="hero"]', el); poster = el.querySelector('[data-character-poster]'); el.appendChild(canvas); canvas.style.cssText = innerCss; gsap.set(canvas, { clearProps: 'transform' }); landed = true; if (poster) poster.style.visibility = 'hidden'; } });
   };
@@ -526,7 +526,7 @@ async function hero(el) {
     bt += dt; if (bt >= .18) bt = Math.random() < .15 ? -.08 : -3 - 4 * Math.random();   // now and then straight again
     shut = calm.matches ? 0 : Math.min(1, 1.2 * Math.sin(Math.PI * Math.max(0, bt) / .18) ** 2);
     BLINK.value = el.__blink ?? shut;   // __blink: dev only, freezes the lids
-    draw({ ...o, blur: fx.blur, alpha: fx.alpha, melt: fx.melt });
+    draw({ ...o, shadow: { ...o.shadow, a: o.shadow.a * shade.k }, blur: fx.blur, alpha: fx.alpha, melt: fx.melt });
     BLINK.value = 0;
   })();
   return base;

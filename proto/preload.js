@@ -12,7 +12,7 @@
   el.style.cssText = '--f:min(24vw,200px);position:fixed;inset:0;z-index:999;background:#0fea59;color:#001be5;fill:#001be5';
   const side = 'position:absolute;top:50%;display:flex;align-items:center;transform:translateY(-50%)';
   el.innerHTML = `<div style="${side};right:calc(50% + ${F}/2)"><svg viewBox="-50 -50 100 100" style="width:calc(${F}*.38);margin-right:calc(${F}*.08)">${[0, 60, 120, 180, 240, 300].map(d => `<path d="M-6 0L-11-48H11L6 0Z" transform="rotate(${d})"/>`).join('')}</svg>${paren()}</div>
-    <div data-preloader-frame style="position:absolute;left:calc(50% - ${F}/2);top:calc(50% - ${F}/2);width:${F};height:${F};background:#001be5;border-radius:4px"></div>
+    <div data-preloader-frame style="position:absolute;left:calc(50% - ${F}/2);top:calc(50% - ${F}/2);width:${F};height:${F}"></div>
     <div style="${side};left:calc(50% + ${F}/2)">${paren(true)}<span style="margin-left:calc(${F}*.08);font:600 max(14px,calc(${F}*.15))/1 Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em">0%</span></div>`;
   const count = el.querySelector('span');
   document.body.appendChild(el); done();
@@ -38,7 +38,7 @@
     .then(() => new Promise(r => setTimeout(r, Math.max(500, 1800 - (performance.now() - t0)))))
     .then(() => {
       clearInterval(tick); count.textContent = '100%';
-      el.querySelector('[data-preloader-frame]').style.visibility = 'hidden';   // the canvas carries the frame from here
+      el.querySelector('[data-preloader-frame]').style.visibility = 'hidden';
       scrollTo(0, 0);
       window.__deesPreloaderDone = true; dispatchEvent(new CustomEvent('dees:preloader-exit'));
       el.style.transition = 'opacity .9s ease .2s'; el.style.opacity = '0'; el.style.pointerEvents = 'none';

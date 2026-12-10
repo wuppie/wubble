@@ -7,21 +7,20 @@
    - Drawn with a soft shadow, a weave texture and a sheen on the folds.
    - Background: the project titles in a big column that follows the strip and bends with its speed, with a lens warp and a
      colour split / blur near the top and bottom.
-   - Click a poster: it is lifted by the point that was clicked (that point moves first, the rest trails) to the front, and a
-     blue info sheet (also cloth) flies in next to it. Click, Esc or scrolling closes it.
-   Poster data comes from the [data-cloth-item] elements (editable in Webflow): img + [data-cloth-title|lede|dienst|jaar]. */
+   - Click a poster: it is lifted by the point that was clicked (that point moves first, the rest trails) to the front, centred on
+     the screen. Click, Esc or scrolling closes it.
+   Poster data comes from the [data-cloth-item] elements (editable in Webflow): img + [data-cloth-title]. */
 import * as THREE from 'https://esm.sh/three@0.186.1';
 
 const el = document.querySelector('[data-cloth]');
 if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const BLUE = '#001be5', GREEN = '#0fea59', HND = '"Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif', INTER = 'Inter, system-ui, sans-serif';
+  const BLUE = '#001be5', HND = '"Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif';
   // empty Webflow image elements keep the old picsum placeholder; a photo chosen in the Designer replaces it
   const SEEDS = ['zen', 'plus', 'gamma', 'wijchen', 'sticky', 'foedsie', 'euromaxx', 'pyra'];
   const data = [...el.querySelectorAll('[data-cloth-item]')].map((it, n) => {
     const text = k => it.querySelector(`[data-cloth-${k}]`)?.textContent.trim() || '';
     const src = it.querySelector('img')?.getAttribute('src') || '', title = text('title');
-    return { src: !src || src.includes('placeholder') ? `https://picsum.photos/seed/dees-${SEEDS[n % 8]}/840/1120` : src, title, lede: text('lede'),
-      facts: [['Klant', title], ['Dienst', text('dienst')], ['Jaar', text('jaar')]].filter(f => f[1]) };
+    return { src: !src || src.includes('placeholder') ? `https://picsum.photos/seed/dees-${SEEDS[n % 8]}/840/1120` : src, title, };
   });
   el.querySelectorAll('[data-cloth-item]').forEach(i => i.remove());
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -70,7 +69,7 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       }` }));
   bg.frustumCulled = false; bg.renderOrder = -1; scene.add(bg);
 
-  // ---- sheets (posters + the info sheet)
+  // ---- sheets (posters)
   const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
     g.filter = 'blur(12px)'; g.fillStyle = '#000'; g.fillRect(26, 22, 76, 84); return new THREE.CanvasTexture(c); })();
   const vert = `varying vec2 vUv; varying vec3 vN, vV;
@@ -103,27 +102,6 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const posters = data.map(d => { const s = makeSheet(); s.data = d;
     loader.load(d.src, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; s.mat.uniforms.uTex.value = t; s.mat.uniforms.uHas.value = 1; r.initTexture(t); cover(s.mat, t.image.width / t.image.height); });
     return s; });
-  const info = makeSheet(); info.mesh.visible = info.shadow.visible = false;
-  const ic = document.createElement('canvas'); ic.width = 900; ic.height = 1200;
-  const itex = new THREE.CanvasTexture(ic); itex.colorSpace = THREE.SRGBColorSpace; itex.anisotropy = 4;
-  info.mat.uniforms.uTex.value = itex; info.mat.uniforms.uHas.value = 1;
-  const drawInfo = (d, i) => {                                                          // the info sheet: blue, white type, green details
-    const g = ic.getContext('2d'), W2 = ic.width, P = 72; g.fillStyle = BLUE; g.fillRect(0, 0, W2, ic.height);
-    g.font = `500 24px ${INTER}`; g.fillStyle = GREEN; g.textBaseline = 'top';
-    g.fillText('NR. ' + String(i + 1).padStart(2, '0'), P, P); g.textAlign = 'right'; g.fillText('WERK VAN DEES', W2 - P, P); g.textAlign = 'left';
-    g.fillStyle = '#fff'; g.font = `700 104px ${HND}`; g.fillText(d.title, P, 150, W2 - 2 * P);
-    g.font = `500 34px ${INTER}`; let y = 300, line = '';
-    for (const word of d.lede.split(' ')) { const t = line ? line + ' ' + word : word;
-      if (g.measureText(t).width > W2 - 2 * P) { g.fillText(line, P, y); y += 46; line = word; } else line = t; }
-    if (line) g.fillText(line, P, y);
-    y = 640; g.font = `500 24px ${INTER}`;
-    d.facts.forEach(([k, v]) => { g.fillStyle = GREEN; g.fillRect(P, y, W2 - 2 * P, 2); g.fillText(k.toUpperCase(), P, y + 22);
-      g.fillStyle = '#fff'; g.textAlign = 'right'; g.fillText(v, W2 - P, y + 22); g.textAlign = 'left'; y += 76; });
-    g.save(); g.beginPath(); g.rect(0, 960, W2, 240); g.clip(); g.globalAlpha = .22; g.fillStyle = GREEN;    // big ghost title, cut off at the bottom
-    g.font = `700 330px ${HND}`; g.fillText(d.title.toUpperCase(), P - 10, 930, W2 * 3); g.restore();
-    itex.needsUpdate = true;
-  };
-
   // ---- layout (CSS px; at z = 0 one unit is one CSS px)
   let W = 1, H = 1, cw = 1, ch = 1, step = 1, span = 1, roll = ROLL_WIDE, D = 1;
   const qStripInv = new THREE.Quaternion(), tmp = new THREE.Vector3();
@@ -137,9 +115,8 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     cw = 380 * u; ch = cw * 4 / 3; step = cw + 50 * u; span = posters.length * step;
     roll = H > W ? ROLL_TALL : ROLL_WIDE; strip.rotation.z = roll; strip.updateMatrixWorld(); qStripInv.copy(strip.quaternion).invert();
     const base = new THREE.PlaneGeometry(cw, ch, NX - 1, NY - 1).attributes.position.array;
-    [...posters, info].forEach(s => { s.base = base; s.shadow.scale.set(cw * 1.3, ch * 1.25, 1); });
+    posters.forEach(s => { s.base = base; s.shadow.scale.set(cw * 1.3, ch * 1.25, 1); });
     posters.forEach((s, i) => { s.cx = i * step - span / 2 + step / 2 + pos; s.P.set(s.cx, 0, 0); s.Q.copy(qTurn); flat(s); });
-    info.Q.copy(qTurn); flat(info);
     for (let n = 0; n < C; n++) { const a = 3 * ca[n], b = 3 * cb[n]; cl[n] = Math.hypot(base[a] - base[b], base[a + 1] - base[b + 1], base[a + 2] - base[b + 2]); }
     bgU.uAsp.value = W / H; bgU.uLine.value = W < 768 ? .1 : .15;
   };
@@ -192,24 +169,21 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
 
   // open / close
-  const open = { s: null, u: 0, T: 0, k: 0, y: 0, from: { p: new THREE.Vector3(), q: new THREE.Quaternion() } };
+  const open = { s: null, u: 0, T: 0, k: 0, y: 0 };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const front = (side, p, q) => {                                                       // where a sheet sits when open, in strip space
-    const s = Math.min(.74 * H / ch, .43 * W / cw), z = D - D / s, x = side * (cw / 2 + 24 / s);
-    p.set(x, 0, z).applyQuaternion(qStripInv); q.copy(qStripInv);
+  const front = (p, q) => {                                                             // where a sheet sits when open, in strip space
+    const s = Math.min(.74 * H / ch, .86 * W / cw), z = D - D / s;
+    p.set(0, 0, z).applyQuaternion(qStripInv); q.copy(qStripInv);
   };
   const click = e => {
     if (open.s) { if (open.T === 1) close(); return; }
     const rc = el.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1);
     ray.setFromCamera(ndc, cam); posters.forEach(s => s.geo.computeBoundingSphere());
     const hit = ray.intersectObjects(posters.map(s => s.mesh))[0]; if (!hit) return;
-    const s = posters.find(x => x.mesh === hit.object), i = posters.indexOf(s);
+    const s = posters.find(x => x.mesh === hit.object);
     open.s = s; open.T = 1; open.y = scrollY; open.k = Math.round((1 - hit.uv.y) * (NY - 1)) * NX + Math.round(hit.uv.x * (NX - 1));
     setPins(s, [open.k]); s.cap = 60;                                                    // lifted by the clicked point; the rest trails
-    drawInfo(s.data, i); info.mesh.visible = info.shadow.visible = true;
-    info.P.set(W * .9, -H * .8, -200).applyQuaternion(qStripInv); info.Q.copy(qTurn); flat(info); info.cap = 60;
-    open.from.p.copy(info.P); open.from.q.copy(info.Q);
   };
   const close = () => { if (!open.s || open.T === 0) return; open.T = 0; setPins(open.s, [open.k]); };
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -217,12 +191,11 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const runOpen = dt => {
     const o = open, s = o.s; if (!s) return;
     if (Math.abs(scrollY - o.y) > 80) close();
-    o.u = Math.max(0, Math.min(1, o.u + (o.T ? dt : -dt) / 1.1)); const e = ease(o.u), e2 = ease(Math.max(0, Math.min(1, o.u * 1.25 - .25)));
-    front(-1, fp, fq); s.P.set(s.cx, 0, 0).lerp(fp, e); s.Q.copy(slotQ).slerp(fq, e);
-    front(1, fp, fq); info.P.copy(o.from.p).lerp(fp, e2); info.Q.copy(o.from.q).slerp(fq, e2);
+    o.u = Math.max(0, Math.min(1, o.u + (o.T ? dt : -dt) / 1.1)); const e = ease(o.u);
+    front(fp, fq); s.P.set(s.cx, 0, 0).lerp(fp, e); s.Q.copy(slotQ).slerp(fq, e);
     posters.forEach(x => { x.dim = x === s ? 0 : .78 * e; if (x !== s) x.still = Math.min(x.still, 80); });
     if (o.u === 1 && o.T === 1 && s.w[PIN[0]]) { setPins(s, PIN); }                   // landed: hold it by the middle again
-    if (o.u === 0) { setPins(s, PIN); s.cap = 14; info.mesh.visible = info.shadow.visible = false; o.s = null; }
+    if (o.u === 0) { setPins(s, PIN); s.cap = 14; o.s = null; }
   };
 
   // ---- loop
@@ -247,7 +220,6 @@ if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
     runOpen(dt);
     posters.forEach(s => drawSheet(s, step1(s)));
-    if (info.mesh.visible) drawSheet(info, step1(info));
     r.render(scene, cam);
   })();
   posters.forEach(s => { s.cx0 = s.cx; });                                             // slot of each poster at pos 0: the title column lines up with it
