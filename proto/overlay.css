@@ -108,3 +108,10 @@ html .ov-menu-btn.is-on-green, html .h-menu.is-on-green { background: var(--blue
 
 /* the Webflow menu uses a link as close button */
 .ov-menu a.ov-close { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* phone top bar hide/show (overlay.js). !important: GSAP writes inline translate:none */
+@media (max-width: 767px) {
+  html .nav_component { transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+  html .h-menu, html .ov-menu-btn { transition: translate .5s cubic-bezier(.2,.8,.2,1), background-color .45s ease, color .45s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+  html.is-nav-away .nav_component, html.is-nav-away .h-menu, html.is-nav-away .ov-menu-btn { translate: 0 -80px !important; }
+}

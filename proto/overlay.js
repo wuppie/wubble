@@ -97,3 +97,14 @@
     btn.classList.toggle('is-on-green', hit);
   }, 120);
 })();
+
+/* Phones: the top bar slides away on the way down and back on the way up (Leroy 2026-12-14) */
+(() => {
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - last;
+    if (Math.abs(d) < 6) return;   // ignore jitter
+    last = y;
+    document.documentElement.classList.toggle('is-nav-away', d > 0 && y > 80);
+  }, { passive: true });
+})();
