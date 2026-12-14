@@ -165,3 +165,7 @@ html .h-wheel_card { background: var(--green, #0fea59); display: flex; align-ite
 
 /* client cards: white with a very soft shadow (Leroy 2026-12-14) */
 html .h-wheel_card { background: #fff; box-shadow: 0 calc(12 * var(--u)) calc(48 * var(--u)) rgba(20,23,31,.08); }
+
+/* pug and shaka 45% bigger (Leroy 2026-12-14); .h-icon centres them, so they stay in place */
+.h-icon.is-pug > div { width: calc(250 * var(--u)); height: calc(250 * var(--u)); }
+.h-icon.is-thumb > div { width: calc(289 * var(--u)); height: calc(276 * var(--u)); }
